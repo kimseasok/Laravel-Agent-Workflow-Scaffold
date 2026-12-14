@@ -1,0 +1,32 @@
+# This repository is the .agents/ scaffold. This file stays here: install.php copies only
+# .agents/, AGENTS.md and CLAUDE.md into a project, and each project keeps its own .gitignore.
+
+# Work items belong to projects, never to the scaffold. Keep only the folder's README.
+# (A project records whether it commits its work items in .agents/context/repository-map.md.)
+/.agents/runtime/*
+!/.agents/runtime/README.md
+
+# Skill copies that sync-skills.php generates. The scaffold ships the sources in .agents/skills/,
+# and install.php copies them into each project.
+/.claude/skills/
+
+# Personal Claude Code settings.
+/.claude/settings.local.json
+
+# Secrets, keys and tokens are never committed (git.5).
+.env
+.env.*
+*.key
+*.pem
+auth.json
+
+# Local editor, agent tool and OS files, as in Laravel's own .gitignore.
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed
+.DS_Store
+Thumbs.db
+*.log

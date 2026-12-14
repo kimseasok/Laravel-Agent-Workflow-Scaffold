@@ -1,0 +1,153 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Copies the skills in .agents/skills/ to the folder an agent tool loads skills from.
+ * Claude Code loads project skills from .claude/skills/, which is the default target.
+ *
+ *   php .agents/scripts/sync-skills.php                    Copy or update every skill.
+ *   php .agents/scripts/sync-skills.php --check            Change nothing; exit with 1 if a copy is missing or out of date.
+ *   php .agents/scripts/sync-skills.php --target=<folder>  Another tool's skills folder, relative to the repository root.
+ *   php .agents/scripts/sync-skills.php --prune            Also delete copies whose skill no longer exists in .agents/skills/.
+ *
+ * The copies are generated: relative links are rewritten to point back into .agents/, and each SKILL.md
+ * says where it came from. Edit the source in .agents/skills/, then run this again.
+ * A skill folder in the target that this script didn't create is never changed or deleted.
+ * See .agents/scripts/README.md.
+ */
+
+require __DIR__.'/lib.php';
+
+$args = array_slice($argv, 1);
+$check = in_array('--check', $args, true);
+$prune = in_array('--prune', $args, true);
+$target = '.claude/skills';
+foreach ($args as $arg) {
+    if (str_starts_with($arg, '--target=')) {
+        $target = trim(substr($arg, strlen('--target=')), '/');
+    } elseif (! in_array($arg, ['--check', '--prune'], true)) {
+        fwrite(STDERR, "Unknown option $arg\n");
+        exit(2);
+    }
+}
+
+$agents = agentsDir();
+$root = dirname($agents);
+$targetDir = normalizePath("$root/$target");
+if (! str_starts_with($targetDir, "$root/") || $targetDir === $agents || str_starts_with($targetDir, "$agents/")) {
+    fwrite(STDERR, "The target must be inside the repository and outside .agents/.\n");
+    exit(2);
+}
+
+$outOfDate = [];
+$skipped = [];
+$sources = [];
+foreach (glob("$agents/skills/*", GLOB_ONLYDIR) as $sourceDir) {
+    $name = basename($sourceDir);
+    if (! is_file("$sourceDir/SKILL.md")) {
+        continue;
+    }
+    $sources[] = $name;
+    $destDir = "$targetDir/$name";
+
+    if (is_file("$destDir/SKILL.md") && ! isOurs(read("$destDir/SKILL.md"))) {
+        echo "  skipped    $name: $target/$name wasn't made by this script, so it is left alone\n";
+        $skipped[] = $name;
+
+        continue;
+    }
+
+    $changed = false;
+    $isNew = ! is_file("$destDir/SKILL.md");
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($sourceDir, FilesystemIterator::SKIP_DOTS));
+    foreach ($iterator as $file) {
+        $rel = substr(slash($file->getPathname()), strlen(slash($sourceDir)) + 1);
+        $wanted = copyOf($file->getPathname(), "$destDir/$rel", $name, $sourceDir, $agents, $targetDir);
+        $current = is_file("$destDir/$rel") ? read("$destDir/$rel") : null;
+        if ($current === $wanted) {
+            continue;
+        }
+        $changed = true;
+        if (! $check) {
+            if (! is_dir(dirname("$destDir/$rel"))) {
+                mkdir(dirname("$destDir/$rel"), 0777, true);
+            }
+            file_put_contents("$destDir/$rel", $wanted);
+        }
+    }
+    if ($changed) {
+        $outOfDate[] = $name;
+    }
+    echo '  '.str_pad($changed ? ($isNew ? ($check ? 'missing' : 'copied') : ($check ? 'outdated' : 'updated')) : 'current', 10)." $name\n";
+}
+
+foreach (glob("$targetDir/*", GLOB_ONLYDIR) ?: [] as $destDir) {
+    $name = basename($destDir);
+    if (in_array($name, $sources, true) || ! is_file("$destDir/SKILL.md") || ! isOurs(read("$destDir/SKILL.md"))) {
+        continue;
+    }
+    if ($prune && ! $check) {
+        removeDir($destDir);
+        echo "  removed    $name: no longer in .agents/skills/\n";
+    } else {
+        $outOfDate[] = $name;
+        echo "  stale      $name: no longer in .agents/skills/. Run with --prune to delete the copy\n";
+    }
+}
+
+$except = $skipped === [] ? '' : ', except '.implode(', ', $skipped).', which this script left alone';
+if ($outOfDate === []) {
+    echo "sync-skills: every skill in $target/ is current$except.\n";
+    exit(0);
+}
+if ($check) {
+    echo "sync-skills: ".count($outOfDate)." skill copies in $target/ need updating. Run php .agents/scripts/sync-skills.php\n";
+    exit(1);
+}
+echo "sync-skills: $target/ updated.\n";
+exit(0);
+
+function isOurs(string $skill): bool
+{
+    return str_contains($skill, 'by .agents/scripts/sync-skills.php');
+}
+
+/** The content a copied file should have: links rewritten for its new place, and the marker in SKILL.md. */
+function copyOf(string $source, string $dest, string $name, string $sourceDir, string $agents, string $targetDir): string
+{
+    $text = read($source);
+    if (! str_ends_with($source, '.md')) {
+        return $text;
+    }
+
+    $text = preg_replace_callback('/\]\(([^)\s]+)\)/', function (array $m) use ($source, $dest, $agents, $targetDir): string {
+        $link = $m[1];
+        if (preg_match('#^(https?:|mailto:|\#|/)#', $link) || str_contains($link, '<')) {
+            return $m[0];
+        }
+        [$path, $anchor] = array_pad(explode('#', $link, 2), 2, '');
+        $resolved = normalizePath(dirname($source).'/'.$path);
+        // A link to another skill points to that skill's copy, next to this one.
+        if (str_starts_with($resolved, "$agents/skills/")) {
+            $resolved = $targetDir.'/'.substr($resolved, strlen("$agents/skills/"));
+        }
+
+        return ']('.relativePath(dirname($dest), $resolved).($anchor !== '' ? "#$anchor" : '').')';
+    }, $text);
+
+    if (basename($source) === 'SKILL.md' && preg_match('/^---\n.*?\n---\n/s', $text, $fm)) {
+        $text = $fm[0]."\n".skillMarker($name, $sourceDir)."\n".substr($text, strlen($fm[0]));
+    }
+
+    return $text;
+}
+
+function removeDir(string $dir): void
+{
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ($iterator as $file) {
+        $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
+    }
+    rmdir($dir);
+}

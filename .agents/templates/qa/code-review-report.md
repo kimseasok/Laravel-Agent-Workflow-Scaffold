@@ -1,0 +1,84 @@
+---
+name: code-review-report
+description: Code review of a change - exactly what was reviewed, the checks run with their results, the checklists applied, every CR-n finding with its rule, severity and suggested fix, re-review results and the verdict. Filled in as code-review.md.
+filled_by: [code-reviewer]
+output: code-review.md
+---
+
+# Code review report
+
+Records what code-reviewer read, ran and found, and the verdict that gate G4 depends on. The owning engineers fix from it, and the re-review closes it.
+
+**When to use.** Every change that reaches review: Feature, Bug, Refactor, Small change, Infra and hotfix work items, a branch or pull request reviewed on its own ([review-changes](../../prompts/review-changes.md)), and uncommitted changes ([audit-uncommitted-changes](../../prompts/audit-uncommitted-changes.md)).
+
+**Save as.** `code-review.md` in the work item folder.
+
+**How to fill it in.**
+
+- Copy the block below into the file named in **Save as**, and replace every `<placeholder>`.
+- Keep every heading. If a section does not apply, write "None" and say why.
+- Follow [code-review](../../workflows/code-review.md) for the steps, and [record-finding](../../skills/record-finding/SKILL.md) for each finding.
+- Record what was reviewed exactly, so that someone else can check the same thing: a commit range ending in the head commit's full hash, or for uncommitted work the base commit and the time. Leave `.agents/runtime/` out of the scope.
+- On a delivery track, record CI's result on the head commit. G4 needs an Approve on the commit at the head of the branch, with CI green on it: a new commit needs a re-review, unless it is a record-only commit (`orchestrator.md`, G4).
+- Record each check with the exact command and its result. A check that wasn't run says why.
+- A finding takes its severity from the rule it breaks. Use the full block from [audit-finding](audit-finding.md) when a row isn't enough.
+- A finding that shows how to exploit a security weakness follows `security.1` as a `SEC-n` does ([security-review-report](security-review-report.md)): if it is in released code, or is Medium or Low and so may ship unfixed, its Finding cell says what is wrong but not how to exploit it, and "Held at <restricted place>" for the rest. Link it to the matching `SEC-n`, if there is one.
+- A Critical finding goes to the orchestrator at once, and from there to the user.
+
+## Template
+
+````markdown
+# Code review: <title>
+
+- Work item: <YYYYMMDD-slug>
+- Reviewed: <base>..<head commit, full hash> | uncommitted changes on <base commit> at <time>, including untracked files, leaving out .agents/runtime/
+- CI on the head commit: <passed | failed | not finished | no CI>, <run ID or link>
+- Inputs read: <requirements.md, architecture.md, tasks.md, implementation.md, or "none: review requested on its own">
+- Checklist profile: <full | Small change profile>
+- Verdict: <Approve | Changes requested>, on <head commit, full hash>
+
+## Checks run
+| Check | Command | Result |
+| --- | --- | --- |
+| Tests | <command> | <pass / fail, counts> |
+| Formatter, check mode | <command> | <result> |
+| Static analysis | <command> | <result> |
+| Lint | <command> | <result> |
+
+## Checklists
+- code-review: <a> yes, <b> N/A (items and reasons), <c> no (finding IDs)
+- <area checklist>: <result line>
+
+## Findings
+| ID | Severity | File:line | Rule | Finding | Suggested fix | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| CR-1 | Critical / High / Medium / Low | <path:line> | <rule ID> | <what is wrong> | <fix> | open / fixed in <commit> / verified / accepted |
+
+<A full audit-finding block for each finding that needs more than a row.>
+
+## Security review needed
+- Needed: <yes | no>
+- Sensitive areas the change touches: <areas, or "none">
+- Orchestrator told on: <YYYY-MM-DD, or "not needed">
+
+## Re-review
+| Date | Range | CI on head | Findings verified | Findings reopened | New findings | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| <date> | <base>..<head commit> | <result> | <IDs> | <IDs> | <IDs, or none> | <verdict> |
+````
+
+## Checks before handoff
+
+- The whole change has been read, and the checks have been run.
+- The verdict names the commit it applies to, and CI's result on that commit is recorded.
+- Every finding has a location, a severity, a rule ID and a suggested fix.
+- The verdict follows the rule: Changes requested while any Critical or High finding is open, or any Medium finding is open and not accepted by the user, with linked findings at their higher severity. A finding marked "fixed" stays open until you verify it. Otherwise Approve.
+- Each finding's row and its block, if it has one, carry the same status.
+- Only the user's acceptance, recorded in `status.md`, sets a finding to "accepted".
+
+## Related
+
+- Role: `.agents/roles/code-reviewer.md`
+- Workflows: [code-review](../../workflows/code-review.md), [independent-verification](../../workflows/independent-verification.md)
+- Checklists: [code-review](../../checklists/code-review.md), and the area checklists the workflow lists
+- Templates: [audit-finding.md](audit-finding.md), [security-review-report.md](security-review-report.md)

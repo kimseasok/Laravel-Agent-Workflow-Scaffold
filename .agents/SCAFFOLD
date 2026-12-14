@@ -1,0 +1,5 @@
+This file marks this .agents/ folder as the scaffold itself, not a project's copy.
+
+Agents read it as "you are maintaining the scaffold" (AGENTS.md, What this repository is),
+and the scripts in scripts/ check the scaffold's rules while it exists.
+install.php never copies it into a project. Don't delete it from the scaffold.
