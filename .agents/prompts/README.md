@@ -97,7 +97,7 @@ Each session works in one work item folder, `.agents/runtime/<YYYYMMDD>-<slug>/`
 - **Run roles as the workflow says.** Start each role as a separate agent with its role file, if the tool can. If it can't, take on one role at a time and record the current role in `status.md`.
 - **Keep reviews independent.** Reviews and verification come from an agent that didn't write the work. A session that can't start one stops, and names the prompt to run in a new session.
 - **Don't guess.** Check versions, packages and behaviour in the code and context. Missing or conflicting information becomes a `Q-n`.
-- **Ask before acting outward.** That means pushing, opening a pull request, merging, tagging, deploying, running migrations on a shared database, deleting data, rewriting history, sending messages or spending money. One approval covers one action, unless you grant a standing approval for named actions, recorded in `status.md`, or a Go at G6 lists the actions it covers. resume-task adds that an approval given in an earlier session doesn't carry over.
+- **Ask before acting outward.** Use the complete action table in [request-approval](../skills/request-approval/SKILL.md#actions-that-need-approval). One-off approvals expire when their session ends. Follow the recorded exceptions in that procedure for standing approvals, a G6 Go, and advance rollback approval.
 - **Stop at your decisions.** These are gates G1 and G6, ADRs that need you, accepted risks, and Critical findings, which come to you at once.
 - **Record and report.** Keep `status.md` current. On stopping, report the work item folder, the last gate passed, the questions for you and the prompt to run next.
 

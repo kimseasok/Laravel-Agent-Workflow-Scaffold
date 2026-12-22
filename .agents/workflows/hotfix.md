@@ -31,7 +31,7 @@ intake (the user confirms urgency) → base and branch from the released commit 
 - The orchestrator runs this workflow. It records every handoff, question, decision and gate in `status.md`, and checks each output against the role's "Done when" list and the template's "Checks before handoff".
 - Each role follows its role file, the core rule files listed for it in the [rules README](../rules/README.md#which-rules-each-role-follows) on every task, and its area rule files when the change touches their area.
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess, even under time pressure. During an incident in a project that isn't set up yet, each decision the context files would hold becomes a `Q-n` too.
-- Agents ask the user before any irreversible or outward-facing action: pushing, opening a pull request, merging, tagging, deploying, running migrations on a shared database, deleting data, sending messages or spending money (`git.10`, `deployment.1`). The user can grant a standing approval for pushing to the hotfix branch and opening or updating its pull request, and the Go can list the tag, the hosted release and the deploy ([request-approval](../skills/request-approval/SKILL.md)).
+- Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval). A standing approval may cover pushes and pull requests for the hotfix branch. The G6 Go may list the tag, hosted release and deploy.
 - The release follows the [hotfix profile](release-management.md#hotfix-profile) of release-management.
 
 ## What may be shortened, and what may not
@@ -101,7 +101,7 @@ The regression test passes, and so does the full suite on the hotfix branch. Rec
 
 Follow release-management's [hotfix profile](release-management.md#hotfix-profile), from its step 5:
 
-- release-manager fills in `release.md`, and the user decides Go or No-go at G6. The Go may list the tag, the hosted release and the deploy.
+- release-manager fills in `release.md` from [.agents/templates/release/go-no-go-report.md](../templates/release/go-no-go-report.md), and the user decides Go or No-go at G6. The Go may list the tag, the hosted release and the deploy.
 - Tag the candidate commit, deploy its build to production, and run the post-release checks.
 - **After a No-go,** nothing is tagged or deployed, so the version chosen in step 7 is kept.
   - **If the hotfix continues,** fix the blocking items on a new branch from the base, `hotfix/<work-item-id>-2` (then `-3`), through steps 5 to 8 again, with the same approvals: its merge into the base is the new candidate, and the No-go and its reasons are committed on that branch. `release.md` keeps the No-go block and adds a new one.

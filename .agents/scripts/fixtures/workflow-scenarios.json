@@ -1,0 +1,76 @@
+[
+  {
+    "name": "feature from plan through release",
+    "prompts": ["plan-feature", "implement-feature", "prepare-release"],
+    "workflows": ["feature-development", "release-management"],
+    "gates": [
+      ["feature-development", 3, "G1"],
+      ["feature-development", 5, "G2"],
+      ["feature-development", 8, "G3"],
+      ["feature-development", 10, "G4"],
+      ["feature-development", 11, "G5"],
+      ["release-management", 5, "G6"]
+    ],
+    "artifacts": [
+      ["feature-development", 2, "brief.md", "templates/product/prd.md"],
+      ["feature-development", 3, "requirements.md", "templates/product/feature-specification.md"],
+      ["feature-development", 7, "implementation.md", "templates/engineering/implementation-report.md"],
+      ["release-management", 5, "release.md", "templates/release/go-no-go-report.md"]
+    ]
+  },
+  {
+    "name": "bug fix carried by a release",
+    "prompts": ["fix-bug", "prepare-release"],
+    "workflows": ["bug-fix", "release-management"],
+    "gates": [
+      ["bug-fix", 7, "G3"],
+      ["bug-fix", 8, "G4"],
+      ["bug-fix", 9, "G5"],
+      ["release-management", 5, "G6"]
+    ],
+    "artifacts": [
+      ["bug-fix", 7, "test-report.md", "templates/qa/test-execution-report.md"],
+      ["bug-fix", 8, "code-review.md", "templates/qa/code-review-report.md"],
+      ["release-management", 5, "release.md", "templates/release/go-no-go-report.md"]
+    ]
+  },
+  {
+    "name": "incident with urgent production fix",
+    "prompts": ["handle-incident", "ship-hotfix", "resume-task"],
+    "workflows": ["incident-management", "hotfix"],
+    "gates": [
+      ["hotfix", 6, "G3"],
+      ["hotfix", 7, "G4"],
+      ["hotfix", 8, "G5"],
+      ["hotfix", 9, "G6"]
+    ],
+    "artifacts": [
+      ["incident-management", 9, "incident-report.md", "templates/operations/incident-report.md"],
+      ["hotfix", 9, "release.md", "templates/release/go-no-go-report.md"]
+    ]
+  },
+  {
+    "name": "project initialization",
+    "prompts": ["initialize-project", "resume-task"],
+    "workflows": ["project-initialization"],
+    "gates": [
+      ["project-initialization", 4, "G1"],
+      ["project-initialization", 9, "G4"]
+    ],
+    "artifacts": [
+      ["project-initialization", 1, "status.md", "templates/orchestration/work-item-status.md"]
+    ]
+  },
+  {
+    "name": "infrastructure change",
+    "prompts": ["change-infrastructure"],
+    "workflows": ["infra-change"],
+    "gates": [
+      ["infra-change", 2, "G2"],
+      ["infra-change", 4, "G4"]
+    ],
+    "artifacts": [
+      ["infra-change", 2, "infra-plan.md", null]
+    ]
+  }
+]

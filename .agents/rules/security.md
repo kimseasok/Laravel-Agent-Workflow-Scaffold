@@ -49,7 +49,13 @@ The security baseline that every change meets. The topic files add rules for the
 
   Encrypted columns can't be searched, summed or sorted, so financial records that need querying stay Confidential and rely on storage-level encryption.
 
-  The details of how to exploit a vulnerability in released code that isn't fixed yet are Restricted until the fix is released. They stay out of the repository, `status.md`, commit messages and pull requests; the committed record says only where they are held, the place with restricted access recorded in `.agents/context/known-constraints.md`. If none is recorded, the user names one, and the work item that asked records it there. An agent that can't write to that place gives the details to the user in the session, and a role agent gives them in its report to the orchestrator, never in a file; the user stores them. The work item that fixes the flaw gets them the same way, from that place or from the user. Fixing the flaw necessarily shows it, so the fix, its regression test, and a title and pull request description that say what is fixed but not how to exploit it are allowed. A `BUG-n` or `SEC-n` for the flaw keeps its steps and evidence in the restricted place until the fix is released, and the fix is released promptly, usually as a [hotfix](../workflows/hotfix.md).
+  Unreleased vulnerability details follow these handling rules:
+
+  - Details that explain how to exploit a vulnerability in released code are Restricted until its fix is released.
+  - Keep them out of the repository, `status.md`, commit messages and pull requests. The committed record says only where they are held: a restricted place recorded in `.agents/context/known-constraints.md`. If none is recorded, the user names one and the work item records that location.
+  - An agent that cannot write there gives the details to the user in the session. A separate role agent gives them only in its report to the orchestrator, never in a file; the user stores them. The fixing work item receives them from that place or from the user.
+  - The fix and regression test may necessarily reveal the flaw. Their title, commit message and pull request description say what is fixed, not how to exploit it.
+  - A `BUG-n` or `SEC-n` keeps reproduction steps and evidence in the restricted place until release. Release the fix promptly, usually as a [hotfix](../workflows/hotfix.md).
 
 - **security.2** Keep a data inventory of where personal data lives (tables, columns, files, logs, third parties), so that the data can be exported and deleted on request (`database.22`). It is kept in `.agents/context/known-constraints.md`, Personal data inventory.
 

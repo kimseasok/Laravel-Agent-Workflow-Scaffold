@@ -6,7 +6,7 @@ Thank you for improving the Laravel Agent Workflow Scaffold. This repository con
 
 1. Read [AGENTS.md](AGENTS.md), especially **Maintaining the scaffold** and **Which instruction wins**.
 2. Read the **Changing or adding** section in the README of every `.agents/` folder your change touches.
-3. Check [README.md](README.md#validation-status) for the scaffold's current validation limits. Do not present an untested workflow as proven.
+3. Check [COMPATIBILITY.md](COMPATIBILITY.md) and [VALIDATION.md](VALIDATION.md) for the scaffold's current evidence and limits. Do not present an untested workflow as proven.
 4. Keep the change focused. Put unrelated corrections in separate branches and pull requests.
 
 Substantial changes to workflows, gates, role ownership or rule semantics should explain the problem and proposed behaviour before implementation, so maintainers can evaluate their effect across the scaffold.
@@ -49,6 +49,8 @@ Run these commands from the repository root:
 
 ```sh
 php .agents/scripts/build-register.php
+php .agents/scripts/test-scripts.php
+php .agents/scripts/test-workflows.php
 php .agents/scripts/check-agents.php
 php .agents/scripts/build-register.php --check
 ```

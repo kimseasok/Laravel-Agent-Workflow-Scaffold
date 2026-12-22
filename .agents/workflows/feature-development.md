@@ -34,7 +34,7 @@ intake → PRD → specification ............................... G1 Scope (the u
 - The orchestrator runs this workflow. It records every handoff, question, decision and gate in `status.md`, and checks each output against the role's "Done when" list and the template's "Checks before handoff". Checking a gate against the files is not reviewing the work.
 - Each role reads its core rule files always, and its area rule files only when the change touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess.
-- Agents ask the user before any irreversible or outward-facing action: pushing, merging, tagging, deploying, running migrations on a shared database, deleting data, sending messages or spending money (`git.10`, `deployment.1`). A standing approval recorded in `status.md` covers the actions it names, such as pushing to this work item's branch and updating its pull request.
+- Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
 - The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
 - Reviews and verification come from an agent that didn't write the work: a separate agent, or a new session that wrote none of it.
 

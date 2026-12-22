@@ -9,6 +9,8 @@ The core is plain Markdown. An agent tool can use it if it can read and write re
 ## Guide
 
 - [Check the validation status](#validation-status)
+- [Review compatibility evidence](COMPATIBILITY.md)
+- [Upgrade an installed copy](UPGRADING.md)
 - [Start in the right place](#start-here)
 - [Understand the operating model](#how-the-operating-model-works)
 - [Install the scaffold](#install-it-into-a-project)
@@ -26,7 +28,7 @@ The core is plain Markdown. An agent tool can use it if it can read and write re
 
 ## Validation status
 
-This scaffold is still being validated on real projects:
+The scaffold has been exercised through local setup, feature delivery, release simulation and a release refusal on a disposable Laravel 13 project. [COMPATIBILITY.md](COMPATIBILITY.md) records the exact version evidence, and [VALIDATION.md](VALIDATION.md) defines the automated and manual scenario protocols.
 
 - The installer and scripts have been tested on fresh Laravel 13 applications; the Laravel Boost integration has been tested with Boost 2.
 - `initialize-project` has been exercised on a fresh application as far as the user's project decisions in step 4.
@@ -276,14 +278,14 @@ Use [verify-implementation](.agents/prompts/verify-implementation.md) when the t
 | The tool cannot start an independent reviewer | The current session cannot pass review by reviewing itself | Stop, open a new session, run `review-changes`, then resume the work item |
 | Tests cannot be confirmed to use a separate test database | Running them could affect shared data | Do not run them until the project records and verifies a separate test database |
 | The working tree has unrelated changes when resuming | Switching branches or continuing could mix work | Tell the agent what the changes are; do not let it stash, discard or commit them without your direction |
-| The installer says `.agents/` already exists | The installer is install-only, not an updater | Do not rerun it over the project. There is currently no automated upgrade workflow; compare and merge later scaffold changes deliberately, and never overwrite filled context files with templates |
+| The installer says `.agents/` already exists | The installer is install-only | For a manifest-based installation, follow [UPGRADING.md](UPGRADING.md). A legacy installation needs one manual upgrade because it has no trustworthy baseline |
 | Production is down, degraded, corrupted or may be breached | Incident work takes priority over normal delivery | Run `handle-incident` |
 
 ## What stays with you
 
 - **Scope and release:** you approve what gets built at gate G1 and give the release Go or No-go at gate G6.
 - **Project decisions:** you decide ADRs that set or change project choices, and whether to accept a known risk.
-- **Irreversible and outward-facing actions:** pushing, opening or merging a pull request, tagging, deploying, migrating a shared database, deleting data, rotating secrets, sending messages and spending money require your approval. You may grant a recorded standing approval for a named scope, and a G6 Go may list the release actions it covers. High-risk actions identified by the [approval procedure](.agents/skills/request-approval/SKILL.md) still require individual approval.
+- **Irreversible and outward-facing actions:** the complete [approval action table](.agents/skills/request-approval/SKILL.md#actions-that-need-approval) defines what requires your approval; examples elsewhere do not narrow it. You may grant a recorded standing approval for a named scope, and a G6 Go may list the release actions it covers. The procedure identifies actions that still require individual approval.
 - **Critical findings and incidents:** agents are instructed to bring these to you immediately, including any path by which one tenant could reach another tenant's data.
 
 ## Visual assets
@@ -304,11 +306,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete contribution procedure. 
 - Rebuild the register and check the scaffold before finishing:
 
   ```sh
+  php .agents/scripts/test-scripts.php
+  php .agents/scripts/test-workflows.php
   php .agents/scripts/build-register.php
   php .agents/scripts/check-agents.php
   ```
 
-  `check-agents.php` must report no problems. In scaffold CI, also run `php .agents/scripts/build-register.php --check`. Project CI additionally runs `php .agents/scripts/sync-skills.php --check` for the configured skills folder.
+  The integration tests must pass and `check-agents.php` must report no problems. Scaffold CI also runs `php .agents/scripts/build-register.php --check`. Project CI runs `php .agents/scripts/sync-skills.php --check` for the configured skills folder.
 
 `AGENTS.md` and `CLAUDE.md` go into every project that installs the scaffold; this README stays in this repository.
 

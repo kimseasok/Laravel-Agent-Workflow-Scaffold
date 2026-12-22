@@ -17,6 +17,7 @@ A role that runs as a separate agent never asks. It returns `NEEDS APPROVAL: <ac
 
 If this skill and these files disagree, the files win.
 
+- [AGENTS.md](../../../AGENTS.md#ground-rules): the repository-wide approval boundary and precedence
 - [orchestrator.md](../../roles/orchestrator.md): Escalate to the user
 - `git.10`, in [the git rules](../../rules/git.md): push, merge, tag, release, delete branches, rewrite history
 - `deployment.1`, in [the deployment rules](../../rules/deployment.md): production deploys need the user's Go at gate G6

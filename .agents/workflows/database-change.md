@@ -2,7 +2,7 @@
 name: database-change
 description: Changes the schema or the data safely - ownership and tenancy, compatibility with running code (expand and contract), lock-free migrations, backfills as jobs, reviewed one-off data fixes, per-tenant migrations, deployment and rollback.
 track: Feature, Bug or Refactor / chore (as part of them); Bug for a stand-alone data fix
-roles: [orchestrator, software-architect, database-engineer, backend-engineer, test-engineer, code-reviewer, security-reviewer, devops-engineer, release-manager]
+roles: [orchestrator, software-architect, database-engineer, backend-engineer, test-engineer, code-reviewer, security-reviewer, qa-engineer, devops-engineer, release-manager]
 ---
 
 # Database change

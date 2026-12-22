@@ -59,7 +59,7 @@ Ground rules:
 - Redo no step that the evidence shows is done. Don't skip a step that the evidence doesn't support.
 - Missing or conflicting information becomes a Q-n in status.md. Never fill a gap with a guess.
 - Run tests only against the test database the project configures. If you can't confirm that it's separate from any shared database, ask me first.
-- Ask me before any irreversible or outward-facing action: pushing, opening a pull request, merging, tagging, deploying, running migrations on a shared database, deleting data, rewriting git history, sending messages or spending money. An approval given in an earlier session covers only the action it named; ask again for anything new. A standing approval recorded in status.md, or a G6 Go recorded with its list in release.md, still counts, within the limits .agents/skills/request-approval/SKILL.md sets.
+- Use the complete action table in .agents/skills/request-approval/SKILL.md. A one-off approval expires when its session ends. Apply the recorded exceptions there for standing approvals, a G6 Go, and advance rollback approval, within their named scope and limits.
 - Stop and wait for me wherever the workflow says I decide.
 - Record every handoff, question, decision and gate in status.md as you go, so that another session can resume from it.
 
