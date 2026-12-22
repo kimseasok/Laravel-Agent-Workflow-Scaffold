@@ -22,7 +22,7 @@ A skill adds no rules. Each one names the files it is based on under "Source of 
 | 6 | [record-finding](record-finding/SKILL.md) | A review, test, checklist or audit finds a problem, or a finding's status changes | [audit-finding](../templates/qa/audit-finding.md), [defect-report](../templates/qa/defect-report.md) |
 | 7 | [verify-claim](verify-claim/SKILL.md) | Verifying fixes, checking claims before a gate, resuming work | [independent-verification](../workflows/independent-verification.md) |
 | 8 | [fill-context](fill-context/SKILL.md) | Filling in `.agents/context/`, or updating it when a recorded fact changes | [The context README](../context/README.md) |
-| 9 | [request-approval](request-approval/SKILL.md) | The next step is irreversible or reaches outside the repository | `git.10`, `deployment.1`, [orchestrator.md](../roles/orchestrator.md) |
+| 9 | [request-approval](request-approval/SKILL.md) | The next step is irreversible or reaches outside the repository | [AGENTS.md](../../AGENTS.md#ground-rules), `git.10`, `deployment.1`, [orchestrator.md](../roles/orchestrator.md) |
 | 10 | [design-ui](design-ui/SKILL.md) | A Feature work item changes the UI, or a bug fix changes what users see or do | [ui-ux-designer.md](../roles/ui-ux-designer.md), the [ui-design](../templates/design/ui-design.md) template, [design-system](../context/design-system.md) |
 
 ## Which roles use each skill

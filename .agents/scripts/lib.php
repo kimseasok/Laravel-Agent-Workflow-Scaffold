@@ -184,3 +184,58 @@ function skillMarker(string $name, string $dir): string
 {
     return "<!-- Copied from .agents/skills/$name/ by .agents/scripts/sync-skills.php (source ".skillHash($dir)."). Edit the source, then run the script again. -->";
 }
+
+/** Files owned by the scaffold upgrade mechanism, keyed by their path relative to the repository root. */
+function scaffoldFiles(string $root): array
+{
+    $agents = slash($root).'/.agents';
+    $files = [];
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($agents, FilesystemIterator::SKIP_DOTS));
+    foreach ($iterator as $file) {
+        $path = slash($file->getPathname());
+        $rel = substr($path, strlen($agents) + 1);
+        if (! $file->isFile() || $file->isLink() || ! isScaffoldOwnedPath(".agents/$rel")) {
+            continue;
+        }
+        $files[".agents/$rel"] = hash_file('sha256', $path);
+    }
+    ksort($files);
+
+    return $files;
+}
+
+function isScaffoldOwnedPath(string $path): bool
+{
+    return str_starts_with($path, '.agents/')
+        && ! preg_match('~[\\\\:\x00-\x1f]~', $path)
+        && array_intersect(explode('/', $path), ['', '.', '..']) === []
+        && ! in_array($path, ['.agents/context', '.agents/runtime', '.agents/SCAFFOLD', '.agents/scaffold-manifest.json'], true)
+        && ! str_starts_with($path, '.agents/context/')
+        && (! str_starts_with($path, '.agents/runtime/') || $path === '.agents/runtime/README.md');
+}
+
+/** The upgrade baseline written into an installed project. Root instruction files are deliberately user-owned. */
+function scaffoldManifest(string $sourceRoot): array
+{
+    $files = scaffoldFiles($sourceRoot);
+    $fingerprint = hash('sha256', implode("\n", array_map(
+        fn (string $path, string $hash): string => "$path\0$hash",
+        array_keys($files),
+        array_values($files),
+    )));
+
+    return [
+        'format' => 1,
+        'source_fingerprint' => $fingerprint,
+        'files' => $files,
+    ];
+}
+
+function writeScaffoldManifest(string $sourceRoot, string $targetRoot): void
+{
+    $json = json_encode(scaffoldManifest($sourceRoot), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    if ($json === false || file_put_contents("$targetRoot/.agents/scaffold-manifest.json", "$json\n") === false) {
+        fwrite(STDERR, "Can't write $targetRoot/.agents/scaffold-manifest.json\n");
+        exit(2);
+    }
+}

@@ -51,7 +51,7 @@ intake and eligibility → change, with a test for any behaviour change ...... G
 - The documents are `status.md`, holding the request and an acceptance criterion of one to three lines, and `code-review.md`. Nothing else is required.
 - Each role follows its role file, the core rule files listed for it in the [rules README](../rules/README.md#which-rules-each-role-follows) on every task, and its area rule files when the change touches their area.
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess.
-- Agents ask the user before any irreversible or outward-facing action: pushing, opening a pull request, merging (`git.10`). A standing approval recorded in `status.md` covers the actions it names.
+- Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
 - The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
 - The review comes from an agent that didn't write the change: a separate agent, or a new session that wrote none of it.
 

@@ -65,7 +65,7 @@ What must be documented, where it lives, and how it is kept true.
 
 - **documentation.9** Write from the code as shipped. Run every command, and try every example, that you document.
 - **documentation.10** Use plain language and short sentences, with headings named after tasks ("Configure billing webhooks"). Use terms from `domain-glossary.md`.
-- **documentation.11** Keep one source of truth per topic, and link to it instead of copying.
+- **documentation.11** Keep one source of truth per topic, and link to it instead of copying. Self-contained agent instructions may repeat a canonical safety block only when an automated consistency check enforces exact agreement.
 - **documentation.12** Diagrams SHOULD be text-based (for example Mermaid), so that changes show up in diffs.
 - **documentation.13** Code comments explain why. PHPDoc is used for types the language cannot express. A `TODO` names an issue or work item (`coding-standards.17`).
 - **documentation.14** Docs MUST NOT contain secrets, real credentials or real personal data. *(High.)*

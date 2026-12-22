@@ -38,7 +38,7 @@ intake → impact analysis → (design, if structure changes) → plan, with the
 - The gates are the Refactor / chore track's: G2, G3, G4 and G6, as `orchestrator.md` defines them under "Gates on each track", plus G5 when the user approved behaviour changes. The others are recorded as "N/A on this track".
 - Each role reads its core rule files always, and its area rule files only when the change touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess.
-- Agents ask the user before any irreversible or outward-facing action: pushing, merging, tagging, deploying, running migrations on a shared database, deleting data, sending messages or spending money (`git.10`, `deployment.1`). A standing approval recorded in `status.md` covers the actions it names.
+- Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
 - The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
 - Reviews and verification come from an agent that didn't write the work: a separate agent, or a new session that wrote none of it.
 

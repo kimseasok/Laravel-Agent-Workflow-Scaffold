@@ -115,6 +115,8 @@ Because of rule 1, the role files hard-code nothing about this project's stack. 
 
 ## What needs your approval
 
+The complete list of irreversible and outward-facing actions is the [request-approval action table](../skills/request-approval/SKILL.md#actions-that-need-approval). The orchestrator's escalation list must stay exhaustive; examples elsewhere never narrow that table.
+
 The orchestrator stops and asks you before the actions below. A role run as a separate agent never asks you itself: it returns a `NEEDS APPROVAL:` line, and the orchestrator asks. Each approval covers one action, unless you grant a standing approval for named actions, or your Go at G6 lists them ([request-approval](../skills/request-approval/SKILL.md)).
 
 - approving scope (G1) or a release (G6);

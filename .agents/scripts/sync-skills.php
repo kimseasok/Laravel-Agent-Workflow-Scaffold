@@ -32,13 +32,14 @@ foreach ($args as $arg) {
     }
 }
 
-$agents = agentsDir();
-$root = dirname($agents);
+$agents = slash((string) realpath(agentsDir()));
+$root = slash((string) realpath(dirname($agents)));
 $targetDir = normalizePath("$root/$target");
 if (! str_starts_with($targetDir, "$root/") || $targetDir === $agents || str_starts_with($targetDir, "$agents/")) {
     fwrite(STDERR, "The target must be inside the repository and outside .agents/.\n");
     exit(2);
 }
+assertNoSymlinkComponents($root, $targetDir);
 
 $outOfDate = [];
 $skipped = [];
@@ -50,6 +51,7 @@ foreach (glob("$agents/skills/*", GLOB_ONLYDIR) as $sourceDir) {
     }
     $sources[] = $name;
     $destDir = "$targetDir/$name";
+    assertNoSymlinkComponents($root, $destDir);
 
     if (is_file("$destDir/SKILL.md") && ! isOurs(read("$destDir/SKILL.md"))) {
         echo "  skipped    $name: $target/$name wasn't made by this script, so it is left alone\n";
@@ -57,13 +59,43 @@ foreach (glob("$agents/skills/*", GLOB_ONLYDIR) as $sourceDir) {
 
         continue;
     }
+    $manifestPath = "$destDir/.sync-manifest.json";
+    if (is_dir($destDir) && ! is_file("$destDir/SKILL.md") && ! isOurManifest($manifestPath) && directoryEntries($destDir) !== []) {
+        echo "  skipped    $name: $target/$name already has files and wasn't made by this script, so it is left alone\n";
+        $skipped[] = $name;
+
+        continue;
+    }
 
     $changed = false;
     $isNew = ! is_file("$destDir/SKILL.md");
+    $sourceFiles = [];
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($sourceDir, FilesystemIterator::SKIP_DOTS));
     foreach ($iterator as $file) {
         $rel = substr(slash($file->getPathname()), strlen(slash($sourceDir)) + 1);
-        $wanted = copyOf($file->getPathname(), "$destDir/$rel", $name, $sourceDir, $agents, $targetDir);
+        $sourceFiles[$rel] = $file->getPathname();
+    }
+    ksort($sourceFiles);
+    $wantedFiles = array_keys($sourceFiles);
+    $previousFiles = manifestFiles($manifestPath);
+    $staleFiles = array_values(array_diff($previousFiles, $wantedFiles));
+    if ($staleFiles !== []) {
+        $changed = true;
+        if (! $check) {
+            foreach ($staleFiles as $rel) {
+                $stale = "$destDir/$rel";
+                assertNoSymlinkComponents($root, $stale);
+                if (is_file($stale)) {
+                    unlink($stale);
+                    removeEmptyParents(dirname($stale), $destDir);
+                }
+            }
+        }
+    }
+    foreach ($sourceFiles as $rel => $sourceFile) {
+        $destination = "$destDir/$rel";
+        assertNoSymlinkComponents($root, $destination);
+        $wanted = copyOf($sourceFile, $destination, $name, $sourceDir, $agents, $targetDir);
         $current = is_file("$destDir/$rel") ? read("$destDir/$rel") : null;
         if ($current === $wanted) {
             continue;
@@ -74,6 +106,17 @@ foreach (glob("$agents/skills/*", GLOB_ONLYDIR) as $sourceDir) {
                 mkdir(dirname("$destDir/$rel"), 0777, true);
             }
             file_put_contents("$destDir/$rel", $wanted);
+        }
+    }
+    assertNoSymlinkComponents($root, $manifestPath);
+    $wantedManifest = manifest($wantedFiles);
+    if (! is_file($manifestPath) || read($manifestPath) !== $wantedManifest) {
+        $changed = true;
+        if (! $check) {
+            if (! is_dir($destDir)) {
+                mkdir($destDir, 0777, true);
+            }
+            file_put_contents($manifestPath, $wantedManifest);
         }
     }
     if ($changed) {
@@ -110,7 +153,67 @@ exit(0);
 
 function isOurs(string $skill): bool
 {
-    return str_contains($skill, 'by .agents/scripts/sync-skills.php');
+    return preg_match('#^<!-- Copied from \.agents/skills/[a-z0-9-]+/ by \.agents/scripts/sync-skills\.php \(source [a-f0-9]{12}\)\. Edit the source, then run the script again\. -->$#m', $skill) === 1;
+}
+
+/** @return list<string> */
+function directoryEntries(string $dir): array
+{
+    return array_values(array_diff(scandir($dir) ?: [], ['.', '..']));
+}
+
+/** Reject a target whose existing path components include symlinks, which could escape the repository. */
+function assertNoSymlinkComponents(string $root, string $targetDir): void
+{
+    $relative = substr($targetDir, strlen($root) + 1);
+    $current = $root;
+    foreach (explode('/', $relative) as $part) {
+        $current .= "/$part";
+        if (is_link($current)) {
+            fwrite(STDERR, "The target must not pass through symlinks: $current\n");
+            exit(2);
+        }
+    }
+}
+
+/** @return list<string> */
+function manifestFiles(string $path): array
+{
+    if (! is_file($path)) {
+        return [];
+    }
+    $manifest = json_decode(read($path), true);
+    if (! is_array($manifest) || ($manifest['generated_by'] ?? null) !== '.agents/scripts/sync-skills.php' || ! is_array($manifest['files'] ?? null)) {
+        return [];
+    }
+
+    return array_values(array_filter($manifest['files'], fn ($file) => is_string($file) && $file !== '' && ! str_starts_with($file, '/') && ! str_contains($file, '..')));
+}
+
+function isOurManifest(string $path): bool
+{
+    if (! is_file($path) || is_link($path)) {
+        return false;
+    }
+    $manifest = json_decode(read($path), true);
+
+    return is_array($manifest) && ($manifest['generated_by'] ?? null) === '.agents/scripts/sync-skills.php';
+}
+
+function manifest(array $files): string
+{
+    return json_encode([
+        'generated_by' => '.agents/scripts/sync-skills.php',
+        'files' => array_values($files),
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n";
+}
+
+function removeEmptyParents(string $dir, string $stop): void
+{
+    while ($dir !== $stop && str_starts_with($dir, "$stop/") && is_dir($dir) && ! is_link($dir) && directoryEntries($dir) === []) {
+        rmdir($dir);
+        $dir = dirname($dir);
+    }
 }
 
 /** The content a copied file should have: links rewritten for its new place, and the marker in SKILL.md. */

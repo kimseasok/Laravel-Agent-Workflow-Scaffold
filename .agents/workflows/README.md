@@ -86,7 +86,7 @@ security-audit, qa-audit → remediation through hotfix | bug-fix | refactoring
 - **The orchestrator runs it.** It records every handoff, question, decision and gate in `status.md`, and checks each output against the role's "Done when" list and the template's "Checks before handoff".
 - **Each role follows its own rules.** That means its role file, the core rule files listed for it in the [rules README](../rules/README.md#which-rules-each-role-follows) on every task, and its area rule files when the change touches their area.
 - **No guessing.** Missing or conflicting information becomes a `Q-n`.
-- **You approve outward-facing and irreversible actions.** That covers pushing, merging, tagging, deploying, running migrations on a shared database, deleting data, sending messages and spending money (`git.10`, `deployment.1`). One approval covers one action, unless you grant a standing approval for named actions or your Go at G6 lists them, as [request-approval](../skills/request-approval/SKILL.md) describes.
+- **You approve outward-facing and irreversible actions.** Use the [request-approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval) for the full action table, session expiry and recorded exceptions (`git.10`, `deployment.1`).
 - **Only you accept a risk.** A Medium finding left unfixed needs your acceptance, recorded in `status.md`.
 
 ## What you decide

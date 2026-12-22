@@ -217,7 +217,7 @@ Every track that merges code passes G4 before it merges (`git.9`). A gate a trac
 
 - requirements are missing, ambiguous or in conflict, and the answer changes what gets built;
 - scope grows beyond `brief.md`;
-- an action is irreversible or outward-facing: deploying, running migrations on a shared database, deleting data, rewriting git history, pushing, publishing, sending messages, spending money;
+- an action is irreversible or outward-facing: pushing, opening or commenting on a pull request, merging, tagging, creating a release, deleting a branch, rewriting git history, deploying, running migrations on a shared database, changing production configuration, rotating secrets, rolling back, deleting or repairing shared data, using production data, publishing, sending messages, or spending money ([request-approval](../skills/request-approval/SKILL.md));
 - a Critical finding is raised;
 - a production incident is declared, or a breach is suspected;
 - the same gate fails twice for the same reason.

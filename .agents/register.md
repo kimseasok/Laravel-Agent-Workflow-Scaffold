@@ -18,7 +18,7 @@ The tables between the "generated" markers are built from each file's own frontm
 | [context/](context/README.md) | 12 | The project's facts and decisions, holding all 135 rule decisions |
 | [skills/](skills/README.md) | 10 | Procedures, one `SKILL.md` each |
 | [runtime/](runtime/README.md) | - | Work item folders, created as work starts. Not counted, so that the register doesn't change with every work item |
-| [scripts/](scripts/README.md) | 5 | Scripts that install, check and maintain `.agents/`, run with PHP: build-register.php, check-agents.php, install.php, lib.php, sync-skills.php |
+| [scripts/](scripts/README.md) | 8 | Scripts that install, check and maintain `.agents/`, run with PHP: build-register.php, check-agents.php, install.php, lib.php, sync-skills.php, test-scripts.php, test-workflows.php, upgrade.php |
 <!-- end generated: totals -->
 
 Each folder also has a `README.md`. At the top level, [README.md](README.md) is the entry point and this file is the register. Outside `.agents/`, [AGENTS.md](../AGENTS.md) at the repository root is what agents read first, and it points them here. [CLAUDE.md](../CLAUDE.md) only imports `AGENTS.md`, for Claude Code.
@@ -121,7 +121,7 @@ Each folder also has a `README.md`. At the top level, [README.md](README.md) is 
 | [bug-fix.md](workflows/bug-fix.md) | Fixes behaviour that differs from what was intended | Bug | 16 |
 | [change-request.md](workflows/change-request.md) | Handles a change to scope or behaviour the user already approved | Feature | 5 |
 | [code-review.md](workflows/code-review.md) | Reviews a diff, branch or uncommitted changes for correctness and rule compliance | Every track that changes code, at gate G4; Spike when a review is requested on its own | 10 |
-| [database-change.md](workflows/database-change.md) | Changes the schema or the data safely | Feature, Bug or Refactor / chore (as part of them); Bug for a stand-alone data fix | 9 |
+| [database-change.md](workflows/database-change.md) | Changes the schema or the data safely | Feature, Bug or Refactor / chore (as part of them); Bug for a stand-alone data fix | 10 |
 | [feature-development.md](workflows/feature-development.md) | The full route for new or changed behaviour | Feature | 18 |
 | [hotfix.md](workflows/hotfix.md) | Ships an urgent fix to production ahead of the regular release | Bug (expedited) | 14 |
 | [incident-management.md](workflows/incident-management.md) | Responds to a production incident or suspected security breach | Incident. Operational work, not a delivery track; its fixes run as their own work items, through hotfix, bug-fix or database-change | 10 |

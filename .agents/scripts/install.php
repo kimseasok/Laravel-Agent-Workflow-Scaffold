@@ -15,6 +15,7 @@ declare(strict_types=1);
  *   - AGENTS.md and CLAUDE.md: created if missing. Otherwise everything already in the file is kept, and the
  *     scaffold's text is added before a Laravel Boost block if there is one (a Laravel 13 app ships both files
  *     with one), or at the end;
+ *   - .agents/scaffold-manifest.json, an upgrade baseline for files owned by the scaffold;
  *   - .claude/skills/, through sync-skills.php, unless --no-skills is given.
  * It stops without writing anything if <repository> already has .agents/, has a composer.json for something other
  * than a Laravel app, or if this copy of .agents/ isn't the scaffold (no SCAFFOLD marker, or context filled in).
@@ -92,7 +93,7 @@ echo "  .agents/      ".($dryRun ? 'would be copied' : 'copied').", $copied file
 // 2. AGENTS.md and CLAUDE.md: create them, or add our text and keep what is there:
 //    before a <laravel-boost-guidelines> block if there is one, otherwise at the end.
 $boost = [];
-foreach (['AGENTS.md' => '.agents/README.md', 'CLAUDE.md' => '@AGENTS.md'] as $file => $sign) {
+foreach (['AGENTS.md', 'CLAUDE.md'] as $file) {
     $ours = read("$source/$file");
     if (! is_file("$target/$file")) {
         $dryRun || file_put_contents("$target/$file", $ours);
@@ -101,7 +102,7 @@ foreach (['AGENTS.md' => '.agents/README.md', 'CLAUDE.md' => '@AGENTS.md'] as $f
         continue;
     }
     $theirs = read("$target/$file");
-    if (str_contains($theirs, $sign)) {
+    if (hasScaffoldInstructions($file, $theirs)) {
         echo "  $file     already points to the scaffold, left as it is\n";
 
         continue;
@@ -133,6 +134,18 @@ if (! $skills) {
     }
 }
 
+// 4. Record the exact installed scaffold files, then validate the result. Root instruction files are merged
+// with project-owned content and are intentionally outside this automatic upgrade baseline.
+if (! $dryRun) {
+    writeScaffoldManifest($source, $target);
+    echo "  .agents/scaffold-manifest.json  upgrade baseline written\n";
+    echo "\nValidating the installed scaffold:\n";
+    passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg("$target/.agents/scripts/check-agents.php"), $status);
+    if ($status !== 0) {
+        fail('the files were installed, but check-agents.php found problems. Review the output above before using the scaffold.');
+    }
+}
+
 if ($boost !== []) {
     echo "\nNote: ".implode(' and ', $boost).' '.(count($boost) > 1 ? 'hold' : 'holds').' Laravel Boost guidelines. boost:install rewrites only the <laravel-boost-guidelines> block, so the added text stays.';
 }
@@ -153,4 +166,16 @@ function fail(string $message): never
 {
     fwrite(STDERR, "install: $message\n");
     exit(2);
+}
+
+/** Whether a root instruction file contains this scaffold's actual marker or its pre-marker canonical import. */
+function hasScaffoldInstructions(string $file, string $text): bool
+{
+    if (str_contains($text, "<!-- laravel-agent-workflow-scaffold:$file -->")) {
+        return true;
+    }
+
+    return $file === 'AGENTS.md'
+        ? preg_match('#^Instructions for AI agents working in this repository\. Work here follows the role-based workflow in \[\.agents/\]\(\.agents/README\.md\)\.#m', $text) === 1
+        : preg_match('/^@AGENTS\.md\s*$/m', $text) === 1;
 }

@@ -180,6 +180,7 @@ A few rules set a default rather than a universal practice. Each holds until the
 To change a rule:
 
 1. Edit it in place, keeping its ID.
+   Long rules may use labelled sub-bullets to separate invariants, mechanisms and tests without creating new IDs or changing their meaning.
 2. Never renumber or reuse an ID, because earlier findings cite them. To drop a rule, keep its ID and replace the text with *Retired*, the date and the reason.
 3. A new rule takes the next unused number in its file, even if it sits under an earlier heading.
 4. If the rule depends on a project choice, add a row to the file's Project decisions table.

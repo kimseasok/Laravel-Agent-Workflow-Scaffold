@@ -33,7 +33,7 @@ intake → reproduce → (intended behaviour) → triage → failing regression 
 - The gates are the Bug track's: G3, G4, G5 and G6, as `orchestrator.md` defines them under "Gates on each track". G1 and G2 are recorded as "N/A on this track".
 - Each role reads its core rule files always, and its area rule files only when the fix touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess, including about the cause of the bug.
-- Agents ask the user before any irreversible or outward-facing action: pushing, merging, tagging, deploying, running migrations on a shared database, deleting data, sending messages or spending money (`git.10`, `deployment.1`). A standing approval recorded in `status.md` covers the actions it names.
+- Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
 - The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
 - Reviews and verification come from an agent that didn't write the work: a separate agent, or a new session that wrote none of it.
 
@@ -78,7 +78,7 @@ Write a test that fails on the current code because of the bug (`testing.2`). Re
 
 ### 7. Tests pass (test-engineer) ∥ docs (technical-writer) ∥ deployment notes (devops-engineer)
 
-- test-engineer: the regression test now passes, and so does the full suite. Update `test-report.md`.
+- test-engineer: the regression test now passes, and so does the full suite. Update `test-report.md` using Part A of [.agents/templates/qa/test-execution-report.md](../templates/qa/test-execution-report.md).
 - technical-writer: if users notice the change, add a changelog entry to the unreleased section (`documentation.7`), and update any documentation the fix affects. This is done on the branch, so that it is reviewed and merges with the fix (`documentation.1`).
 - devops-engineer, when `tasks.md` or `implementation.md` lists deploy-affecting items (new env vars, migrations, data fixes, queues or scheduled tasks, runtime or service changes): writes the Deployment notes section of `implementation.md` for the fix. When nothing is listed, the owning engineer writes "None beyond the standard pipeline" there. release-management step 3 combines the notes of every work item in the release into its one `deployment.md` and `rollback-plan.md`.
 
@@ -87,7 +87,7 @@ Write a test that fails on the current code because of the bug (`testing.2`). Re
 ### 8. Review (code-reviewer ∥ security-reviewer, if triage says so)
 
 - Push the branch and open a pull request (`git.8`), with the user's approval or under a standing approval. Wait for CI on the pushed commit.
-- Review that commit, docs included, with [code-review](code-review.md). Findings loop back to the owner, and the reviewer verifies each fix.
+- Review that commit, docs included, with [code-review](code-review.md). Write `code-review.md` from [.agents/templates/qa/code-review-report.md](../templates/qa/code-review-report.md). Findings loop back to the owner, and the reviewer verifies each fix.
 
 **Gate G4. The orchestrator checks,** as `orchestrator.md` defines G4: `code-review.md` is Approve on the head commit (record-only commits after it don't count, as `orchestrator.md`'s G4 says); no open Critical or High finding, in `security-review.md` too if triage asked for it; every Medium verified or accepted by the user; CI green on that commit.
 

@@ -38,13 +38,13 @@ intake → survey → context draft → the user's decisions, in two rounds ....
 - **Outputs of steps 5 to 8.** backend-engineer and database-engineer write their sections of `implementation.md` from `.agents/templates/engineering/implementation-report.md`, and devops-engineer its Tooling and CI section: what each built, the files, the rules it applied and the checks it ran. test-engineer writes `test-report.md` (Part A of `.agents/templates/qa/test-execution-report.md`), and technical-writer writes `docs.md` from `.agents/templates/release/docs-report.md`. The reviewers in step 9 review the branch against these, `architecture-design.md` and the decisions in `status.md`. For an existing app, where step 5 is skipped, they are written for whatever steps 6 to 8 change.
 - **Meet the review's checks while building.** Before building, each role in steps 5 to 8 reads the checklists its reviewers will use for what it touches: [code-review](../checklists/code-review.md) and its area table, [tenant-isolation](../checklists/tenant-isolation.md) and [security-review](../checklists/security-review.md). The review still runs independently in step 9.
 - Everything is committed on the branch `chore/<work-item-id>`, the work item folder included, and merges through one pull request at the end ([runtime README](../runtime/README.md#where-work-items-live)).
-- Agents ask the user before any irreversible or outward-facing action: pushing, creating remote repositories, changing repository settings, provisioning paid services or deploying (`git.10`, `deployment.1`). A standing approval recorded in `status.md` covers the actions it names.
+- Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval). Ask before creating remote repositories, changing repository settings or provisioning paid services.
 
 ## Steps
 
 ### 1. Intake (orchestrator)
 
-- Create the branch `chore/<work-item-id>` (orchestrator.md, Branches), the work item folder and `status.md`, with track Setup.
+- Create the branch `chore/<work-item-id>` (orchestrator.md, Branches), the work item folder and `status.md` from [.agents/templates/orchestration/work-item-status.md](../templates/orchestration/work-item-status.md), with track Setup.
 - If the repository has no commit yet, there is no default branch for the setup's pull request to merge into. With the user's approval, create it with an empty first commit, `git commit --allow-empty -m "chore: initial commit"`, the one commit `git.1` allows on the default branch. Then create the branch.
 - If the scaffold install isn't committed yet (`.agents/`, the changes to `AGENTS.md` and `CLAUDE.md`, and the skill copies in `.claude/skills/`), commit it as the first commit on this branch, `chore(<work-item-id>): install the .agents scaffold`, before anything else changes. It reaches the default branch with the setup's pull request (`git.1`).
 - Decide which case applies, and record it with the evidence:
@@ -178,7 +178,8 @@ Confirm the environment rows of `technology-stack.md` and the CI and hosting row
 
 - The user approves the context files and the setup. Record it in `status.md`, and set each context file's `status` to `approved`.
 - Run `php .agents/scripts/check-agents.php --setup` and record its output in `status.md`. Apart from approving the context files, each item it lists is recorded as an open `Q-n`. Work it still lists, such as a context file to fill in or the Commands table, goes back to its step, and then needs the review in step 9 again: after G4, only record-only commits are made (`orchestrator.md`, G4).
-- Commit, then merge the pull request with the user's approval (`git.9`, `git.10`). From then on, every new branch starts from a default branch whose context is filled in.
+- Before merging, record the user's approval of the merge in `status.md`, set Active session back to none and Next to the merge, and commit. That is the work item's last commit: nothing is committed to the default branch directly (`git.1`).
+- Merge the pull request with the user's approval (`git.9`, `git.10`). The merge commit and the CI result on the default branch are recorded by the first release, in its release pull request ([runtime README](../runtime/README.md#where-work-items-live)). From then on, every new branch starts from a default branch whose context is filled in.
 
 ## Done when
 

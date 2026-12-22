@@ -1,5 +1,7 @@
 # AGENTS.md
 
+<!-- laravel-agent-workflow-scaffold:AGENTS.md -->
+
 Instructions for AI agents working in this repository. Work here follows the role-based workflow in [.agents/](.agents/README.md). Read this file first, then the files it points to. "The user" means the person you work for; "you" means the agent.
 
 ## What this repository is
@@ -102,6 +104,6 @@ When `.agents/SCAFFOLD` exists, this repository is the scaffold itself:
 
 - **Leave `.agents/context/` unfilled,** with every file at `status: template`, and leave the Commands table above unfilled. Don't run initialize-project here, and create no work items.
 - **Change a file as its folder README describes** under "Changing or adding". In the same change, update that README, and run `php .agents/scripts/build-register.php` to update [.agents/register.md](.agents/register.md).
-- **Run `php .agents/scripts/check-agents.php` before finishing a change.** It must report no problems ([scripts README](.agents/scripts/README.md)).
+- **Run the scaffold validation suite before finishing a change:** `php .agents/scripts/test-scripts.php`, `php .agents/scripts/test-workflows.php`, `php .agents/scripts/build-register.php --check` and `php .agents/scripts/check-agents.php`. Every command must pass ([scripts README](.agents/scripts/README.md)).
 - **Never renumber or reuse a rule ID.** Keep every link and rule ID resolving.
 - **Keep agent instructions in this file.** `CLAUDE.md` only imports it, for Claude Code, so instructions written there reach Claude Code alone.
