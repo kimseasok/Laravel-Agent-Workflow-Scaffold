@@ -15,6 +15,7 @@ Records what each engineer built, how it differs from the plan, and how to check
 
 **How to fill it in.**
 
+- Each owner returns diagram coverage with their task IDs. The designated writer combines these entries in the single Diagram coverage section. For parallel reports the orchestrator assembles the returned text.
 - Copy the header and task table once, then add your role's section from the block below. Replace every `<placeholder>`.
 - Keep every field in your section. If a field does not apply, write "None" and say why.
 - Don't guess. Describe the code as it is now, and name the files. If something is unfinished, say so.
@@ -99,6 +100,9 @@ Records what each engineer built, how it differs from the plan, and how to check
 - Rollback concerns: <for each `down()`, whether it is safe and what data it would lose; side effects that can't be undone (`deployment.13`)>
 - Post-deploy checks: <what to check for this work item>
 
+## Diagram coverage
+<Identify changed behavior and the model sections updated or rechecked, including validation evidence and outstanding differences. If none apply, cite the exclusion.>
+
 ## Questions and deviations raised
 - Q-<n>: <question raised while building>
 - <SHOULD rule not followed, the reason, and where it is recorded (status.md or an ADR)>
@@ -113,6 +117,8 @@ Records what each engineer built, how it differs from the plan, and how to check
 - "How to verify" works for someone who did not write the code.
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) and [design diagrams](../../skills/design-diagrams/SKILL.md).
 
 - Roles: `.agents/roles/database-engineer.md`, `.agents/roles/backend-engineer.md`, `.agents/roles/frontend-engineer.md`, `.agents/roles/integration-engineer.md`, `.agents/roles/ai-engineer.md`
 - Templates: [implementation-plan.md](implementation-plan.md), `.agents/templates/qa/independent-verification.md`

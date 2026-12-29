@@ -38,7 +38,7 @@ Scope: <whole application | module <name> | one concern>
 What I already know or require:
 <constraints, preferences, budgets or deadlines, or "nothing yet">
 
-Work on the work item's docs/ branch, created in step 1 and named as .agents/roles/orchestrator.md (Branches) says, and commit the work item folder there. In step 8, push, open the pull request and merge it, each with my approval or under a standing approval.
+Work on the work item's docs/ branch, created in step 1 and named as .agents/roles/orchestrator.md (Branches) says, and commit the work item folder there only in git mode. In step 8, push, open the pull request and merge it, each with my approval or under a standing approval.
 
 Run each step with the role the workflow names. Start each role as a separate agent, giving it its file from .agents/roles/, the work item folder and the inputs and output the step names (where the step names none, those its role file lists). If you can't start separate agents, take on one role at a time by reading its file, and record the current role in status.md.
 

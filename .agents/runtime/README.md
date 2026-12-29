@@ -23,23 +23,24 @@ Code, migrations, tests and documentation don't go here. They go into the Larave
 
 ## Rules for this folder
 
-- **No secrets, and no real personal data.** Refer to tenants and users by ID, and redact logs and error messages before pasting them (`git.5`).
-- **It is committed with the work.** See [Where work items live](#where-work-items-live). A project that wants another rule records it in `.agents/context/repository-map.md`.
-- **Never rewrite a closed work item.** A later change gets its own work item, which links back to this one.
+Keep secrets, real personal data and restricted details out of all records. Preserve closed records unchanged. Link later work back by ID. Check ownership before resuming or switching branches.
 
 ## Where work items live
 
-Work item folders are committed, so that every session, reviewer and teammate sees the same record, and the ADRs and release records they hold stay reachable from `.agents/context/decision-index.md` and `current-release.md`.
+Read the Runtime policy row of [repository-map.md](../context/repository-map.md) even before initialization. A scaffold checkout tracks only this README. Installed projects use the mode selected at installation.
 
-- **On the work item's branch.** The orchestrator creates the branch at intake ([orchestrator.md › Branches](../roles/orchestrator.md#branches)), and the folder is committed there with the work. It reaches the default branch when the work item's pull request merges.
-- **Records written after the work item's merge** go in the release pull request, if they are written before it merges. Records written after the release pull request merges, such as the regression results, `release.md` with the Go, the post-release checks and closing, go in a close pull request, `chore/<release work item>-close`, which changes no code ([release-management](../workflows/release-management.md)). A hotfix uses its merge-back pull request instead.
-- **Work items that change no code,** such as a Spike, an audit or an incident, are committed on their own `docs/<work-item-id>` branch, and merged when they close.
-- **Work in flight on other branches** isn't in this folder on the default branch. [resume-task](../prompts/resume-task.md) also lists the work item folders on every local branch, with `git ls-tree -d --name-only <branch> .agents/runtime/`.
-- **One session per work item.** `status.md` names the active session; another session doesn't work on the item at the same time.
+| Mode | Where to write and resume | Git handling |
+| --- | --- | --- |
+| `local` (default) | Ignored folders here, shared across branches in one working tree. Use the branch recorded in status.md. Other clones need an approved recovery copy. | Never stage the folders. |
+| `git` | Folders here on their work item branches. Also inspect other local branches with `git ls-tree -d --name-only BRANCH .agents/runtime/` and `git show`. | Commit safe records on their own branch. Post-merge records follow the release, close or hotfix merge-back procedure. |
+| `external` | Use the recorded authorized store and access controls for discovery, ownership, writes and recovery. Confirm the location before intake. | Keep runtime excluded. Never silently fall back to a local copy. |
 
-A project that keeps work items out of git instead, or commits them elsewhere, records that in `.agents/context/repository-map.md`. Then ADRs must be copied to where the project keeps decisions, because links to them from the context files would break.
+Workflow references to a work item folder mean the selected store. Instructions to commit, merge or share records always apply to durable project outputs and only include runtime files under `git`. For a records-only task with no repository diff, verify delivery in the approved store and record why the Git steps are inapplicable. Never skip review of published documentation, code, context or release changes. Never force-add ignored records without explicit approval for those paths.
 
-## Checking where work stands
+## Recovery and retention
 
-- [resume-task](../prompts/resume-task.md), with no work item named, lists every work item here and on other local branches, with its step, next step and what is waiting for the user.
-- `php .agents/scripts/check-agents.php --setup` counts the work items, along with the rest of the setup.
+For GitLab-linked work use the [shared handoff procedure](../skills/manage-gitlab/SKILL.md#share-ownership-and-resume) as well as Active session. A fresh clone needs both verified access to the handoff records and the correct revision. Never put local runtime paths, confidential content or credentials on an issue.
+
+At intake confirm storage and access, including a recovery path for handoff to another machine. If unknown, preserve records in place and resolve the policy before transfer or closure. Check [resume-task](../prompts/resume-task.md) for ownership and branch checks. An ignored folder survives a normal restart on the same disk. It is absent from a fresh clone and may be lost during workspace cleanup.
+
+Use [manage-documentation](../skills/manage-documentation/SKILL.md) before closing every item. Preserve approved knowledge and required evidence separately. Confirm the recorded owner, recovery copy, archive trigger, retention period and holds. Do not invent an expiry. Never automatically purge records. Obtain approval for the exact archive destination or deletion scope, separately. Check the archive can be restored before considering removal. `check-agents.php --setup` counts only local folders.

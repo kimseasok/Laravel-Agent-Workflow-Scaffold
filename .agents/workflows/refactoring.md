@@ -39,7 +39,7 @@ intake → impact analysis → (design, if structure changes) → plan, with the
 - Each role reads its core rule files always, and its area rule files only when the change touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess.
 - Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
-- The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
+- Keep working records in the selected store. Only `git` mode commits them on the work item's branch ([runtime README](../runtime/README.md#where-work-items-live)).
 - Reviews and verification come from an agent that didn't write the work: a separate agent, or a new session that wrote none of it.
 
 ## Steps
@@ -68,6 +68,8 @@ Fill in `tasks.md` from `.agents/templates/engineering/implementation-plan.md`:
 - The first task belongs to test-engineer: make sure tests cover the behaviour being refactored. Add tests where coverage is missing, and record a baseline run of the full suite.
 - Then small steps, each of which leaves the suite green.
 
+For a structural change, the orchestrator runs [diagram-review](../checklists/diagram-review.md) on the design and plan before G2. Otherwise record the reason for exclusion.
+
 **Gate G2. The orchestrator checks:** `tasks.md` is complete, and `architecture.md` if the structure changes; any ADR the user decides is decided; the safety-net task comes first.
 
 ### 5. Build (owning engineers)
@@ -93,8 +95,8 @@ Fill in `tasks.md` from `.agents/templates/engineering/implementation-plan.md`:
 
 ### 8. Merge and release
 
-- Record the last gate in `status.md` and commit it. Then merge, with the user's approval (`git.9`, `git.10`).
-- release-manager follows [release-management](release-management.md). Records written from here on go in the release pull request or the close pull request ([runtime README](../runtime/README.md#where-work-items-live)).
+- Record the last gate in `status.md` in the selected store. Commit it only in `git` mode. Then merge, with the user's approval (`git.9`, `git.10`).
+- release-manager follows [release-management](release-management.md). Durable repository updates from here on go in the release pull request or the close pull request ([runtime README](../runtime/README.md#where-work-items-live)).
 
 **Gate G6. The user gives the Go** for the release that carries the change (`deployment.1`).
 

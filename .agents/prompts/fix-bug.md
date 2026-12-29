@@ -37,7 +37,7 @@ If any file in .agents/context/ still has status: template in its frontmatter, t
 
 Work item: <.agents/runtime/ folder the incident created for this fix, or "new">
 
-If a work item folder is named above, continue in it: read its status.md, and don't create another. Then, if the fix has no branch yet, create `fix/<work-item-id>` from the default branch and commit the work item folder on it (.agents/roles/orchestrator.md, Branches). Otherwise create the work item and its branch at step 1.
+If a work item folder is named above, continue in it: read its status.md, and don't create another. Then, if the fix has no branch yet, create `fix/<work-item-id>` from the default branch and commit the work item folder on it only in git mode (.agents/roles/orchestrator.md, Branches). Otherwise create the work item and its branch at step 1.
 
 Run bug-fix from step 1 for this report:
 - What happens: <the actual behaviour>

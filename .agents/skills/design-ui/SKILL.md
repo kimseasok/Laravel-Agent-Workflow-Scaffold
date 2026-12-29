@@ -67,7 +67,13 @@ If this skill and these files disagree, the files win.
 - If frontend-engineer can't build something as designed, they raise a `Q-n` rather than change the design. Answer it through the orchestrator and update `design.md`; the orchestrator logs the change in `status.md`.
 - Each item under "Design system changes" that was built is recorded in `design-system.md` on the work item's branch, before review, so that it is reviewed with the code (feature-development step 9, [fill-context](../fill-context/SKILL.md), `documentation.8`).
 
+## Handoff check
+
+Walk the proposed flow as each affected role. Trace entry, success, denial and recovery to the permissions matrix and screen states. Flag any state the frontend engineer would have to invent.
+
 ## Related skills
+
+- [Design diagrams](../design-diagrams/SKILL.md) for selecting and checking applicable visual models.
 
 - [survey-laravel-project](../survey-laravel-project/SKILL.md): the stack, before surveying the UI.
 - [fill-template](../fill-template/SKILL.md): saving and filling in `design.md`.

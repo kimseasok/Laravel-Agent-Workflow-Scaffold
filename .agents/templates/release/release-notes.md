@@ -13,7 +13,7 @@ Tells each audience what changed in a release and what, if anything, they need t
 
 **Save as.**
 
-- Paste the user and internal parts into the Release notes section of `release.md`, which release-management step 2 starts, so that they are committed in the release pull request.
+- Paste the user and internal parts into the Release notes section of `release.md`, which release-management step 2 starts. Publish the approved release notes at the durable indexed destination and keep working files in the selected store.
 - Add the user-facing changes to the changelog, in the recorded format (`documentation.7`, `.agents/context/documentation-index.md`).
 
 **How to fill it in.**

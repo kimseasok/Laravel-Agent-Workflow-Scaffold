@@ -33,7 +33,7 @@ scope and limits (the user agrees) → threat model and inventory → automated 
 - Each role reads its core rule files always, and its area rule files only for the areas in scope, as step 4 lists them ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess: a finding needs evidence.
 - No active testing against production without the user's approval, and no destructive tests anywhere. Real personal data and secrets found during the audit are never copied into the report.
-- The audit changes no code. Its records go on a `docs/<work-item-id>` branch and are merged through a pull request, with the user's approval or a standing approval ([runtime README](../runtime/README.md#where-work-items-live)). A security finding is Restricted until its fix is released (`security.1`), so its exploit details stay out of the repository: in the committed records, from the first commit, its Evidence and Scenario say only where they are held, a place the user names with restricted access, such as a private security tracker. The work item that fixes it links back to the finding by its ID, so the audit's record isn't edited after it closes; the details stay where they are held. Nothing about an unfixed finding goes in a pull request description or comment.
+- The audit changes no code. Its durable repository changes, if any, go on a `docs/<work-item-id>` branch and are merged through a pull request, with the user's approval or a standing approval ([runtime README](../runtime/README.md#where-work-items-live)). A security finding is Restricted until its fix is released (`security.1`), so its exploit details stay out of the repository: in the committed records, from the first commit, its Evidence and Scenario say only where they are held, a place the user names with restricted access, such as a private security tracker. The work item that fixes it links back to the finding by its ID, so the audit's record isn't edited after it closes; the details stay where they are held. Nothing about an unfixed finding goes in a pull request description or comment.
 
 ## Steps
 
@@ -105,7 +105,7 @@ Write `audit-report.md` in the work item folder, from Part A of `.agents/templat
   | Changes servers, CI or environment settings | [infra-change](infra-change.md) | change-infrastructure |
 
 - The user sets the priority. Each proposed work item names the `SEC-n` findings it fixes.
-- Commit the records and open the pull request (see Throughout).
+- Preserve required evidence in the approved store. For repository changes only, commit and open the pull request (see Throughout).
 - security-reviewer verifies each fix with [independent-verification](independent-verification.md), inside the remediation work item.
 
 ## Done when
@@ -113,7 +113,7 @@ Write `audit-report.md` in the work item folder, from Part A of `.agents/templat
 - Every area in scope is checked, or marked not checked with a reason.
 - Every finding has evidence, an exploit scenario, a severity and a fix, held in the restricted place and named in the record by where it is held (`security.1`).
 - Critical findings reached the user at once.
-- `audit-report.md` is written, remediation work items are proposed, and the records are merged.
+- `audit-report.md` is written, remediation work items are proposed, and any repository changes are merged.
 
 ## Related
 

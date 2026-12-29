@@ -41,7 +41,7 @@ The question discovery must answer:
 Evidence I have:
 <research, interviews, support tickets, data or competitor notes, as file paths or pasted text, or "none">
 
-Work on the work item's docs/ branch, created in step 1 and named as .agents/roles/orchestrator.md (Branches) says, and commit the work item folder there.
+Work on the work item's docs/ branch, created in step 1 and named as .agents/roles/orchestrator.md (Branches) says, and commit the work item folder there only in git mode.
 
 Run each step with the role the workflow names. Start each role as a separate agent, giving it its file from .agents/roles/, the work item folder and the inputs and output the step names (where the step names none, those its role file lists). If you can't start separate agents, take on one role at a time by reading its file, and record the current role in status.md.
 
@@ -76,7 +76,7 @@ When you stop, tell me: the work item folder, the step reached, the questions wa
 - A capability map from business-analyst, and a feasibility note from software-architect.
 - `findings.md`: what discovery found, and what it couldn't settle.
 - After your approval, in a project that is set up: updated `project-overview.md`, `product-context.md` and `domain-glossary.md` in `.agents/context/`. In a project that isn't, these stay templates, and [initialize-project](initialize-project.md) drafts them from the PRD.
-- The work item's records, merged through a pull request on `docs/<work-item-id>`.
+- The approved PRD and context updates, merged through a pull request on `docs/<work-item-id>`.
 - A list of proposed next work items. Each one is started with [initialize-project](initialize-project.md), [design-architecture](design-architecture.md), [implement-module](implement-module.md) or [plan-feature](plan-feature.md).
 
 ## Related

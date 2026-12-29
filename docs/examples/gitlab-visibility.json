@@ -1,0 +1,63 @@
+{
+  "asOf": "2026-12-31T08:00:00Z",
+  "project": {
+    "id": 8,
+    "path_with_namespace": "demo/market",
+    "web_url": "https://gitlab.example.test/demo/market"
+  },
+  "boards": [
+    {
+      "id": 4
+    }
+  ],
+  "milestones": [
+    {
+      "id": 15,
+      "state": "active"
+    }
+  ],
+  "issues": [
+    {
+      "id": 90,
+      "iid": 42,
+      "project_id": 8,
+      "state": "opened",
+      "confidential": false,
+      "labels": [
+        "agent-delivery",
+        "flow-review",
+        "sprint-11"
+      ],
+      "assignees": [
+        {
+          "id": 3
+        }
+      ],
+      "milestone": {
+        "id": 15
+      }
+    }
+  ],
+  "issue": {
+    "id": 90,
+    "iid": 42,
+    "project_id": 8,
+    "state": "opened",
+    "confidential": false,
+    "labels": [
+      "agent-delivery",
+      "flow-review",
+      "sprint-11"
+    ],
+    "assignees": [
+      {
+        "id": 3
+      }
+    ],
+    "milestone": {
+      "id": 15
+    },
+    "updated_at": "2026-12-31T07:45:00Z",
+    "description": "## Product visibility\n\n- AC-1: An authorized merchant saves the name and price as a draft. Shoppers cannot find it in the list or open it by link.\n- AC-2: After publication, shoppers can see the same name and price in the listing and on the product page.\n- AC-3: After hiding, neither public path shows the card. The merchant can still edit its original name and price.\n- AC-4: An unauthorized account or a merchant from another store cannot change visibility. The card keeps its previous state.\n\n- T-1 [AC-1, AC-2, AC-3, AC-4]: Save drafts, publish and hide for authorized merchants of the owning store. Backend, TC-1 to TC-4.\n- T-2 [AC-1, AC-2, AC-3]: Filter both public reads. Backend, TC-1 to TC-3.\n- T-3 [AC-1, AC-2, AC-3, AC-4]: Show merchant controls. Frontend, TC-1 to TC-4.\n\nWork item: 20261229-gl42-product-visibility\nBranch: feat/20261229-gl42-product-visibility\nWriter: session-demo\nCheckpoint: none\nRecovery: none\nLast gate: G3\nNext: Check the independent review. No handoff yet."
+  }
+}

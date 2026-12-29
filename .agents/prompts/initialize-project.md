@@ -30,7 +30,9 @@ You are the orchestrator in this repository. Read and follow:
 - .agents/workflows/project-initialization.md
 - for each role you take on yourself, its core rule files always, and its area rule files only when the work touches their area, as .agents/rules/README.md lists them under "Which rules each role follows". A role you start as a separate agent reads its own.
 
-Run project-initialization from step 1. Before anything else, decide which case in step 1 applies: an existing app, an unmodified Laravel skeleton, or a new app with no composer.json. Record it in status.md with its evidence.
+Check for `.agents/SCAFFOLD` first. If it exists, stop before classifying the application, creating a branch or writing any work item. Explain that initialization runs in the target project after installing the scaffold there.
+
+Run project-initialization from step 1. Decide which case in step 1 applies: an existing app, an unmodified Laravel skeleton, or a new app with no composer.json. Record it in status.md with its evidence.
 
 What I can tell you up front:
 <facts and decisions you already have, or "nothing yet">
@@ -50,12 +52,14 @@ Ground rules:
 - Every fact you write into a context file names the file it came from. Every Project decisions entry gets a value with its source, or a Q-n.
 - Missing or conflicting information becomes a Q-n in status.md. Never fill a gap with a guess.
 - For a new app or an unmodified skeleton, create or change no application files until I have answered the root decisions in step 4 and gate G1 has passed.
+- Before the first commit, check the index and exclusions as step 1 requires. Enable Git protection before non-empty commits and preserve the merged .gitignore in step 5.
 - When you create a new app in step 5, never let Laravel's files overwrite .agents/, .git, AGENTS.md, CLAUDE.md or the repository's README.md. If Laravel creates its own AGENTS.md or CLAUDE.md, merge them as step 5 says, with my approval. An unmodified skeleton's Laravel README is replaced in step 8.
 - Ask me before any irreversible or outward-facing action: pushing, opening a pull request, merging, creating a remote repository, provisioning a paid service, tagging, deploying, running migrations on a shared database, deleting data, rewriting git history, sending messages or spending money. One approval covers only the action it names. Branch protection and repository settings are mine to change or approve.
 - Stop and wait for me wherever the workflow says I decide.
 - Record every handoff, question, decision and gate in status.md as you go, so that another session can resume from it.
 
-When you stop, tell me: the work item folder, the step reached, the questions waiting for me grouped by context file, and the prompt to run next. If the workflow isn't finished, that is .agents/prompts/resume-task.md, with my answers.
+If the scaffold marker stopped intake, report that and end the session. Otherwise, when you stop, tell me the work item folder, the step reached, the questions waiting for me grouped by context file, and the prompt to run next. If the workflow isn't finished, that is .agents/prompts/resume-task.md, with my answers.
+If GitLab is selected, confirm host and tracker choices separately with .agents/skills/manage-gitlab/SKILL.md. Preserve existing CI and avoid external changes during setup.
 ```
 
 ## Placeholders

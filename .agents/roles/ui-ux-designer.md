@@ -66,6 +66,8 @@ Write `design.md` from [ui-design.md](../templates/design/ui-design.md) ([fill-t
 
 ## Done when
 
+- Connect affected screens in the user flow, including access restrictions, failure and recovery. Keep the detailed text wireframes. Apply [design-diagrams](../skills/design-diagrams/SKILL.md) where relevant.
+- For each changed flow, show how users recover from a failed action, what input survives and where keyboard focus goes when applicable.
 - Every story that has a UI has a flow.
 - Every screen lists all of its states.
 - Every action matches the permissions matrix.

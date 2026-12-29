@@ -34,9 +34,11 @@ assemble and merge the carried items → release notes ∥ combined deployment a
 
 ## Where the release is recorded
 
+Read the [storage policy](../runtime/README.md#where-work-items-live) for all carried items. Verify authorized access to their approved decisions and test evidence before merging. Keep working files in the selected store. Publish durable release records at the indexed location, including safe references to restricted deployment, rollback, approval and regression evidence. Include runtime files in Git only in `git` mode.
+
 - **One work item:** the release files go in that work item's folder. The release pull request uses the branch `chore/<work-item-id>`.
 - **Several work items:** the release gets its own work item, `.agents/runtime/<YYYYMMDD>-release-<version>/`, with track Release and branch `chore/<YYYYMMDD>-release-<version>` ([orchestrator.md › Work item folder](../roles/orchestrator.md#work-item-folder), Releases). If the version isn't chosen yet at intake, the folder and branch start as `<YYYYMMDD>-release-pending`. Rename both when the version is chosen in step 1, before anything is pushed, and record the rename in the Log.
-- **Records written after the release pull request merges,** such as the regression results, `release.md` with the Go, the deploy log, the post-release checks and the close, go in a close pull request, `chore/<release work item>-close`, which changes no code ([runtime README](../runtime/README.md#where-work-items-live)).
+- **After the release pull request merges**, durable outcome and context updates go in the close pull request `chore/<release work item>-close`. Retain post-release evidence in the approved store.
 
 ## Steps
 
@@ -58,7 +60,7 @@ Start `release.md` from `.agents/templates/release/go-no-go-report.md`, and draf
 
 ### 4. Release candidate and regression check (release-manager, qa-engineer)
 
-- **Release pull request.** On the release work item's branch (`chore/...`), commit `release.md` with its Release notes section, the changelog's version heading, `deployment.md`, `rollback-plan.md`, and a row in the Release history of `current-release.md` with the outcome "pending". Push the branch, open the pull request and merge it, each with the user's approval or under a standing approval. Its merge commit is the release candidate. Report its SHA, which the orchestrator records in `status.md`.
+- **Release pull request.** On the release work item's branch (`chore/...`), commit durable release notes, the changelog version heading, safe deployment and rollback references, and a row in the Release history of `current-release.md` with the outcome "pending". Push the branch, open the pull request and merge it, each with the user's approval or under a standing approval. Its merge commit is the release candidate. Report its SHA, which the orchestrator records in `status.md`.
 - **Every commit is accounted for.** List the commits from the last release to the candidate: `git log --oneline <last release tag>..<candidate>`, or from the commit recorded as live in `current-release.md`. Each commit must belong to a carried work item, by the work item ID in its message (`git.4`) or by its pull request. Some commits need no release, because they ship nothing new: a records-only `docs/` pull request (a Spike, an audit or an incident), a close pull request, a Docs-track change closed at its merge, an infra-change pull request that changes no application code, and a hotfix's merge-back pull request, whose fix shipped in the hotfix's own release. List each in `release.md` as "Needs no release", with its work item. The release pull request's own commits, and its merge commit, belong to the release work item. For any other commit:
   - carry its work item, if it has passed its gates; or
   - hold it back, with a revert pull request or by turning its feature flag off, recorded in `status.md` with the user's agreement. A revert makes a new candidate: list the commits again.
@@ -75,7 +77,7 @@ Start `release.md` from `.agents/templates/release/go-no-go-report.md`, and draf
 
 - A Go may list the actions it covers, for example "tag the candidate, create the hosted release, and deploy to staging and then production as `deployment.md` says". Record the list in `release.md`. The production real run of a data fix is never on that list.
 - With a Go, the user can also approve rolling back in advance when a trigger fires. Record it in `release.md`.
-- After a No-go: record the reasons, and send the blocking items to their owners. Then close this attempt as step 9 does: `release.md` with the No-go and the regression results, and the Release history row set to "No-go", go in the close pull request. A fix merges as its own work item, and the release starts again from step 1 with a new candidate, in the same work item. Nothing was tagged, so the version and the changelog's version heading can be reused. The new attempt adds its own Decision block to `release.md`, below the No-go, and updates the existing Release history row back to "pending" instead of adding another.
+- After a No-go: record the reasons, and send the blocking items to their owners. Then close this attempt as step 9 does: keep `release.md` and the regression results in the selected store. Commit a durable No-go summary, safe evidence references and the updated Release history row in the close pull request. A fix merges as its own work item, and the release starts again from step 1 with a new candidate, in the same work item. Nothing was tagged, so the version and the changelog's version heading can be reused. The new attempt adds its own Decision block to `release.md`, below the No-go, and updates the existing Release history row back to "pending" instead of adding another.
 
 ### 6. Tag (release-manager)
 
@@ -101,10 +103,10 @@ With the user's approval, or where the Go lists it:
 
 ### 9. Close (release-manager, orchestrator)
 
-- Write the outcome in `release.md`.
+- Write the outcome in `release.md`. For each linked backlog item send the plan owner safe references for the actual outcome, including holds and rollbacks. Confirm production and post-release checks before reporting shipped. Never infer this from a sprint review.
 - In `current-release.md`, update Now live, and set the release's outcome in the Release history.
-- The orchestrator closes each carried work item.
-- Commit these records on the close branch, `chore/<release work item>-close`. Push it, open the pull request and merge it, each with the user's approval or under a standing approval. It changes no code, so it needs no release.
+- Preserve the outcome and safe evidence references at the indexed destination. Verify each carried item against `documentation.17`.
+- Commit the durable updates on the close branch, `chore/<release work item>-close`. Push it, open the pull request and merge it, each with the user's approval or under a standing approval. It changes no code, so it needs no release. Close each carried item only after verifying its preserved records and the merge.
 
 ## Done when
 
@@ -119,11 +121,11 @@ A [hotfix](hotfix.md) uses this workflow with these differences:
 
 - **The base.** The hotfix branch starts from the released commit: the release tag, or the production commit recorded in `current-release.md` when the project doesn't tag. A base branch at that commit, `hotfix/<version>-base`, is the target of the hotfix's pull request.
 - **The version** is chosen in hotfix step 7, as the next patch version by the recorded scheme (`git.11`), because the changelog entry needs it.
-- **No release pull request.** The changelog entry under its version heading, `deployment.md` and `rollback-plan.md` are committed in the hotfix's own pull request. Merging it into the base gives the candidate commit. Only the hotfix's commits sit on top of the released commit, so there is nothing else to account for.
+- **No release pull request.** The versioned changelog entry and safe references to the deployment and rollback plans are committed in the hotfix's own pull request. Merging it into the base gives the candidate commit. Only the hotfix's commits sit on top of the released commit, so there is nothing else to account for.
 - **One staging run.** Hotfix step 8 deploys the candidate to staging once. That run is both qa-engineer's check of the fix and this workflow's regression check.
 - **The Go** may list the tag, the hosted release and the deploy.
 - **After a No-go,** nothing is tagged. The hotfix continues with a new candidate, or the user drops it (hotfix step 9).
-- **Records written after the hotfix merges into the base,** the close included, go in the merge-back pull request (hotfix steps 10 and 11), not a separate close pull request. A dropped hotfix closes through its `docs/<work-item-id>` pull request instead (hotfix step 9).
+- **Durable updates after the hotfix merges into the base,** the close included, go in the merge-back pull request (hotfix steps 10 and 11), not a separate close pull request. For a dropped hotfix follow hotfix step 9, using a `docs/<work-item-id>` pull request only for repository changes.
 
 ## Related
 

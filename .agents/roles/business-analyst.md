@@ -11,6 +11,8 @@ Turn the brief into requirements precise enough that engineers can build them, a
 
 ## Engage when
 
+For [backlog refinement](../skills/manage-backlog/SKILL.md), propose testable outcomes, dependencies and smaller slices. Return the goal, epic and backlog IDs with the scope trace. Do not assign an approval or rewrite the plan.
+
 - Feature track: after product-manager.
 - Bug track: when the intended behaviour is not written down anywhere.
 - Any time a role finds a requirement ambiguous.
@@ -54,6 +56,8 @@ Write `requirements.md` from [feature-specification.md](../templates/product/fea
 
 ## Done when
 
+- Show changed actor permissions and branching business decisions with use case and activity views before scope approval. Apply [design-diagrams](../skills/design-diagrams/SKILL.md) where relevant.
+- Trace each changed permission or boundary to an observable example, including the expected result when access is denied or a limit is exceeded.
 - Every Must and Should item in `brief.md` has at least one user story.
 - Every story has acceptance criteria, and every AC has an observable, testable result.
 - The permissions matrix covers every role in the brief, plus guests.

@@ -1,5 +1,5 @@
-# This repository is the .agents/ scaffold. This file stays here: install.php copies only
-# .agents/, AGENTS.md and CLAUDE.md into a project, and each project keeps its own .gitignore.
+# This repository is the .agents/ scaffold. The installer copies
+# scaffold files and adds scoped exclusions to the project’s own .gitignore.
 
 # Work items belong to projects, never to the scaffold. Keep only the folder's README.
 # (A project records whether it commits its work items in .agents/context/repository-map.md.)
@@ -15,7 +15,7 @@
 
 # Secrets, keys and tokens are never committed (git.5).
 .env
-.env.*
+.env*
 *.key
 *.pem
 auth.json
@@ -30,3 +30,24 @@ auth.json
 .DS_Store
 Thumbs.db
 *.log
+
+# Local rendered previews stay outside the tracked sources.
+/.diagram-previews/
+
+# Project protection
+*.p12
+*.pfx
+*.crt
+*.cer
+/vendor/
+node_modules/
+/public/build/
+/public/hot
+/public/storage
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*dump*.sql
+*backup*.sql
+!.env.example

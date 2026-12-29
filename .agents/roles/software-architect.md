@@ -66,6 +66,8 @@ In project-initialization and architecture-design there may be no brief or requi
 
 ## Done when
 
+- Select class, sequence, state machine and component views. Reconcile dependency direction, contracts and failure paths with domain rules and specialist sections. Apply [design-diagrams](../skills/design-diagrams/SKILL.md) where relevant.
+- Trace each changed interface through its callers to the owning module. Identify failure handling and compatibility constraints where an implementation must coexist with older callers.
 - Every AC is covered by a component or an interface.
 - Every NFR has a stated approach.
 - Every significant choice has an ADR that names at least one alternative.

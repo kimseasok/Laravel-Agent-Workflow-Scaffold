@@ -30,7 +30,7 @@ Checks the evidence that a release is ready, before release-manager asks the use
 
 - [ ] **4.** G3 Build passed, for each item whose track lists it (`orchestrator.md`, Gates on each track), as that track defines it.
 - [ ] **5.** G4 Review passed for every item that merged code, as its track defines it: Approve on the reviewed commit, no Critical or High finding open, and CI green on that commit (`git.9`).
-- [ ] **6.** Every Medium finding and bug is fixed, or accepted by the user and recorded in `status.md`.
+- [ ] **6.** Every Medium finding and bug is verified by the role that raised it, or accepted by the user and recorded in `status.md`.
 - [ ] **7.** G5 Acceptance passed, for each item whose track lists it. qa-engineer's regression check of the affected areas and the critical journeys passed on the release candidate commit (the release pull request's merge commit, or for a hotfix the merge of the hotfix into its base), deployed to staging.
 - [ ] **8.** CI is green on the release candidate commit (`testing.13`), and lock files are committed (`git.6`).
 

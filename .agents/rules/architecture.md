@@ -82,6 +82,8 @@ Applies only if `.agents/context/technology-stack.md` records that the app runs 
 
 ## Related
 
+- [Visual modeling](visual-modeling.md) for diagram triggers and validation.
+
 - Rules: `domain-boundaries.md`, `events.md`, `queues.md`, `integrations.md`, `ai-safety.md`
 - Template: `.agents/templates/architecture/adr.md`
 - Checklist: `.agents/checklists/architecture-review.md`

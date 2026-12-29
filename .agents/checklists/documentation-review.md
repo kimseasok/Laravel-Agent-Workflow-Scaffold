@@ -51,6 +51,16 @@ Checks that every audience's documentation matches the code as shipped. technica
 
 - [ ] **16.** No secrets, real credentials or real personal data, in text, screenshots or examples (`documentation.14`).
 
+- [ ] **17.** The recorded source inventory and scope cover affected readers, and conflicting claims were resolved (`documentation.15`).
+- [ ] **18.** Approved knowledge, diagram sources, safe evidence references and indexes resolve without working records or temporary previews (`documentation.16`).
+- [ ] **19.** Before closure an independent reviewer verified access, recovery, retention and holds. Record outstanding obligations at intermediate stops (`documentation.17`).
+
+### Reader checks
+
+- [ ] **20.** A final edit removed filler, repetition and unexplained jargon while preserving the technical meaning, prerequisites and limits (`documentation.18`).
+- [ ] **21.** The author checked the changed prose, recorded relevant warning decisions and reviewed material outside the automated scan (`documentation.18`).
+- [ ] **22.** An independent reader recorded the task or question, observed result, applicable failure path or limits, and retest on the reviewed revision (`documentation.19`). At author handoff count this item as N/A with reason “pending independent review”. The reviewer must reassess it before approval. Pending review cannot count as evidence.
+
 ## Related
 
 - Rule: `documentation.md`

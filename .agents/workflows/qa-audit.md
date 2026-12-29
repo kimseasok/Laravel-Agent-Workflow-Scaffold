@@ -29,7 +29,7 @@ scope (the user agrees) → sources of intended behaviour → suite health → t
 - Each role reads its core rule files always, and its area rule files only for the areas in scope ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess: if the intended behaviour isn't written down, it is a question, not a bug.
 - No testing against production without the user's approval, and never with real personal data. Tests run only against the test database the project configures.
-- The audit changes no code. Its records go on a `docs/<work-item-id>` branch and are merged through a pull request, with the user's approval or a standing approval ([runtime README](../runtime/README.md#where-work-items-live)).
+- The audit changes no code. Its durable repository changes, if any, go on a `docs/<work-item-id>` branch and are merged through a pull request, with the user's approval or a standing approval ([runtime README](../runtime/README.md#where-work-items-live)).
 
 ## Steps
 
@@ -87,14 +87,14 @@ Write `audit-report.md` in the work item folder, from Part B of `.agents/templat
   | Adds missing tests, or fixes flaky or slow tests, without changing the app's behaviour | [refactoring](refactoring.md) | refactor-code |
 
 - The user sets the priority. Each proposed work item names the `BUG-n` and test gaps it covers.
-- Commit the records and open the pull request (see Throughout).
+- Preserve required evidence in the approved store. For repository changes only, commit and open the pull request (see Throughout).
 - qa-engineer verifies bug fixes with [independent-verification](independent-verification.md), inside the remediation work item.
 
 ## Done when
 
 - The suite has been run, and its result and gaps are recorded.
 - Every test case in the plan has a result, and every bug has steps, expected and actual results, and evidence, or, for a security flaw Restricted by `security.1`, says where they are held.
-- `audit-report.md` is written, remediation work items are proposed, and the records are merged.
+- `audit-report.md` is written, remediation work items are proposed, and any repository changes are merged.
 
 ## Related
 

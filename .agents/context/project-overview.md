@@ -14,7 +14,7 @@ The short version of this project, for any agent or person starting work on it. 
 
 - While `status` is `template`, nothing in this file is decided. Agents treat every entry as unknown, and raise a `Q-n` instead of choosing.
 - [project-initialization](../workflows/project-initialization.md) fills this file in, from the code and from an approved PRD if [product discovery](../workflows/product-discovery.md) was done. Set `status` to `draft` when it is filled in, and to `approved` when the user approves it in step 10.
-- Every value has a source: a file in the repository, a PRD or ADR (`<work-item>/brief.md`, `<work-item>/ADR-n`), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- Every value has a source: a file in the repository, a durable PRD or ADR link with its work item ID, or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
 - A value nobody has decided is `Open: <work-item>/Q-n`. Never guess a value.
 - When a fact here changes, update this file in the same change (`documentation.8`), and update `last_updated`.
 
@@ -35,6 +35,17 @@ The short version of this project, for any agent or person starting work on it. 
 | Existing Laravel application, or new | <value> | <`composer.json`, or "no code yet"> |
 | Repository | <host and name> | <source> |
 | Live environments | <value; details in technology-stack.md> | <source> |
+
+## Delivery planning
+
+For a GitLab backlog set Planning source to `external`. Begin Planning agreement with `GitLab` followed by a space and the exact HTTPS project URL without a trailing slash. Record or link the owner, visible scope, feature checks, work limits, backlog order, sprint mapping and handoff agreement. If GitLab only hosts code keep the team's existing planning source. See [manage-gitlab](../skills/manage-gitlab/SKILL.md).
+Confirm with the user during initialization. Keep the first two values as plain text. For simple work offer `on-demand` with `none`. Other modes require a source. For an external tracker include the approved locator and field mapping in the agreement. For a repository plan use a relative JSON path under `docs/`. The [planning workflow](../workflows/project-management.md) defines when to update it.
+
+| Decision | Value | Source | Rules |
+| --- | --- | --- | --- |
+| Delivery mode | <on-demand, kanban, sprint or hybrid> | <source> | `project-planning` |
+| Planning source | <none, external or docs/project/plan.json> | <source> | `project-planning` |
+| Planning agreement | <owner, access, cadence, team, units, reserve and work limits as applicable, or N/A with reason> | <source> | `project-planning` |
 
 ## Current goals
 

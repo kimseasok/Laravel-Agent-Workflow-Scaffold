@@ -41,7 +41,7 @@ Work item: <.agents/runtime/<work-item>/, or "none">
 
 If I named no work item, find out whether the changes belong to one: the branch is a work item's branch, or a folder in .agents/runtime/ on that branch is about them. If so, use that work item and don't create another. Otherwise create one with track Spike, as the workflow says; its folder is committed afterwards on a docs/ branch.
 
-If there is a work item, read its status.md, requirements.md, architecture.md, tasks.md and implementation.md, and any earlier code-review.md. If status.md names another active session that started less than a day ago, stop and ask me; otherwise set Active session to this one. If code-review.md already has findings marked "fixed", this is a re-review: run step 7 for them, then review any new changes.
+If there is a work item, read its status.md, requirements.md, architecture.md, tasks.md and implementation.md, and any earlier code-review.md. Follow the Active session instructions in .agents/templates/orchestration/work-item-status.md before writing. If another session owns the record and you cannot take over, stop and ask me without changing it. If code-review.md already has findings marked "fixed", this is a re-review: run step 7 for them, then review any new changes.
 
 Start code-reviewer as a separate agent, giving it .agents/roles/code-reviewer.md, the work item folder and the scope above. If you can't start separate agents, take on the code-reviewer role yourself by reading its file. In either case, you must not have written any of the code under review; if you did, stop and tell me.
 
@@ -61,7 +61,8 @@ Ground rules:
 - Bring me any Critical finding at once.
 - Record the review in code-review.md, and every handoff and question in status.md.
 
-When you stop, set Active session back to none, and tell me: the work item folder, the verdict and the commit it applies to, the findings by severity, the questions waiting for me, and what should happen next.
+When you stop, clear Active session only if this session owns the record. Tell me: the work item folder, the verdict and the commit it applies to, the findings by severity, the questions waiting for me, and what should happen next.
+For GitLab MRs check .agents/skills/manage-gitlab/SKILL.md for issue, branch, approvals, closure and pipeline evidence. Do not post.
 ```
 
 ## Placeholders

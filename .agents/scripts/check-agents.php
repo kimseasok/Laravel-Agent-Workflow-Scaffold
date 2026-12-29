@@ -6,7 +6,9 @@ declare(strict_types=1);
  * Checks the .agents/ folder.
  *
  *   php .agents/scripts/check-agents.php           Consistency: links, section links, rule IDs, paths,
- *                                                  frontmatter, folder READMEs and the register.
+ *                                                  routes, gates, role and skill sections, frontmatter,
+ *                                                  folder READMEs, the register, project links, planning records, Git protection and runtime policy.
+ *                                                  Emits advisory writing warnings for docs/ and any included root README.md.
  *   php .agents/scripts/check-agents.php --setup   Readiness of this project: context files, open entries,
  *                                                  the Commands table in AGENTS.md, and the skills copy.
  *   --skills-target=<folder>                       With --setup: where your agent tool loads skills from.
@@ -17,7 +19,9 @@ declare(strict_types=1);
  * It only reads files. See .agents/scripts/README.md.
  */
 
-require __DIR__.'/lib.php';
+require __DIR__.'/git-guard.php';
+require __DIR__.'/check-writing.php';
+require __DIR__.'/project-plan.php';
 
 $args = array_slice($argv, 1);
 $setup = in_array('--setup', $args, true);
@@ -34,12 +38,171 @@ foreach ($args as $arg) {
 
 exit($setup ? setupReport($skillsTarget) : consistencyReport($projectMarkdown));
 
+/** Check instructions outside fenced examples. The substance still needs human or agent review. */
+function missingSections(string $text, array $required): array
+{
+    $text = preg_replace('/^(`{3,}|~{3,})[^\n]*\n.*?^\1[ \t]*$/ms', '', $text);
+    $sections = preg_split('/^## (.+?)\s*$/m', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $present = [];
+    for ($i = 1; $i < count($sections); $i += 2) {
+        if (trim($sections[$i + 1]) !== '') {
+            $present[] = $sections[$i];
+        }
+    }
+
+    return array_diff($required, $present);
+}
+
+/** Validate actual routes independently of the generated register. */
+function routingProblems(string $agents): array
+{
+    $problems = [];
+    $orchestrator = read("$agents/roles/orchestrator.md");
+    preg_match_all('/^\| (G\d+) (\w+) \| .* \| (.*?) \|$/m', $orchestrator, $rows, PREG_SET_ORDER);
+    $gates = [];
+    foreach ($rows as [, $id, $name, $owner]) {
+        $gates[$id] = $name;
+        if ($owner !== (in_array($id, ['G1', 'G6'], true) ? 'the user' : 'orchestrator')) {
+            $problems[] = "roles/orchestrator.md: inconsistent approver for $id";
+        }
+    }
+    if (array_column($rows, 1) !== ['G1', 'G2', 'G3', 'G4', 'G5', 'G6']) {
+        $problems[] = 'roles/orchestrator.md: expected G1 through G6 once each in order';
+    }
+
+    $workflowIndex = read("$agents/workflows/README.md");
+    $steps = [];
+    $gateSteps = [];
+    foreach (names("$agents/workflows/*.md") as $workflow) {
+        $rel = "workflows/$workflow.md";
+        $body = read("$agents/$rel");
+        $steps[$workflow] = 0;
+        $gateSteps[$workflow] = [];
+        $last = 0;
+        foreach (explode("\n", $body) as $line) {
+            if (preg_match('/^### (\d+)\. /', $line, $heading)) {
+                $steps[$workflow]++;
+                if ((int) $heading[1] !== $steps[$workflow]) {
+                    $problems[] = "$rel: workflow steps must be consecutive from 1";
+                }
+            }
+            if (!preg_match('/^\*\*Gate (G\d+)(?: ([A-Z][a-z]+))?/', $line, $marker)) {
+                continue;
+            }
+            $id = $marker[1];
+            if (!$steps[$workflow] || !isset($gates[$id]) || (isset($marker[2]) && $marker[2] !== $gates[$id])
+                || (int) substr($id, 1) <= $last) {
+                $problems[] = "$rel: inconsistent gate declaration $id";
+            }
+            $last = (int) substr($id, 1);
+            $gateSteps[$workflow][$id] = $steps[$workflow];
+        }
+        if (!$steps[$workflow]) {
+            $problems[] = "$rel: no numbered workflow steps";
+        }
+        $declarations = [];
+        foreach ($gateSteps[$workflow] as $gate => $number) {
+            $declarations[] = "$gate ($number)";
+        }
+        $link = preg_quote("[$workflow]($workflow.md)", '/');
+        if (!preg_match("/^\\| [0-9]+ \\| $link \\| .* \\| ([^|]+) \\|/m", $workflowIndex, $row)
+            || $row[1] !== (implode(', ', $declarations) ?: '—')) {
+            $problems[] = "$rel: gate declarations disagree with the workflow index";
+        }
+        if ($workflow === 'feature-development' && array_keys($gateSteps[$workflow]) !== array_keys($gates)) {
+            $problems[] = "$rel: feature gates must match the orchestrator";
+        }
+    }
+
+    $index = read("$agents/prompts/README.md");
+    foreach (names("$agents/prompts/*.md") as $prompt) {
+        $rel = "prompts/$prompt.md";
+        $body = read("$agents/$rel");
+        $meta = frontmatter($body);
+        $route = $meta['workflow'] ?? null;
+        if (!preg_match('/^```text\n(.*?)^```$/ms', $body, $promptText) || trim($promptText[1]) === '') {
+            $problems[] = "$rel: missing prompt block";
+        }
+        if ($prompt === 'resume-task') {
+            if ($route !== "the workflow named in the work item's status.md") {
+                $problems[] = "$rel: resume must use the recorded workflow";
+            }
+            continue;
+        }
+        $routes = is_string($route) ? array_map('trim', explode(',', $route)) : [];
+        if (!$routes || count(array_unique($routes)) !== count($routes)) {
+            $problems[] = "$rel: expected distinct workflow names";
+        }
+        $scope = $meta['steps'] ?? '';
+        foreach ($routes as $workflow) {
+            if (!isset($steps[$workflow])) {
+                $problems[] = "$rel: unknown workflow '$workflow'";
+                continue;
+            }
+            if (!str_contains($promptText[1] ?? '', ".agents/workflows/$workflow.md")) {
+                $problems[] = "$rel: prompt must reference workflows/$workflow.md";
+            }
+            if (!is_string($scope) || !preg_match('/^(\d+)(?:-(\d+))?\b/', $scope, $range)) {
+                $problems[] = "$rel: missing starting step";
+                continue;
+            }
+            $from = (int) $range[1];
+            $to = (int) ($range[2] ?? $from);
+            if ($workflow === 'project-management' && ($scope !== (string) $from
+                || !str_contains($promptText[1] ?? '', "Follow Throughout and only step $from of that workflow."))) {
+                $problems[] = "$rel: planning step disagrees with prompt";
+            }
+
+            // A conditional re-entry names its own workflow before its step range.
+            $target = $workflow;
+            preg_match_all('/(?:([a-z]+(?:-[a-z]+)+) steps )?\b(\d+)(?:-(\d+))?\b/', $scope, $ranges, PREG_SET_ORDER);
+            foreach ($ranges as $part) {
+                if ($part[1] !== '') {
+                    $target = $part[1];
+                }
+                $end = (int) ($part[3] ?? $part[2]);
+                if (!isset($steps[$target]) || $part[2] < 1 || $part[2] > $end || $end > $steps[$target]) {
+                    $problems[] = "$rel: invalid step range for $target";
+                }
+            }
+            if (preg_match('/^Stop after the merge in step (\d+)/m', $promptText[1] ?? '', $stop) && (int) $stop[1] !== $to) {
+                $problems[] = "$rel: merge stop disagrees with the prompt range";
+            }
+            // Only compare explicit gate ranges. Some prompts hand off to a second workflow.
+            if (preg_match('/through gates (.+)$/', $scope, $through)) {
+                preg_match_all('/\bG\d+\b/', $through[1], $declared);
+                $expected = array_filter($gateSteps[$workflow] ?? [], fn ($n) => $n >= $from && $n <= $to);
+                preg_match_all('/(?:Stop when gate|to gate) (G\d+)\b/', $promptText[1] ?? '', $stops);
+                foreach ($stops[1] as $stop) {
+                    if ($stop !== array_key_last($expected)) {
+                        $problems[] = "$rel: prompt stop $stop disagrees with the phase";
+                    }
+                }
+                if ($declared[0] !== array_keys($expected)) {
+                    $problems[] = "$rel: gates disagree with steps $from-$to of $workflow";
+                }
+            }
+        }
+        $link = preg_quote("[$prompt]($prompt.md)", '/');
+        if (!preg_match("/^\\| [0-9]+ \\| $link \\| ([^|]+) \\|/m", $index, $row)
+            || !is_string($route) || $row[1] !== $route) {
+            $problems[] = "$rel: workflow disagrees with the prompt index";
+        }
+    }
+
+    return $problems;
+}
+
 function consistencyReport(bool $projectMarkdown): int
 {
     $agents = agentsDir();
     $root = dirname($agents);
-    $problems = [];
-
+    $problems = routingProblems($agents);
+    try {
+        configuredPlan($root, allowDraft: true);
+    } catch (InvalidArgumentException | JsonException $error) {
+        $problems[] = 'project-plan: '.$error->getMessage();
+    }
     $roles = names("$agents/roles/*.md");
     $ruleFiles = names("$agents/rules/*.md");
     $ruleIds = [];
@@ -72,6 +235,8 @@ function consistencyReport(bool $projectMarkdown): int
     ];
 
     $isScaffold = isScaffold($agents);
+    $problems = array_merge($problems, storageProblems($root, $isScaffold), gitProtectionProblems($root, false));
+
     $readmes = [];
     $register = is_file("$agents/register.md") ? read("$agents/register.md") : '';
 
@@ -141,6 +306,11 @@ function consistencyReport(bool $projectMarkdown): int
                     }
                 }
             }
+            if ($folder === 'roles') {
+                foreach (missingSections(read($path), ['Mission', 'Boundaries', 'Done when', 'Handoff']) as $section) {
+                    $problems[] = "$rel: missing or empty role section '$section'";
+                }
+            }
             if ($folder === 'context') {
                 $status = $meta['status'] ?? '';
                 if (! in_array($status, ['template', 'draft', 'approved'], true)) {
@@ -168,7 +338,11 @@ function consistencyReport(bool $projectMarkdown): int
 
             continue;
         }
-        $meta = frontmatter(read("$dir/SKILL.md"));
+        $skill = read("$dir/SKILL.md");
+        foreach (missingSections($skill, ['Source of truth', 'Handoff check', 'Related skills']) as $section) {
+            $problems[] = "$rel: missing or empty skill section '$section'";
+        }
+        $meta = frontmatter($skill);
         if ($meta === null || array_keys($meta) !== ['name', 'description']) {
             $problems[] = "$rel: frontmatter must hold only 'name' and 'description'";
         }
@@ -195,6 +369,21 @@ function consistencyReport(bool $projectMarkdown): int
         if (! linksTo($scriptsReadme, basename($path))) {
             $problems[] = "scripts/README.md doesn't list ".basename($path);
         }
+    }
+
+    // Project documentation has its own syntax and may mention example rule IDs.
+    $documents = projectDocuments($root);
+    if (!$isScaffold && !$projectMarkdown) {
+        // The host owns its root README. Only opt it into checks with --project-markdown.
+        $documents = array_diff($documents, ["$root/README.md"]);
+    }
+    foreach ($documents as $document) {
+        foreach (writingWarnings($document) as $warning) {
+            echo $warning."\n";
+        }
+    }
+    foreach (array_merge($documents, glob("$agents/context/*.md")) as $path) {
+        $problems = array_merge($problems, documentProblems($root, $path));
     }
 
     // Links, section links, rule IDs, paths and basic Markdown structure in every Markdown file.
@@ -224,30 +413,38 @@ function consistencyReport(bool $projectMarkdown): int
         if (preg_match_all('/^(`{3,}|~{3,})/m', $text) % 2 !== 0) {
             $problems[] = "$rel: unbalanced fenced code block";
         }
-        if (substr_count($text, '<!--') !== substr_count($text, '-->')) {
+        if (substr_count($withoutFences, '<!--') !== substr_count($withoutFences, '-->')) {
             $problems[] = "$rel: unbalanced HTML comment";
         }
 
-        preg_match_all('/\]\(([^)\s]+)\)/', $text, $m);
-        foreach ($m[1] as $target) {
-            if (preg_match('#^(https?:|mailto:)#', $target) || str_contains($target, '<')) {
-                continue;
-            }
-            [$file, $anchor] = array_pad(explode('#', $target, 2), 2, '');
-            $resolved = $file === '' ? $path : normalizePath(dirname($path).'/'.$file);
-            if (! file_exists($resolved)) {
-                $problems[] = "$rel: broken link $target";
-
-                continue;
-            }
-            if ($resolved === "$agents/SCAFFOLD") {
-                $problems[] = "$rel: links to SCAFFOLD, which install.php doesn't copy, so the link breaks in projects";
-            }
-            if ($anchor !== '' && str_ends_with($resolved, '.md') && ! in_array($anchor, anchors($resolved), true)) {
-                $problems[] = "$rel: no section '#$anchor' in $file";
+        if (preg_match('#^\.agents/(prompts|workflows)/#', $rel)) {
+            preg_match_all('/\bG[0-9]+\b/', $text, $references);
+            foreach (array_diff(array_unique($references[0]), ['G1', 'G2', 'G3', 'G4', 'G5', 'G6']) as $gate) {
+                $problems[] = "$rel: unknown gate $gate";
             }
         }
 
+        if (!str_starts_with($rel, '.agents/context/')) {
+            preg_match_all('/\]\(([^)\s]+)\)/', $text, $m);
+            foreach ($m[1] as $target) {
+                if (preg_match('#^(https?:|mailto:)#', $target) || str_contains($target, '<')) {
+                    continue;
+                }
+                [$file, $anchor] = array_pad(explode('#', $target, 2), 2, '');
+                $resolved = $file === '' ? $path : normalizePath(dirname($path).'/'.$file);
+                if (! file_exists($resolved)) {
+                    $problems[] = "$rel: broken link $target";
+
+                    continue;
+                }
+                if ($resolved === "$agents/SCAFFOLD") {
+                    $problems[] = "$rel: links to SCAFFOLD, which install.php doesn't copy, so the link breaks in projects";
+                }
+                if ($anchor !== '' && str_ends_with($resolved, '.md') && ! in_array($anchor, anchors($resolved), true)) {
+                    $problems[] = "$rel: no section '#$anchor' in $file";
+                }
+            }
+        }
         preg_match_all('/`([a-z][a-z0-9-]*)\.(\d+)`/', $text, $m, PREG_SET_ORDER);
         foreach ($m as [, $file, $number]) {
             if (! isset($ruleIds["$file.$number"])) {
@@ -289,7 +486,7 @@ function consistencyReport(bool $projectMarkdown): int
         }
     }
 
-    $count = count($files);
+    $count = count(array_unique(array_merge($files, $documents)));
     if ($problems === []) {
         echo "check-agents: $count files checked, no problems.\n";
 
@@ -317,6 +514,12 @@ function setupReport(?string $skillsTarget): int
 
         return 1;
     }
+    try {
+        configuredPlan($root);
+    } catch (InvalidArgumentException | JsonException $error) {
+        $todo[] = 'project-plan: '.$error->getMessage();
+    }
+
     if (! isLaravelProject($root)) {
         echo "No Laravel application yet: composer.json doesn't require laravel/framework. initialize-project creates it.\n\n";
         $todo[] = 'Create the Laravel application (initialize-project, step 5)';

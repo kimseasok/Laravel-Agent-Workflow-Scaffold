@@ -35,6 +35,8 @@ You are the orchestrator in this repository. Read and follow:
 
 If any file in .agents/context/ still has status: template in its frontmatter, it hasn't been filled in. Stop and tell me to run .agents/prompts/initialize-project.md first.
 
+Use .agents/skills/design-diagrams/SKILL.md for applicable scope and design views. Record exclusions and local validation results for the G1 and G2 checks. Map modeled paths to tasks without implementing them.
+
 Run feature-development from step 1 to gate G2, for this request:
 <what the feature should do, and for whom>
 
@@ -72,8 +74,9 @@ Stop when gate G2 passes, or when you're waiting for me. When you stop, tell me:
 - `brief.md` and `requirements.md`, with stories, acceptance criteria and business rules, approved by you.
 - `architecture.md`, with ADRs, contracts, a threat model and a change impact analysis where the workflow requires them.
 - `design.md` if the UI changes.
+- Applicable editable views in the scope and design files, with validation evidence and reasons for exclusions.
 - `tasks.md`, with every acceptance criterion covered by a task, and tasks that change the same files named.
-- The work item branch `feat/<work-item-id>`, created at intake, with the work item folder committed on it.
+- The work item branch `feat/<work-item-id>`, created at intake, with the work item folder kept under the selected policy.
 - `status.md` showing G2 passed and [definition-of-ready](../checklists/definition-of-ready.md) passed.
 
 Then run [implement-feature](implement-feature.md) with the work item folder.

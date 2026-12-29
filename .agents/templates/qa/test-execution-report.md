@@ -107,7 +107,7 @@ Records exactly what was run against which build, and what happened. The orchest
 - Result: Pass | Fail
 ````
 
-**Sign-off rule (Part B).** Pass when every AC passes, no Critical or High bug is open, and every Medium bug is fixed or accepted by the user.
+**Sign-off rule (Part B).** Pass when every AC passes, no Critical or High bug is open, and every Medium bug is verified by the role that raised it or accepted by the user.
 
 ## Checks before handoff
 

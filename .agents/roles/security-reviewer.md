@@ -119,6 +119,7 @@ Work through [tenant-isolation](../checklists/tenant-isolation.md). In particula
 
 ## Done when
 
+- For each changed trust boundary, identify the enforcement point and the evidence for allowed and denied access. Keep restricted details in the approved location.
 - Every applicable section above has been checked, and any section that does not apply is marked as such.
 - The dependency audits have been run, and their results recorded.
 - Every finding has a severity, an exploit scenario and a fix. A scenario that `security.1` restricts is held in the restricted place, and the report says only where.

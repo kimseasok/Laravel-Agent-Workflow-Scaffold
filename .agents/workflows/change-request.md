@@ -51,6 +51,8 @@ intake → impact (product and technical) → the user decides → brief and spe
 
 ### 3. The user decides
 
+Include affected backlog links, sprint goal, dependencies, revised capacity and displaced work when applicable. Preserve the previous forecast. Send approved changes and deferrals to the plan owner.
+
 The orchestrator presents the impact, and the user approves, rejects or defers the change. Record the decision, with the reason, in `status.md` under Decisions.
 
 ### 4. Update the brief and specification (product-manager, business-analyst)
@@ -64,6 +66,8 @@ The orchestrator presents the impact, and the user approves, rejects or defers t
 
 - Write `brief.md` and `requirements.md` from their templates, as a delta: only what changes, with a link to the shipped work item for the rest.
 - Every AC here gets a new ID in this work item. An AC that replaces a shipped one says so: "AC-2 (supersedes `20261102-invoice-export/AC-4`): ...". A shipped AC that no longer holds is listed as "Withdrawn: `<old work item>/AC-n`", with the reason.
+
+Refresh affected scope diagrams and exclusions. The orchestrator repeats [diagram-review](../checklists/diagram-review.md) before G1 and reopens affected design checks on re-entry.
 
 **Gate G1 Scope, again. The user approves** the updated or new `brief.md` and `requirements.md`.
 

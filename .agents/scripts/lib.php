@@ -154,7 +154,7 @@ function anchors(string $path): array
         $text = preg_replace('/^(`{3,})[^\n]*\n.*?^\1[ \t]*$/ms', '', read($path));
         preg_match_all('/^#{1,6} (.+)$/m', $text, $m);
         $cache[$path] = array_map(
-            fn (string $heading): string => str_replace(' ', '-', preg_replace('/[^a-z0-9 -]/', '', strtolower(trim($heading)))),
+            fn (string $heading): string => str_replace(' ', '-', preg_replace('/[^\p{L}\p{N}_ -]/u', '', strtolower(trim($heading)))),
             $m[1],
         );
     }
@@ -238,4 +238,127 @@ function writeScaffoldManifest(string $sourceRoot, string $targetRoot): void
         fwrite(STDERR, "Can't write $targetRoot/.agents/scaffold-manifest.json\n");
         exit(2);
     }
+}
+
+/** Check the selected storage mode against both the index and effective ignore rules. */
+function storageProblems(string $root, bool $scaffold): array
+{
+    $problems = [];
+    $policy = 'local';
+    if (!$scaffold) {
+        $map = read("$root/.agents/context/repository-map.md");
+        if (preg_match_all('/^\s*\|\s*Runtime policy\b[^|\n]*\|\s*([^|\n]+?)\s*\|/m', $map, $rows) !== 1
+            || !in_array($rows[1][0], ['local', 'git', 'external'], true)) {
+            return ['repository-map.md: expected one Runtime policy row with local, git or external'];
+        }
+        $policy = $rows[1][0];
+    }
+    $runtime = "$root/.agents/runtime";
+    if (is_dir($runtime) && !is_link($runtime)) {
+        $tree = new RecursiveDirectoryIterator($runtime, FilesystemIterator::SKIP_DOTS);
+        foreach (new RecursiveIteratorIterator($tree) as $file) {
+            $path = slash($file->getPathname());
+            if ($path === "$runtime/README.md") {
+                continue;
+            }
+            if ($file->isLink() || preg_match('/\.(php\d*|phtml|js|jsx|ts|tsx|vue|py|sh|sql|css|html|exe)$/i', $path)
+                || preg_match('~/(docs|app|tests|migrations|node_modules|vendor)/~i', substr($path, strlen($runtime)))) {
+                $problems[] = relativePath($root, $path).': misplaced application or documentation file in runtime';
+            }
+        }
+    }
+    if (!file_exists("$root/.git")) {
+        return $problems;
+    }
+    $git = 'git -C '.escapeshellarg($root);
+    exec("$git ls-files -- .agents/runtime/ .diagram-previews/", $tracked, $exit);
+    if ($exit !== 0) {
+        $problems[] = 'Cannot inspect tracked work records';
+    }
+    foreach ($tracked as $path) {
+        if (str_starts_with(ltrim($path, '"'), '.diagram-previews/')) {
+            $problems[] = "$path: temporary preview tracked";
+        } elseif ($policy !== 'git' && $path !== '.agents/runtime/README.md') {
+            $problems[] = "$path: only .agents/runtime/README.md may be tracked";
+        }
+    }
+    // Probe future items as well as checking every currently exposed record.
+    $runtimeArg = $policy === 'git' ? '' : ' .agents/runtime/';
+    exec("$git ls-files --others --exclude-standard -- .diagram-previews/$runtimeArg", $exposed, $exit);
+    if ($exit !== 0) {
+        $problems[] = 'Cannot check untracked records';
+    }
+    foreach (array_diff($exposed, ['.agents/runtime/README.md']) as $path) {
+        $problems[] = "$path: expected Git to ignore this working file";
+    }
+    if ($policy === 'git') {
+        exec("$git ls-files --others --ignored --exclude-standard -- .agents/runtime/", $hidden, $exit);
+        if ($exit !== 0 || $hidden !== []) {
+            $problems[] = 'Expected Git to allow runtime records. Check conflicting exclusions before staging.';
+        }
+    }
+    foreach (['.agents/runtime/README.md' => false, '.agents/runtime/20000101-probe/status.md' => $policy !== 'git',
+        '.diagram-previews/probe.svg' => true] as $path => $ignored) {
+        exec("$git check-ignore -q --no-index -- ".escapeshellarg($path), $unused, $exit);
+        if ($exit !== ($ignored ? 0 : 1)) {
+            $problems[] = "$path: expected Git to ".($ignored ? 'ignore' : 'allow')." this path ($policy)";
+        }
+    }
+
+    return $problems;
+}
+
+/** Validate local Markdown links and reference definitions without fetching external content. */
+function documentProblems(string $root, string $path): array
+{
+    $problems = [];
+    $rel = relativePath($root, $path);
+    $fence = null;
+    $pending = '';
+    foreach (explode("\n", read($path)) as $i => $line) {
+        if ($fence !== null) {
+            if (preg_match('/^\s*'.$fence[0].'{'.strlen($fence).',}\s*$/', $line)) {
+                $fence = null;
+            }
+            continue;
+        }
+        if (preg_match('/^\s*(`{3,}(?!`)(?=[^`]*$)|~{3,})/', $line, $match)) {
+            $fence = $match[1];
+            continue;
+        }
+        $line = preg_replace('/(`+).*?\1/', '', $line);
+        $line = $pending.$line;
+        $pending = '';
+        if (preg_match('~(?:\]\(|^\s*\[[^\]]+\]:)\s*$~', $line)) {
+            $pending = $line;
+            continue;
+        }
+        preg_match_all('~(?:\]\(\s*|^\s*\[[^\]]+\]:\s*)(<[^>]+>|(?:[^\s()]|\([^()]*\))+)~', $line, $links);
+        foreach ($links[1] as $link) {
+            $target = trim($link, '<>');
+            if (preg_match('~^(?:[a-z][a-z0-9+.-]*:|//)~i', $target) && !str_starts_with(strtolower($target), 'file:')) {
+                continue;
+            }
+            [$file, $anchor] = array_pad(explode('#', $target, 2), 2, '');
+            $file = rawurldecode(explode('?', $file, 2)[0]);
+            $base = str_starts_with($file, '/') ? $root : dirname($path);
+            $resolved = $file === '' ? $path : normalizePath("$base/$file");
+            $where = $rel.':'.($i + 1);
+            if (str_contains($resolved, "\0") || ($resolved !== $root && !str_starts_with($resolved, "$root/")) || !file_exists($resolved)) {
+                $problems[] = "$where: broken link $target";
+                continue;
+            }
+            $real = slash((string) realpath($resolved));
+            $dest = relativePath($root, $real);
+            if (($real !== $root && !str_starts_with($real, "$root/")) || $dest === '.agents/SCAFFOLD'
+                || preg_match('~^(?:\.agents/runtime(?!/README\.md$)|\.diagram-previews)(?:/|$)~', $dest)) {
+                $problems[] = "$where: non-durable link $target";
+            } elseif ($anchor !== '' && preg_match('/\.(md|markdown)$/i', $real)
+                && !in_array(rawurldecode($anchor), anchors($real), true)) {
+                $problems[] = "$where: missing section $target";
+            }
+        }
+    }
+
+    return $problems;
 }

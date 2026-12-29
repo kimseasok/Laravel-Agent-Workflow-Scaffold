@@ -34,7 +34,7 @@ intake → reproduce → (intended behaviour) → triage → failing regression 
 - Each role reads its core rule files always, and its area rule files only when the fix touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess, including about the cause of the bug.
 - Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
-- The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
+- Keep working records in the selected store. Only `git` mode commits them on the work item's branch ([runtime README](../runtime/README.md#where-work-items-live)).
 - Reviews and verification come from an agent that didn't write the work: a separate agent, or a new session that wrote none of it.
 
 ## Steps
@@ -42,7 +42,7 @@ intake → reproduce → (intended behaviour) → triage → failing regression 
 ### 1. Intake (orchestrator)
 
 - Restate the report. Create the branch `fix/<work-item-id>` (orchestrator.md, Branches), the work item folder and `status.md`, with track Bug.
-- If the work item already exists, because [incident-management](incident-management.md) created it for this fix, continue in that folder instead; the incident's `status.md` already links to it, so don't edit that file here. The incident didn't create its branch: create `fix/<work-item-id>` from the default branch, and commit the folder there.
+- If the work item already exists, because [incident-management](incident-management.md) created it for this fix, continue in that folder instead; the incident's `status.md` already links to it, so don't edit that file here. The incident didn't create its branch: create `fix/<work-item-id>` from the default branch, and commit the folder there only in `git` mode.
 
 ### 2. Reproduce (qa-engineer)
 
@@ -100,8 +100,8 @@ Write a test that fails on the current code because of the bug (`testing.2`). Re
 
 ### 10. Merge and release
 
-- Record G5 in `status.md` and commit it. Then merge the pull request, with the user's approval (`git.9`, `git.10`).
-- release-manager follows [release-management](release-management.md). Records written from here on go in the release pull request or the close pull request ([runtime README](../runtime/README.md#where-work-items-live)).
+- Record G5 in `status.md` in the selected store. Commit it only in `git` mode. Then merge the pull request, with the user's approval (`git.9`, `git.10`).
+- release-manager follows [release-management](release-management.md). Durable repository updates from here on go in the release pull request or the close pull request ([runtime README](../runtime/README.md#where-work-items-live)).
 
 **Gate G6. The user gives the Go** for the release that carries the fix (`deployment.1`).
 

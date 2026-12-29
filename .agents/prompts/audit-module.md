@@ -45,7 +45,7 @@ Out of scope: <anything to leave alone, or "nothing">
 Time box: <for example "one session">
 Why now: <launch, incident, repeated bugs, periodic, or other>
 
-For "both", run the security audit and the QA audit as two work items, one after the other. Each work item has its own docs/ branch, named as .agents/roles/orchestrator.md (Branches) says, and its records are merged through a pull request with my approval or under a standing approval.
+For "both", run the security audit and the QA audit as two work items, one after the other. Each work item has its own docs/ branch, named as .agents/roles/orchestrator.md (Branches) says, and any repository changes are merged through a pull request with my approval or under a standing approval.
 
 Start with step 1 of each audit. Restate the scope and limits above, add anything the workflow asks for that I didn't give, and wait for me to confirm before you go further.
 

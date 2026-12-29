@@ -56,6 +56,9 @@ Says how users move through the change and what every screen shows in every stat
 - Exits: <success end; cancel>
 - Failure paths: <validation error, server error, no permission, conflict → what the user sees>
 
+## User flow diagram
+<Connect the routes in the journey. Cite the story and describe permission checks, errors and recovery alongside the screen detail. For each view, give a title, current or proposed status, editable source or stable reference, text explanation and local validation evidence with tool version and revision or digest. Group excluded views with reasons.>
+
 ## Screen inventory
 | Screen | Route name and path | New or changed | Area | Flows |
 | --- | --- | --- | --- | --- |
@@ -128,6 +131,8 @@ Every user-facing string, in the voice recorded in design-system.md, using the t
 
 ## Checks before handoff
 
+- Check the applicable views, traceability and specific exclusions against [visual modeling](../../rules/visual-modeling.md). Report missing syntax evidence.
+
 - Every story with a UI (`US-n`) has a flow, and every flow names its stories.
 - Every screen in the inventory has a section, with all eight states filled in, or "N/A" and why.
 - Every action matches the permissions matrix in `requirements.md`.
@@ -139,6 +144,8 @@ Every user-facing string, in the voice recorded in design-system.md, using the t
 - Every open question is in `status.md`.
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) and [design diagrams](../../skills/design-diagrams/SKILL.md).
 
 - Role: `.agents/roles/ui-ux-designer.md`. frontend-engineer builds from this document, and qa-engineer checks against it
 - Skill: [design-ui](../../skills/design-ui/SKILL.md)

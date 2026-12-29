@@ -16,13 +16,14 @@ What must be documented, where it lives, and how it is kept true.
 - Cite a rule by its ID, for example `documentation.4`.
 - These rules override the defaults in `.agents/roles/`.
 
-**Severity of violations.** Low for style. Medium for docs that are missing or out of date for a shipped change. High for a missing runbook for a production alert, and for secrets or real personal data in docs.
+**Severity of violations.** Low for cosmetic preferences. Medium when readers cannot understand a decision, complete a task or recognize its outcome, when required reader evidence is missing, or when shipped documentation is missing or outdated. Apply any higher severity warranted by the underlying risk. High for a missing runbook for a production alert, and for secrets or real personal data in docs.
 
 ## Project decisions
 
 | Decision | Record in |
 | --- | --- |
 | Where each kind of document lives (README, `docs/`, API spec, runbooks, user help) | `.agents/context/documentation-index.md` |
+| Recovery and retention of working records and evidence | `.agents/context/repository-map.md` |
 | Changelog format (for example Keep a Changelog) | `.agents/context/documentation-index.md` |
 | Whether an OpenAPI spec is maintained | `api.md` decisions |
 | Where end-user help is published | `.agents/context/documentation-index.md` |
@@ -70,6 +71,17 @@ What must be documented, where it lives, and how it is kept true.
 - **documentation.13** Code comments explain why. PHPDoc is used for types the language cannot express. A `TODO` names an issue or work item (`coding-standards.17`).
 - **documentation.14** Docs MUST NOT contain secrets, real credentials or real personal data. *(High.)*
 
+### Discovery and preservation
+
+- **documentation.15** Before planning or changing a project, read the documentation index and affected existing sources. Identify the authoritative document, owner and intended readers. Resolve conflicting sources before relying on them. Record the paths checked, any gaps and planned updates or a reason no change is needed.
+- **documentation.16** Preserve approved product scope, requirements, decisions, contracts, design and diagram sources, operational guidance and release outcomes in the project's durable locations. Update the canonical source in place. Keep sensitive material in approved restricted storage. Permanent documentation and context MUST resolve without a work item folder, personal path or temporary preview. A work item ID can identify provenance but cannot be the only way to retrieve the information.
+- **documentation.17** Before closure on every track, an independent reviewer MUST verify the durable references, access and required audit evidence under the retention policy in `repository-map.md`. Record the checks and unresolved gaps. Block closure or cleanup on missing proof. Never auto-delete records or discard active, held or unpreserved evidence. Archiving and deletion are separate actions subject to user approval.
+
+### Readability and comprehension
+
+- **documentation.18** Before handing off changed project documentation, edit it for the intended audience and task. Lead with the answer or goal. Use direct, natural wording, explain unfamiliar terms, and remove filler, inflated claims and needless repetition. Keep verified names, examples, conditions, uncertainty and warnings intact. Run the [writing checks](../scripts/README.md#check-writingphp) on changed Markdown. Resolve relevant warnings or explain why the original wording helps the reader. Review other formats manually.
+- **documentation.19** An independent reader MUST test the changed material before G4 approval, or before delivery when no G4 applies. Using only the document and its stated prerequisites, explain the decision and its limits or trace the task through its expected result and relevant failure path. Record the revision, reader, task, observation and unresolved gaps. Recheck affected passages after changes. A clean automated scan alone cannot establish comprehension.
+
 ## How to check
 
 - The diff touches the docs listed in `documentation.1` to `documentation.8` that the change affects.
@@ -77,6 +89,13 @@ What must be documented, where it lives, and how it is kept true.
 - Work through `.agents/checklists/documentation-review.md`.
 
 ## Related
+
+- [Project planning](project-planning.md) for shared records, traceability and reporting.
+
+- [Write documentation](../skills/write-documentation/SKILL.md) for editing and independent reader checks.
+- [Diagram quality](diagram-quality.md) for delivered previews and visual review.
+
+- [Visual modeling](visual-modeling.md) for diagram triggers and validation.
 
 - Rules: `domain-boundaries.md`, `api.md`, `observability.md`, `architecture.md`
 - Checklist: `.agents/checklists/documentation-review.md`

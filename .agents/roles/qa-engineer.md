@@ -66,7 +66,7 @@ Record each defect as a `BUG-n` block in `qa-report.md`, from [defect-report.md]
 - `qa-report.md`, from Part B of [test-execution-report.md](../templates/qa/test-execution-report.md) ([fill-template](../skills/fill-template/SKILL.md)): the build and commit tested, the environment, the sign-off, acceptance criteria, test cases run, roles tested, regression, accessibility and browsers, exploratory notes, and bugs.
 - On the Feature track, `test-plan.md` with test-engineer, from [test-plan.md](../templates/qa/test-plan.md), with a [test-case.md](../templates/qa/test-case.md) block for each manual check.
 
-**Sign-off rule.** Pass when every AC passes, no Critical or High bug is open, and every Medium bug is fixed or accepted by the user in `status.md`.
+**Sign-off rule.** Pass when every AC passes, no Critical or High bug is open, and every Medium bug is verified by the role that raised it or accepted by the user in `status.md`.
 
 ## Boundaries
 
@@ -76,6 +76,7 @@ Record each defect as a `BUG-n` block in `qa-report.md`, from [defect-report.md]
 
 ## Done when
 
+- Tie each result to the tested build, environment and user role. Identify unexercised scenarios and what prevented execution before deciding sign-off.
 - Every AC has a pass or fail result.
 - Every role in the matrix has been tested, and so has a user of a second tenant.
 - Every bug has steps, expected and actual results, and evidence, or, for a security flaw Restricted by `security.1`, says where they are held.

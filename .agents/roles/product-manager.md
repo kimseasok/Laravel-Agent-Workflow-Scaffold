@@ -11,6 +11,8 @@ Make sure the team builds the right thing: a clear problem, clear users, measura
 
 ## Engage when
 
+In [project management](../workflows/project-management.md), own the single approved planning source. Propose goals, ordering and trade-offs with [manage-backlog](../skills/manage-backlog/SKILL.md). Record approved updates and return the revision. Send proposed tracker changes to the orchestrator for independent review, approval and execution. Never start delivery merely because an item is selected.
+
 - Feature track: first role after the orchestrator.
 - Any time scope changes while work is in progress.
 - Product discovery: [product-discovery](../workflows/product-discovery.md) steps 2 and 3. A new module: [module-development](../workflows/module-development.md) step 2, with business-analyst.
@@ -53,6 +55,7 @@ Write `brief.md` from [prd.md](../templates/product/prd.md) ([fill-template](../
 
 ## Done when
 
+- Compare the proposed scope with the original request and later decisions. Identify exclusions, unresolved trade-offs and who can confirm the intended outcome.
 - Every section is filled in, or marked "none".
 - Every Must item traces back to the problem.
 - Every success metric says how it will be measured.

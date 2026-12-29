@@ -32,10 +32,11 @@ intake → PRD → specification ............................... G1 Scope (the u
 ## Throughout
 
 - The orchestrator runs this workflow. It records every handoff, question, decision and gate in `status.md`, and checks each output against the role's "Done when" list and the template's "Checks before handoff". Checking a gate against the files is not reviewing the work.
+- When linked to a backlog, follow [planning across work items](../roles/orchestrator.md#planning-across-work-items). Trace the backlog ID through the brief, stories, tasks, tests and independent acceptance evidence. Report merge and release separately.
 - Each role reads its core rule files always, and its area rule files only when the change touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess.
 - Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
-- The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
+- Keep working records in the selected store. Only `git` mode commits them on the work item's branch ([runtime README](../runtime/README.md#where-work-items-live)).
 - Reviews and verification come from an agent that didn't write the work: a separate agent, or a new session that wrote none of it.
 
 ## Steps
@@ -58,6 +59,8 @@ Fill in `requirements.md` from `.agents/templates/product/feature-specification.
 - acceptance criteria (`acceptance-criteria.md`);
 - business rules (`business-rule.md`).
 
+Before asking the user, business-analyst applies [design-diagrams](../skills/design-diagrams/SKILL.md) to actors and business decisions in `requirements.md`. The orchestrator checks these views or justified exclusions with [diagram-review](../checklists/diagram-review.md) and logs the result.
+
 **Gate G1 Scope. The user approves.** `brief.md` and `requirements.md` are complete, and their open questions are answered.
 
 ### 4. Design (software-architect ∥ ui-ux-designer)
@@ -70,6 +73,8 @@ software-architect fills in `architecture.md` from `.agents/templates/architectu
 - `threat-model.md` when `security.23` applies, reviewed by security-reviewer before G2;
 - `change-impact-analysis.md` when existing behaviour, data or contracts change.
 
+Apply the [visual modeling triggers](../rules/visual-modeling.md#rules) to the design. The orchestrator assigns applicable ER and deployment sections to database-engineer and devops-engineer. It passes their results to the architect, who integrates them with class, sequence, state and component views. The UI designer owns the user flow in `design.md`.
+
 Database changes follow the design steps of [database-change](database-change.md).
 
 If the UI changes, ui-ux-designer fills in `design.md` from `.agents/templates/design/ui-design.md`, reusing what `.agents/context/design-system.md` records. The two designs agree on routes and screen data through the orchestrator: run them one after the other if they can't exchange drafts.
@@ -80,6 +85,8 @@ If the UI changes, ui-ux-designer fills in `design.md` from `.agents/templates/d
 
 - Fill in `tasks.md` from `.agents/templates/engineering/implementation-plan.md`, with one `implementation-task.md` block per task.
 - Name the tasks that change the same files, so that their owners run one after the other.
+
+Map modeled paths to tasks and test expectations. The orchestrator runs [diagram-review](../checklists/diagram-review.md) on the design and records the evidence. Resolve missing, stale or unvalidated views before passing G2.
 
 **Gate G2 Design. The orchestrator checks:**
 
@@ -95,7 +102,7 @@ Fill in `test-plan.md` from `.agents/templates/qa/test-plan.md`, with `test-case
 
 ### 7. Build (task owners)
 
-- Each owner takes their tasks from `tasks.md` in dependency order. Owners with no dependency between their tasks, and no shared file, work in parallel.
+- Each owner takes their tasks from `tasks.md` in dependency order. Owners may work in parallel on independent tasks with disjoint files. Follow the plan for exclusive access to the Git index and for checks that share mutable test resources. If isolation is uncertain, run those operations one at a time.
 - Owners write tests for their own code, commit on the work item branch, and fill in their section of `implementation.md` from `.agents/templates/engineering/implementation-report.md`. An owner running as a separate agent alongside others returns their section, and the orchestrator adds it.
 - A task that turns out larger than planned, or blocked, goes back to engineering-planner.
 
@@ -117,6 +124,8 @@ These are written on the work item branch before review, so that they are review
 - technical-writer updates the documentation the change affects, adds the change to the changelog's unreleased section, writes `docs.md` from `.agents/templates/release/docs-report.md`, and drafts the notes with `.agents/templates/release/release-notes.md`.
 - The role that changed a fact recorded in `.agents/context/`, such as a package, a module, a term or an accepted ADR, updates that file here, in the same change (`documentation.8`, [fill-context](../skills/fill-context/SKILL.md)). code-reviewer reviews it with the code.
 - devops-engineer, when `tasks.md` or `implementation.md` lists deploy-affecting items (new env vars, migrations, data fixes, queues or scheduled tasks, runtime or service changes): writes the Deployment notes section of `implementation.md` for the change. When nothing is listed, the owning engineer writes "None beyond the standard pipeline" there. release-management step 3 combines the notes of every work item in the release into its one `deployment.md` and `rollback-plan.md`.
+
+Before review, owners follow [manage-documentation](../skills/manage-documentation/SKILL.md) to publish approved knowledge at durable destinations, then update affected model sources and references alongside the implementation.
 
 ### 10. Review (code-reviewer ∥ security-reviewer)
 
@@ -142,15 +151,16 @@ These are written on the work item branch before review, so that they are review
 **Gate G5 Acceptance. The orchestrator checks:**
 
 - `qa-report.md` passes every AC;
-- no Critical or High `BUG-n` is open.
+- no Critical or High `BUG-n` is open;
+- the role that raised each Medium bug has verified the fix or the user has accepted the remaining risk in `status.md`. An owner's fix report alone leaves the bug open.
 
 ### 12. Merge
 
-Merge the pull request, with the user's approval (`git.9`, `git.10`). Merging after G5 means the code that was accepted is the code that is merged. Before asking, record G5 in `status.md` and commit it, so that the record merges with the code.
+Merge the pull request, with the user's approval (`git.9`, `git.10`). Merging after G5 means the code that was accepted is the code that is merged. Before asking, record G5 in `status.md` in the selected store. Commit it only in `git` mode.
 
 ### 13. Release (release-manager)
 
-Follow [release-management](release-management.md). The release may carry other work items too. Records written from here on go in the release pull request or the close pull request ([runtime README](../runtime/README.md#where-work-items-live)).
+Follow [release-management](release-management.md). The release may carry other work items too. Durable repository updates from here on go in the release pull request or the close pull request ([runtime README](../runtime/README.md#where-work-items-live)).
 
 **Gate G6 Release. The user approves.** `release.md` records the user's Go.
 

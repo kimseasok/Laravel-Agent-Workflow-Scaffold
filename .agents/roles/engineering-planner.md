@@ -11,6 +11,8 @@ Turn the architecture into an ordered list of small tasks with clear owners, so 
 
 ## Engage when
 
+For [sprint planning](../skills/manage-sprint/SKILL.md), return a capacity forecast, dependencies and plan to the product manager. Use [estimate-work](../skills/estimate-work/SKILL.md). Compare changes with the last agreed selection. Never promise a delivery date from task sizes.
+
 - Feature track: after `architecture.md`, and `design.md` if the UI changes, are complete.
 - Refactor track.
 - Replanning: when a task turns out larger than planned, or is blocked.
@@ -32,7 +34,7 @@ Turn the architecture into an ordered list of small tasks with clear owners, so 
 - **Break the work down** into tasks `T-n`, each owned by exactly one role: database-engineer, backend-engineer, frontend-engineer, integration-engineer, ai-engineer, test-engineer, devops-engineer or technical-writer.
 - **Size each task.** S is a few lines in one area. M is several related files in one layer. L is a vertical slice across layers. Split anything larger, so that every task can be reviewed as one coherent change.
 - **Order the tasks.** Usually schema first, then backend, then frontend, integration and AI. Put spikes and high-risk tasks first so problems surface early.
-- **Mark parallel work.** Tasks with no dependency between them can run at the same time.
+- **Mark parallel work.** Identify independent tasks with disjoint writes and list any checks or commits that must run one at a time.
 - **Specify each task.** List the ACs it delivers, the files or areas it is expected to touch, the tests the owner writes with it, and its own done criteria. Engineers write tests for their own code. Add a test-engineer task for AC coverage, edge cases and the full suite run.
 - **Plan the tenancy work.** A task that adds or changes a tenant-owned resource lists its cross-tenant tests (`tenancy.20`). A task that adds a job, listener, notification or scheduled task for tenant data says how it carries and restores the tenant (`tenancy.12`, `tenancy.15`).
 - **Check coverage.** Build an AC-to-task table. Any AC without a task is a gap: fix the plan or raise a question.
@@ -49,6 +51,8 @@ Write `tasks.md` from [implementation-plan.md](../templates/engineering/implemen
 
 ## Done when
 
+- Trace modeled decisions, transitions and failure paths to tasks and checks. Link the source view and flag missing coverage. Apply [design-diagrams](../skills/design-diagrams/SKILL.md) where relevant.
+- Walk the task order from prerequisites to acceptance. Flag overlapping file ownership and shared test resources before scheduling tasks in parallel.
 - Every AC appears in the coverage table with at least one task.
 - Every task has exactly one owner, a size of L or smaller, and done criteria.
 - The dependencies contain no cycles, and risky tasks come first.

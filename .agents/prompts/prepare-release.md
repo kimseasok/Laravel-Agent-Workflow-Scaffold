@@ -77,7 +77,7 @@ When you stop, tell me: where release.md is, the step reached, the version, the 
 
 ## What you get
 
-- A release pull request, merged, whose merge commit is the release candidate, with the release notes, the changelog's version heading, one `deployment.md` combining every carried work item's steps, and `rollback-plan.md`.
+- A release pull request, merged, whose merge commit is the release candidate, with the release notes, the changelog's version heading, and durable references to the deployment and rollback plans. Keep `deployment.md` and `rollback-plan.md` in the selected store.
 - Every commit since the last release accounted for: carried, needing no release, or held back.
 - `qa-report.md` with the regression check on a staging build of the candidate.
 - `release.md`, holding:
@@ -91,7 +91,7 @@ When you stop, tell me: where release.md is, the step reached, the version, the 
   - the post-release checks recorded;
   - `current-release.md` updated;
   - each work item closed against [definition-of-done](../checklists/definition-of-done.md);
-  - a close pull request, merged, holding the records written after the release pull request merged.
+  - a close pull request, merged, holding durable outcome updates and safe evidence references.
 
 ## Related
 

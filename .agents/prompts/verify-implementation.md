@@ -35,7 +35,7 @@ You are the orchestrator in this repository. Read and follow:
 - for each role you take on yourself, its core rule files always, and its area rule files only when the work touches their area, as .agents/rules/README.md lists them under "Which rules each role follows". A role you start as a separate agent reads its own.
 - the files .agents/context/README.md lists for each role you take on yourself, if they are filled in
 
-The work item is .agents/runtime/<work-item>/. If its status.md names another active session that started less than a day ago, stop and ask me. Otherwise set Active session to this one.
+The work item is .agents/runtime/<work-item>/. Follow the Active session instructions in .agents/templates/orchestration/work-item-status.md before writing. If another session owns the record and you cannot take over, stop and ask me without changing it.
 Claims to check: <"all", or a list such as T-3, T-4, CR-2, BUG-1, AC-5>
 Commit to verify: <a commit hash or branch, or "the head of the work item branch">
 
@@ -53,7 +53,7 @@ Ground rules:
 - Missing or conflicting information becomes a Q-n in status.md. Never fill a gap with a guess.
 - Record every handoff, question and result in status.md as you go.
 
-When you stop, set Active session back to none, and tell me: the work item folder, the verdict, each claim that was not verified or could not be verified with its reason, and who should act on it.
+When you stop, clear Active session only if this session owns the record. Tell me: the work item folder, the verdict, each claim that was not verified or could not be verified with its reason, and who should act on it.
 ```
 
 ## Placeholders

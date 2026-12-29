@@ -29,7 +29,7 @@ You are the orchestrator in this repository. Read and follow:
 - for each role you take on yourself, its core rule files always, and its area rule files only when the work touches their area, as .agents/rules/README.md lists them under "Which rules each role follows". A role you start as a separate agent reads its own.
 - the files .agents/context/README.md lists for each role you take on yourself
 
-The work item is .agents/runtime/<work-item>/. Read its status.md and every file in the folder. If status.md names another active session that started less than a day ago, stop and ask me. Otherwise set Active session to this one.
+Locate <work-item> under the Runtime policy in .agents/context/repository-map.md. Follow the ownership, dirty tree and record collision checks in .agents/prompts/resume-task.md before switching branches. Read its status.md and every file in the folder. Follow the Active session instructions in .agents/templates/orchestration/work-item-status.md before writing. If another session owns the record and you cannot take over, stop and ask me without changing it.
 
 Before you build anything, check out the work item branch, and check the conditions of gate G2 yourself against the files, rather than trusting status.md. If G2 hasn't passed, stop and tell me what is missing.
 
@@ -48,7 +48,7 @@ Ground rules:
 - Bring me every Critical finding or bug at once, and every Medium finding you want me to accept rather than fix.
 - Record every handoff, question, decision and gate in status.md as you go, so that another session can resume from it.
 
-Stop after the merge in step 12, or when you're waiting for me. When you stop, set Active session back to none, and tell me: the work item folder, the last gate passed, the questions waiting for me, and the prompt to run next.
+Stop after the merge in step 12, or when you're waiting for me. When you stop, clear Active session only if this session owns the record. Tell me: the work item folder, the last gate passed, the questions waiting for me, and the prompt to run next.
 ```
 
 ## Placeholders

@@ -40,7 +40,13 @@ If this skill and these files disagree, the files win.
 
 Don't reshape it to suit the work: keep every section and column. You may add rows to a table when there are more facts than rows. Fill in what applies, mark the rest "None" with the reason, and raise a `Q-n` proposing a change to the template. Templates are changed in `.agents/templates/`, as the templates README describes.
 
+## Handoff check
+
+Read the result as the next role. Check that referenced IDs resolve, every applicable section has evidence or a named open question, and no example value has been presented as project data.
+
 ## Related skills
+
+- [Design diagrams](../design-diagrams/SKILL.md) for selecting and checking applicable visual models.
 
 - [manage-work-item](../manage-work-item/SKILL.md): `status.md`, IDs and handoffs.
 - [apply-rules](../apply-rules/SKILL.md): the rules a document must meet, and the decisions it must cite.

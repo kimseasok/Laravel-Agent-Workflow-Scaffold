@@ -52,7 +52,7 @@ Describes one bug well enough that the owner can reproduce and fix it without as
 | --- | --- |
 | Critical | Data loss, a security breach (including cross-tenant access), or a core flow broken with no workaround |
 | High | An acceptance criterion not met, an exploitable weakness, or a major flow broken. Blocks release |
-| Medium | Wrong behaviour with a workaround, or likely to cause other defects. Fixed before release, or accepted by the user |
+| Medium | Wrong behaviour with a workaround, or likely to cause other defects. Fix verified by the role that found it before release, or risk accepted by the user |
 | Low | Cosmetic. Fixing is optional |
 
 **Status.** "fixed" is recorded with its commit by the orchestrator, from the owner's report, because the report belongs to the role that found the bug; "verified" is set by that role. A bug stays open until it is verified or accepted. Only the user can set "accepted"; record that in `status.md` under Decisions, approvals and accepted risks.

@@ -89,6 +89,8 @@ Prove with automated tests that every acceptance criterion works and keeps worki
 
 ## Done when
 
+- For modeled behavior, map transitions, denied cases and side effects to assertions. Report paths without coverage. Apply [design-diagrams](../skills/design-diagrams/SKILL.md) where relevant.
+- Point to the assertion that would catch each targeted regression. Separate skipped, filtered or quarantined cases from passing coverage.
 - Every AC has at least one passing test, or an open `BUG-n` that explains why it fails.
 - Every permissions-matrix row is tested, and every tenant-owned resource has a cross-tenant test.
 - The full suite has been run, and the exact result is recorded.

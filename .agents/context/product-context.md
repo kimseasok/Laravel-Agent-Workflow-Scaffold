@@ -14,7 +14,7 @@ What the product promises its users, in the terms the rules need. product-manage
 
 - While `status` is `template`, nothing in this file is decided. Agents treat every entry as unknown, and raise a `Q-n` instead of choosing.
 - [project-initialization](../workflows/project-initialization.md) fills this file in, using the approved PRD from [product discovery](../workflows/product-discovery.md) where there is one. Set `status` to `draft` when it is filled in, and to `approved` when the user approves it.
-- Every value has a source: a file in the repository, a PRD or ADR (`<work-item>/brief.md`, `<work-item>/ADR-n`), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- Every value has a source: a file in the repository, the durable PRD, capability map or ADR with its work item ID, or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
 - A value nobody has decided is `Open: <work-item>/Q-n`. A choice that doesn't apply is `N/A: <reason>`, for example "N/A: no billing". Never guess a value.
 - The Rules column names the rule files that depend on each entry, in `.agents/rules/`.
 - When a fact here changes, update this file in the same change (`documentation.8`), and update `last_updated`.

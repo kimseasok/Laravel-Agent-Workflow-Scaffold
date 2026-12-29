@@ -28,6 +28,7 @@ scope → checks → read the whole change → findings → verdict → fixes by
 
 ## Throughout
 
+- For a GitLab MR use [manage-gitlab](../skills/manage-gitlab/SKILL.md). Verify the source and target projects and branches, linked criteria, full diff, required jobs and independent reviews against the current revision. Inspect issues that merge would close and flag unintended effects. Report findings privately to the orchestrator. Posting a review needs separate approval.
 - The orchestrator runs this workflow. It records every handoff, question, decision and gate in `status.md`, and checks each output against the role's "Done when" list and the template's "Checks before handoff".
 - code-reviewer reads its core rule files always, and its area rule files only when the change touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)). When unsure whether the change touches an area, it reads the file.
 - The review comes from an agent that didn't write the change: a separate agent, or a new session that wrote none of it. Without separate agents, such a session may act as code-reviewer, then security-reviewer, then qa-engineer in turn, each with its own report.
@@ -41,9 +42,12 @@ scope → checks → read the whole change → findings → verdict → fixes by
 - Record exactly what is reviewed:
   - a diff `<base>..<head>`, with the head commit's full hash; or
   - for uncommitted changes, the base commit, `git status` and `git diff` at a stated time, including untracked files, but leaving out `.agents/runtime/`.
+- For changed project documentation, independently try the task or explain the decision using [write-documentation](../skills/write-documentation/SKILL.md). Record reader evidence in `code-review.md` before approval. Report confusing instructions or missing required evidence as at least Medium (`documentation.19`). Recheck changed passages on the new revision.
+- Verify durable documents and evidence independently of the working folder (`documentation.15` to `documentation.17`). Run `php .agents/scripts/check-agents.php` and inspect custom or restricted locations separately.
+- Read relevant model sources and exclusions separately as evidence, even when excluded from the code diff or stored outside Git. Record the source path, section and digest alongside the reviewed code revision. If a later records-only change alters the source, meaning or applicability, independently repeat the affected diagram checks before relying on them. Reopen affected decisions if behavior changes. This does not require full G4 on a records-only pull request.
 - On a delivery track, record whether CI has finished on the head commit, and its result. G4 needs it green on the commit that was reviewed.
 - Read the work item's `requirements.md`, `architecture.md`, `tasks.md` and `implementation.md`, if they exist.
-- For a review requested on its own: if the change belongs to a work item, because its branch is that work item's branch or its folder names it, use that work item. Otherwise the orchestrator creates one with track Spike. Don't switch branches during the review. Its folder is committed afterwards on a `docs/` branch ([runtime README](../runtime/README.md#where-work-items-live)); for a review of uncommitted changes it is left uncommitted, and the user decides.
+- For a review requested on its own: if the change belongs to a work item, because its branch is that work item's branch or its folder names it, use that work item. Otherwise the orchestrator creates one with track Spike. Don't switch branches during the review. Only in `git` mode, commit its folder afterwards on a `docs/` branch ([runtime README](../runtime/README.md#where-work-items-live)); for a review of uncommitted changes it is left uncommitted, and the user decides.
 
 ### 2. Checks (code-reviewer)
 
@@ -69,6 +73,7 @@ Read every changed line, and the code around it. Check the change:
 | Tests | `.agents/checklists/test-coverage.md` |
 | Module structure, layers or dependencies, or a refactor | `.agents/checklists/architecture-review.md` |
 | Docs | `.agents/checklists/documentation-review.md` |
+| Changed diagrams or modeled behavior | [diagram-review](../checklists/diagram-review.md), including implementation drift |
 | A model call, prompt, retrieval or AI tool | `.agents/checklists/ai-review.md` |
 | A provider client, webhook, or request to a user-supplied URL | `.agents/checklists/integration-review.md` |
 | Subscriptions, payments, entitlements or billing webhooks | `.agents/checklists/billing-review.md` |
@@ -90,7 +95,7 @@ If the change touches a sensitive area and security-reviewer isn't involved yet,
 
 ### 5. Verdict (code-reviewer)
 
-Changes requested while any Critical or High finding is open, or any Medium finding is open and not accepted by the user. Otherwise Approve. Low findings may stay open. The verdict names the commit it applies to; a new commit needs the re-review in step 7, unless it is a record-only commit (`orchestrator.md`, G4).
+Require reader evidence for changed documentation before approval. Once required checks are complete, request changes while any Critical or High finding is open, or any Medium finding is open and not accepted by the user. Otherwise Approve. Low findings may stay open. The verdict names the commit it applies to; a new commit needs the re-review in step 7, unless it is a record-only commit (`orchestrator.md`, G4).
 
 ### 6. Fixes (owning engineers)
 

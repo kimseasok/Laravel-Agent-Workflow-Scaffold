@@ -39,7 +39,7 @@ Breaks the technical design into small tasks, each with one owner, so the build 
 | T-<n> | <task> | <role> | S / M / L | <T-n, or none> | <T-n> | <AC-n> | To do / In progress / Done / Blocked |
 
 ## Order
-<The order tasks run in, and why: risky tasks first; parallel groups.>
+<Order risky tasks first where dependencies allow. Name parallel groups, each owner’s files and the order of commits or checks that share mutable resources.>
 
 ## Tasks
 <One block per task, from implementation-task.md.>
@@ -48,6 +48,9 @@ Breaks the technical design into small tasks, each with one owner, so the build 
 | AC | Tasks |
 | --- | --- |
 | AC-<n> | T-<n> |
+
+## Diagram coverage
+<Map applicable view sections and important paths to AC or decision, task owner, task ID and expected test or manual check. If none apply, cite the exclusion.>
 
 ## Deploy-affecting items
 | Item | Task | Notes for devops-engineer and release-manager |
@@ -70,6 +73,8 @@ Breaks the technical design into small tasks, each with one owner, so the build 
 - Deploy-affecting items are listed.
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) and [design diagrams](../../skills/design-diagrams/SKILL.md).
 
 - Role: `.agents/roles/engineering-planner.md`
 - Templates: [implementation-task.md](implementation-task.md), `.agents/templates/architecture/technical-design.md`

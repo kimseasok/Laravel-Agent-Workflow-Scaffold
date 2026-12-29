@@ -7,7 +7,7 @@ roles: [orchestrator, devops-engineer, security-reviewer, database-engineer, bac
 
 # Incident management
 
-Restores service first, then finds and fixes the cause, and learns from it. The user decides every action in production, and every message to customers or anyone outside the team. An incident has no gates ([orchestrator.md › Gates on each track](../roles/orchestrator.md#gates-on-each-track)).
+Restores service first, then finds and fixes the cause, and learns from it. The user decides every action in production, and every message to customers or anyone outside the team. Mitigation has no gates. Apply Docs G4 before merging durable documentation after mitigation ([orchestrator.md › Gates on each track](../roles/orchestrator.md#gates-on-each-track)).
 
 **Use for.**
 
@@ -30,7 +30,7 @@ declare → triage → preserve evidence → mitigate (the user approves each ac
 - Each role follows its role file, the core rule files listed for it in the [rules README](../rules/README.md#which-rules-each-role-follows) on every task, and its area rule files when the change touches their area.
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess: state what the evidence shows, and say "unknown" where it shows nothing.
 - Every production action needs the user's approval, one at a time: rollback, restart, scaling, feature flags, configuration change, rotating secrets, maintenance mode, data repair (`deployment.1`). The one exception is a rollback the user approved in advance in the release's `release.md`, when one of its triggers fires (`deployment.14`). Rotating secrets and data repair are always asked for on their own. Agents never contact customers, providers or authorities.
-- The incident's records are committed on a `docs/<work-item-id>` branch, and merged when the incident closes ([runtime README](../runtime/README.md#where-work-items-live)). Nothing waits for that: mitigation comes first.
+- The incident's durable repository changes, if any, are committed on a `docs/<work-item-id>` branch, and merged when the incident closes ([runtime README](../runtime/README.md#where-work-items-live)). Nothing waits for that: mitigation comes first.
 
 ## Steps
 
@@ -91,7 +91,7 @@ Propose the fix's workflow to the user:
 | Repairing data | [database-change](database-change.md) | [repair-data](../prompts/repair-data.md) |
 
 - Once the user agrees, create the fix's work item folder and its `status.md`, with its track and workflow, "Step: 1" and the incident in Linked work items. Link it from this incident's `status.md` too.
-- Don't create the fix's branch, and don't commit the fix's folder on this incident's branch: commit only the incident's own folder there, so the two branches never add the same files. The fix's workflow creates its branch in its first steps, from the right commit, and commits the folder there. A hotfix branches from the released commit, not from this incident's branch.
+- Keep the incident and fix separate. The fix workflow creates its own branch from the correct commit. In `git` mode commit only each item's own folder on its respective branch.
 - The fix runs in its own session: its prompt is given this folder as its work item, and continues in it.
 
 ### 8. Confirm recovery (release-manager, devops-engineer)
@@ -113,8 +113,8 @@ Follow-up covers what would have prevented or shortened the incident:
 
 - Service is restored and confirmed, and the user agreed the incident is over.
 - The timeline and `incident-report.md` are complete, with the root cause or the next step to find it.
-- Every follow-up action has a work item.
-- The incident's records are merged through its `docs/` pull request, with the user's approval.
+- Every follow-up action has a work item. After mitigation report interrupted commitments and proposed backlog changes to the plan owner where applicable.
+- Any durable repository changes for the incident are merged through its `docs/` pull request, with the user's approval.
 - For a breach: containment is done, and the user has decided on notification.
 
 ## Related

@@ -25,7 +25,7 @@ Check item 37, tenant isolation, first on every change. Items keep their numbers
 ### Scope and hygiene
 
 - [ ] **1.** The change stays within its tasks, with no unrelated edits.
-- [ ] **2.** The branch name follows `git.1`, and commits are logical changes (`git.3`). The pull request has the contents `git.8` lists.
+- [ ] **2.** The branch name follows `git.1`, and commits are logical changes (`git.3`). The pull request has the contents `git.8` lists. For GitLab check issue and task coverage, MR target, current head pipeline, independent reviews and any automatic issue closures.
 - [ ] **3.** Nothing from `git.5` is committed: env files, credentials, `vendor/`, build output, dumps or real personal data.
 - [ ] **4.** Dependency changes come with their lock files (`git.6`, `coding-standards.19`).
 
@@ -119,6 +119,7 @@ Also work through each checklist whose area the change touches:
 | Tests | [test-coverage.md](test-coverage.md) |
 | Module structure, layers or dependencies, or a refactor | [architecture-review.md](architecture-review.md) |
 | Docs | [documentation-review.md](documentation-review.md) |
+| Changed diagrams or modeled behavior | [diagram-review.md](diagram-review.md) |
 | A model call, prompt, retrieval or AI tool | [ai-review.md](ai-review.md) |
 | A provider client, webhook, or request to a user-supplied URL | [integration-review.md](integration-review.md) |
 | Subscriptions, payments, entitlements or billing webhooks | [billing-review.md](billing-review.md) |

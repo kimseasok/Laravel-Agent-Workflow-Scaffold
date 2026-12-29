@@ -45,7 +45,13 @@ If this skill and these files disagree, the files win.
 - One result line for each checklist run, in the review, report or `status.md` that the checklist names.
 - A finding, gap or blocker for each No.
 
+## Handoff check
+
+Reconcile item numbers with the checklist, including any permitted profile or retired entries. Count each applicable answer once and report nested lists separately. Missing evidence cannot support Yes. Record the gap and route it under the checklist’s instructions.
+
 ## Related skills
+
+- [Design diagrams](../design-diagrams/SKILL.md) for selecting and checking applicable visual models.
 
 - [record-finding](../record-finding/SKILL.md): writing up each No.
 - [apply-rules](../apply-rules/SKILL.md): the rules behind the items, and those no checklist covers.

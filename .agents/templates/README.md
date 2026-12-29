@@ -4,19 +4,22 @@ This folder holds the document templates that agents fill in for each work item:
 
 A template replaces the outline in a role file ([ground rule 4](../roles/README.md#anatomy-of-a-role-file)). Every template that does so keeps all the fields its role's "Done when" list checks, and adds the fields the rules require.
 
+Use the optional GitLab issue and merge request assets alongside the work item status. Keep restricted and temporary records in the approved store. See [manage-gitlab](../skills/manage-gitlab/SKILL.md).
+
 ## Templates at a glance
 
 ### Orchestration
 
 | Template | Produces | Filled in by | Use when |
 | --- | --- | --- | --- |
-| [work-item-status](orchestration/work-item-status.md) | `status.md` | orchestrator, alone. Other roles return their entries in their reports | Every work item, from intake. The header (Step, Next, Waiting for user, Active session), question and assumption statuses and the Gates table are updated in place; Decisions, Checklist results, Timeline and Log are append-only |
+| [work-item-status](orchestration/work-item-status.md) | `status.md` | orchestrator, alone. Other roles return their entries in their reports | Every work item, from intake. The header (Scope, Step, Next, Waiting for user, Active session), question and assumption statuses, outcome states, evidence and gates are updated in place; Decisions, Checklist results, Timeline and Log are append-only |
 | [spike-findings](orchestration/spike-findings.md) | `findings.md` | business-analyst, software-architect: the role leading the Spike | Product discovery, and any Spike with no other output document |
 
 ### Product
 
 | Template | Produces | Filled in by | Use when |
 | --- | --- | --- | --- |
+| [project-plan](product/project-plan.md) | Durable plan, product backlog and risks | product-manager | Opt-in shared planning |
 | [prd](product/prd.md) | `brief.md` | product-manager | Every Feature work item; product discovery |
 | [feature-specification](product/feature-specification.md) | `requirements.md` | business-analyst | Every Feature work item; defining intended behaviour on the Bug track |
 | [user-story](product/user-story.md) | A `US-n` block in `requirements.md` | business-analyst | Every story in a specification |
@@ -44,6 +47,7 @@ A template replaces the outline in a role file ([ground rule 4](../roles/README.
 
 | Template | Produces | Filled in by | Use when |
 | --- | --- | --- | --- |
+| [sprint-backlog](engineering/sprint-backlog.md) | Sprint entry in the shared plan | engineering-planner, product-manager | Sprint and hybrid modes |
 | [implementation-plan](engineering/implementation-plan.md) | `tasks.md` | engineering-planner | Every Feature and Refactor work item |
 | [implementation-task](engineering/implementation-task.md) | A `T-n` block in `tasks.md` | engineering-planner | Every task in a plan |
 | [implementation-report](engineering/implementation-report.md) | `implementation.md` | Each engineering role, one section each; devops-engineer writes the Deployment notes section | Every work item that changes code |
@@ -56,7 +60,7 @@ A template replaces the outline in a role file ([ground rule 4](../roles/README.
 | [test-plan](qa/test-plan.md) | `test-plan.md` | test-engineer, qa-engineer | Every Feature work item, after G2 |
 | [test-case](qa/test-case.md) | A `TC-n` block in `test-plan.md` | qa-engineer | Every manual check in a test plan |
 | [test-execution-report](qa/test-execution-report.md) | `test-report.md` (Part A) and `qa-report.md` (Part B) | test-engineer (A), qa-engineer (B) | Every test run reported at G3 and G5 |
-| [defect-report](qa/defect-report.md) | A `BUG-n` block in `qa-report.md` or `test-report.md` | qa-engineer, test-engineer | Every bug |
+| [defect-report](qa/defect-report.md) | A `BUG-n` block in `qa-report.md` or `test-report.md` | qa-engineer, test-engineer | Every bug, from reproduction through verification or risk acceptance |
 | [audit-finding](qa/audit-finding.md) | A `CR-n` or `SEC-n` block in `code-review.md`, `security-review.md` or an audit report | code-reviewer, security-reviewer | A finding that needs more than a table row; every finding in an audit |
 | [code-review-report](qa/code-review-report.md) | `code-review.md` | code-reviewer | Every change that reaches review |
 | [security-review-report](qa/security-review-report.md) | `security-review.md` | security-reviewer | Every change that touches a sensitive area |
@@ -79,6 +83,14 @@ A template replaces the outline in a role file ([ground rule 4](../roles/README.
 | --- | --- | --- | --- |
 | [incident-report](operations/incident-report.md) | `incident-report.md` | devops-engineer, with every role involved | The post-incident review, once an incident is over |
 
+## Diagram placement
+
+Use [design-diagrams](../skills/design-diagrams/SKILL.md) inside existing artifacts. Scope views belong with requirements or the module brief, component and domain views with architecture, ER with the data model, user flow with UI design and deployment with the infrastructure plan. The implementation plan, test plan, implementation report and review trace these views to the work. The orchestrator records [diagram-review](../checklists/diagram-review.md) with the applicable gate.
+
+## Shared planning
+
+The project plan and sprint backlog describe one tracked JSON file or equivalent fields in an approved tracker. Their JSON examples illustrate the fields. Replace sample decisions, dates and work with verified project facts. The Markdown conventions below apply to work item documents.
+
 ## Where each work item file comes from
 
 The work item folder (`.agents/runtime/<YYYYMMDD>-<slug>/`) is defined in [orchestrator.md](../roles/orchestrator.md#work-item-folder). Each file in it comes from a template:
@@ -95,7 +107,7 @@ The work item folder (`.agents/runtime/<YYYYMMDD>-<slug>/`) is defined in [orche
 | `test-report.md` | [test-execution-report](qa/test-execution-report.md), Part A | G3 Build |
 | `code-review.md` | [code-review-report](qa/code-review-report.md) | G4 Review |
 | `security-review.md` | [security-review-report](qa/security-review-report.md) | G4 Review |
-| `qa-report.md` | [test-execution-report](qa/test-execution-report.md), Part B | G5 Acceptance |
+| `qa-report.md` | [test-execution-report](qa/test-execution-report.md), Part B | G5 Acceptance, including verification or user acceptance of Medium bugs |
 | `deployment.md` | [deployment-plan](release/deployment-plan.md) | G6 Release |
 | `docs.md` | [docs-report](release/docs-report.md) | G6 Release |
 | `release.md` | [go-no-go-report](release/go-no-go-report.md) | G6 Release |
@@ -168,6 +180,8 @@ Other tracks use the templates they need:
 
 ### IDs
 
+Project planning IDs (GOAL, EPIC, M, PBI, RISK and SPRINT) span work items. Keep them in the [project plan](product/project-plan.md) or the approved tracker. Work item IDs and local numbering remain unchanged.
+
 The templates use the IDs defined in [orchestrator.md](../roles/orchestrator.md#ids):
 
 | ID | Meaning | Assigned by |
@@ -192,6 +206,10 @@ ADRs are numbered within a work item. Outside it, for example in `.agents/contex
 
 - **In a role:** open the template whose "Produces" column names your artifact, and save the result as its **Save as** section says.
 - **As the orchestrator:** when routing work, name the artifact and its template, and check the result against the template's "Checks before handoff".
+
+Use [docs-report](release/docs-report.md) for the author’s editing pass and [code-review-report](qa/code-review-report.md) for the independent reader’s observations.
+
+Record discovery, publication and recovery in [work item status](orchestration/work-item-status.md). Keep approved project documents at their indexed destinations.
 
 ## Changing or adding a template
 

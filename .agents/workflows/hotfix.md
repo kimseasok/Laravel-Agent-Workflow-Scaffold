@@ -55,7 +55,7 @@ intake (the user confirms urgency) → base and branch from the released commit 
 
 - Find the released commit: the tag of the release in production (`git.12`), or the production commit recorded in `current-release.md` when the project doesn't tag. Check it against what production reports, if the project shows its version.
 - Create the base branch `hotfix/<version>-base` at that commit, and push it with the user's approval, or under a standing approval for the hotfix's branches. It is the target of this hotfix's pull request; nobody commits to it directly (`git.1`).
-- Create the hotfix branch `hotfix/<work-item-id>` from the base, and commit the work item folder on it.
+- Create the hotfix branch `hotfix/<work-item-id>` from the base, and commit the work item folder on it only in git mode.
 
 ### 3. Reproduce (qa-engineer)
 
@@ -83,7 +83,7 @@ The regression test passes, and so does the full suite on the hotfix branch. Rec
 ### 7. Records and review (technical-writer ∥ devops-engineer; code-reviewer; security-reviewer for sensitive areas or a security incident)
 
 - release-manager chooses the version: the next patch version by the recorded scheme (`git.11`). technical-writer adds the changelog entry under that version's heading.
-- devops-engineer writes `deployment.md` and `rollback-plan.md`. The standard pipeline's short forms are enough when the fix needs nothing more.
+- devops-engineer writes `deployment.md` and `rollback-plan.md` in the selected store and adds durable, safe references in the release notes. The standard pipeline's short forms are enough when the fix needs nothing more.
 - With the user's approval, or under a standing approval, push the branch and open a pull request against `hotfix/<version>-base` (`git.8`).
 - Review with [code-review](code-review.md). The verdict rules are the same as for any change.
 
@@ -104,12 +104,12 @@ Follow release-management's [hotfix profile](release-management.md#hotfix-profil
 - release-manager fills in `release.md` from [.agents/templates/release/go-no-go-report.md](../templates/release/go-no-go-report.md), and the user decides Go or No-go at G6. The Go may list the tag, the hosted release and the deploy.
 - Tag the candidate commit, deploy its build to production, and run the post-release checks.
 - **After a No-go,** nothing is tagged or deployed, so the version chosen in step 7 is kept.
-  - **If the hotfix continues,** fix the blocking items on a new branch from the base, `hotfix/<work-item-id>-2` (then `-3`), through steps 5 to 8 again, with the same approvals: its merge into the base is the new candidate, and the No-go and its reasons are committed on that branch. `release.md` keeps the No-go block and adds a new one.
-  - **If the user drops the hotfix,** save the work item folder as it now stands outside the repository: the version on the base, plus the records written since the base merge, such as `qa-report.md`, `release.md` and the newer `status.md` entries. Create `docs/<work-item-id>` from the default branch, put the folder back, and commit only that folder, so that the dropped fix never reaches the default branch. Record the No-go and the reasons there. Unless the user decides the production bug needs no more work, propose a follow-up work item for it, such as a bug-fix. Close the work item through its pull request, with the user's approval for the push, the pull request and the merge. Then delete the base and hotfix branches, with the user's approval (`git.10`). A dropped hotfix adds no Release history row.
+  - **If the hotfix continues,** fix the blocking items on a new branch from the base, `hotfix/<work-item-id>-2` (then `-3`), through steps 5 to 8 again, with the same approvals: its merge into the base is the new candidate, and the No-go and its reasons stay in the selected store. `release.md` keeps the No-go block and adds a new one.
+  - **If the user drops the hotfix,** retain the No-go and its reasons in the selected store. Preserve required evidence under `documentation.17` before closing. For repository records use `docs/<work-item-id>` from the default branch, carrying only safe records including the current folder in `git` mode. Protect pending changes before switching. Never merge the dropped fix. Obtain approval separately for push, pull request, merge and any branch deletion (`git.10`). Propose follow-up unless the user declines. A dropped hotfix adds no Release history row.
 
 ### 10. Merge back (owning engineer, with the user's approval)
 
-- Create the merge-back branch `hotfix/<work-item-id>-merge-back` from the base, after the tag. Commit on it the work item's records written since the hotfix merged into the base. Nobody commits to the base itself (`git.12`).
+- Create the merge-back branch `hotfix/<work-item-id>-merge-back` from the base, after the tag. Commit durable release updates there. Include later work item records only in `git` mode. Nobody commits to the base itself (`git.12`).
 - Open a pull request from the merge-back branch into the default branch, carrying the fix, its regression test and the records.
 - If the default branch has changed the same code, port the fix on the merge-back branch and run the regression test again. If the ported fix differs from the diffs reviewed in the hotfix's pull requests into the base, it needs a new code review; if it is the same, it doesn't (`git.9`).
 - CI must pass on the default branch's side. Merge once step 11's records are on the branch, with the user's approval (`git.10`).

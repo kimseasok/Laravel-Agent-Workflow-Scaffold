@@ -4,6 +4,8 @@ This folder defines the agent roles that plan, build, check and ship the Laravel
 
 Every request starts with the [orchestrator](orchestrator.md). It decides which roles a request needs, passes work between them, and stops wherever a person has to decide.
 
+For GitLab work the orchestrator coordinates ownership and approved updates. DevOps verifies the pipeline. The reviewer checks the actual MR head and evidence. See [manage-gitlab](../skills/manage-gitlab/SKILL.md).
+
 ## Roles at a glance
 
 | # | Role | Responsible for | Produces |
@@ -27,7 +29,13 @@ Every request starts with the [orchestrator](orchestrator.md). It decides which 
 | 17 | [Technical Writer](technical-writer.md) | Docs for developers, API consumers, operators and end users | Docs, plus `docs.md` |
 | 18 | [Release Manager](release-manager.md) | Readiness check, go/no-go, deploy coordination, post-release checks | `release.md` |
 
+## Planning responsibilities
+
+For [project management](../workflows/project-management.md), the product manager maintains the approved roadmap and backlog. The analyst defines testable results. The planner checks dependencies and capacity. The orchestrator coordinates existing delivery tracks and performs approved tracker writes. The technical writer keeps the planning location in the documentation index. Release and review owners verify their own areas independently of the plan author. Status questions and forecasts requested as previews are read-only.
+
 ## How a request flows
+
+Use the [assignment message](orchestrator.md#assignment-and-return) to specify ownership, inputs and required evidence. Follow [Execution and handoffs](orchestrator.md#execution-and-handoffs) for every assignment. Each role’s Done when list identifies the evidence to return for its work. The workflow step takes precedence when it specifies different outputs or checks.
 
 The orchestrator first sorts each request into a track. A new feature takes the full route:
 
@@ -52,11 +60,13 @@ When a reviewer or tester raises a finding, the orchestrator sends it back to th
 
 ## Where the work goes
 
-Each request that changes something gets a work item folder, `.agents/runtime/<YYYYMMDD>-<short-slug>/`, and a branch. Every role writes its artifact (`brief.md`, `requirements.md` and so on) there, and the orchestrator tracks progress, open questions, assumptions and decisions in `status.md`. The folder is committed on the work item's branch and merges with it ([runtime README](../runtime/README.md#where-work-items-live)). Questions and read-only investigations get no folder.
+Each request that changes something gets a work item folder, `.agents/runtime/<YYYYMMDD>-<short-slug>/`, and a branch. Every role writes its artifact (`brief.md`, `requirements.md` and so on) there, and the orchestrator tracks progress, open questions, assumptions and decisions in `status.md`. Use the selected store and commit the folder only in `git` mode ([runtime README](../runtime/README.md#where-work-items-live)). Questions and read-only investigations get no folder.
 
 Code, migrations, tests and documentation go into the Laravel project itself, not into the work item folder.
 
 ## Shared conventions
+
+Every author applies [write-documentation](../skills/write-documentation/SKILL.md) to changed project documents. A different reader tests the result before approval.
 
 These are defined once, in [orchestrator.md](orchestrator.md); every role uses them.
 
@@ -78,10 +88,14 @@ These are defined once, in [orchestrator.md](orchestrator.md); every role uses t
 
 - **Severity.** Every finding is Critical, High, Medium or Low.
   - Critical and High block the gate: the merge at G4, acceptance at G5, and the release.
-  - Medium must be fixed, or accepted by you; the acceptance is recorded.
+  - Medium fixes must be verified by the role that raised them, or the risk accepted by you; the acceptance is recorded.
   - Low is optional.
 - **Gates.** G1 to G6, as in the diagram above. You approve G1 (scope) and G6 (release); the orchestrator checks the others against the files. Each track uses only some gates ([orchestrator.md › Gates on each track](orchestrator.md#gates-on-each-track)).
 - **Branches.** Each work item has its own branch, `<type>/<YYYYMMDD>-<slug>`, with the type set by its track ([orchestrator.md › Branches](orchestrator.md#branches)).
+
+### Diagram responsibilities
+
+The [visual modeling table](../rules/visual-modeling.md#rules) assigns each view to its author. The planner maps paths to tasks, the test engineer maps them to assertions and the writer checks published references. The orchestrator assigns independent visual inspection and checks evidence at the applicable checkpoint. The independent code reviewer verifies implementation drift with [diagram-review](../checklists/diagram-review.md).
 
 ## Anatomy of a role file
 
@@ -115,7 +129,7 @@ Because of rule 1, the role files hard-code nothing about this project's stack. 
 
 ## What needs your approval
 
-The complete list of irreversible and outward-facing actions is the [request-approval action table](../skills/request-approval/SKILL.md#actions-that-need-approval). The orchestrator's escalation list must stay exhaustive; examples elsewhere never narrow that table.
+The complete list of irreversible and outward-facing actions is the [request-approval action table](../skills/request-approval/SKILL.md#actions-that-need-approval). The [orchestrator’s escalation list](orchestrator.md#escalate-to-the-user-when) includes the whole table. Examples elsewhere never narrow it.
 
 The orchestrator stops and asks you before the actions below. A role run as a separate agent never asks you itself: it returns a `NEEDS APPROVAL:` line, and the orchestrator asks. Each approval covers one action, unless you grant a standing approval for named actions, or your Go at G6 lists them ([request-approval](../skills/request-approval/SKILL.md)).
 

@@ -46,6 +46,9 @@ Turns the approved scope in `brief.md` into requirements that engineers can buil
 | --- | --- | --- | --- |
 | BR-<n> | <rule> | <example> | AC-<n> |
 
+## Scope diagrams
+<Use case for distinct permissions and activity for business branches. Cite US, BR and AC IDs and describe denial and recovery. For each view, give a title, current or proposed status, editable source or stable reference, text explanation and local validation evidence with tool version and revision or digest. Group excluded views with reasons.>
+
 ## Permissions
 Every role from brief.md, plus guests. Add a column for central or super admins if they can reach this feature (`authorization.md`).
 
@@ -98,6 +101,8 @@ Records in another tenant are never visible to anyone in this tenant (`tenancy.9
 
 ## Checks before handoff
 
+- Check the applicable views, traceability and specific exclusions against [visual modeling](../../rules/visual-modeling.md). Report missing syntax evidence.
+
 - Every Must and Should item in `brief.md` has at least one user story.
 - Every story has acceptance criteria, and every AC has an observable, testable result.
 - The permissions matrix covers every role in the brief, plus guests.
@@ -106,6 +111,8 @@ Records in another tenant are never visible to anyone in this tenant (`tenancy.9
 - No contradictions are left unresolved, and every open question is in `status.md`.
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) and [design diagrams](../../skills/design-diagrams/SKILL.md).
 
 - Role: `.agents/roles/business-analyst.md`
 - Templates: [user-story.md](user-story.md), [acceptance-criteria.md](acceptance-criteria.md), [business-rule.md](business-rule.md)

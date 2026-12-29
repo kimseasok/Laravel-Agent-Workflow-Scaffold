@@ -10,6 +10,8 @@ last_updated: <YYYY-MM-DD>, <work-item>
 
 The list of architecture decisions this project has accepted. Before proposing a structural change, software-architect checks here for an existing decision ([architecture-design](../workflows/architecture-design.md), step 2). Each ADR itself lives in the work item that made it.
 
+Use the durable ADR path from documentation-index.md for each entry. Retain the work item ID for attribution.
+
 ## How to fill it in
 
 - While `status` is `template`, the index is empty and nothing is decided.
@@ -22,9 +24,9 @@ The list of architecture decisions this project has accepted. Before proposing a
 
 Newest first.
 
-| ADR | Title | Status | Decided on | Decided by | Context files changed |
-| --- | --- | --- | --- | --- | --- |
-| <`<work-item>/ADR-n`> | <title> | <Accepted, Superseded by `<work-item>/ADR-n`, or Deprecated> | <YYYY-MM-DD> | <the user, or the orchestrator (architecture-design step 6)> | <files> |
+| ADR | Durable link | Title | Status | Decided on | Decided by | Context files changed |
+| --- | --- | --- | --- | --- | --- | --- |
+| <`<work-item>/ADR-n`> | <canonical ADR> | <title> | <Accepted, Superseded by `<work-item>/ADR-n`, or Deprecated> | <YYYY-MM-DD> | <the user, or the orchestrator (architecture-design step 6)> | <files> |
 
 ## Decisions made before this index
 

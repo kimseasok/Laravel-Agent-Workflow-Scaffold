@@ -1,0 +1,44 @@
+{
+  "mode": "sprint",
+  "asOf": "2026-12-28",
+  "unit": "hours",
+  "goals": [
+    {"id": "GOAL-001", "outcome": "Prevent accidental publication", "measure": "Unpublished cards visible in shopper checks"}
+  ],
+  "epics": [
+    {"id": "EPIC-001", "goal": "GOAL-001", "title": "Merchant catalog control"}
+  ],
+  "milestones": [
+    {"id": "M-001", "epic": "EPIC-001", "owner": "Product", "target": "2027-01-05", "outcome": "Merchant can hide a product and retain its details"}
+  ],
+  "items": [
+    {
+      "id": "PBI-001", "epic": "EPIC-001", "title": "Control product visibility",
+      "route": "feature-development", "state": "ready", "owner": "Developer",
+      "acceptance": "An authorized merchant can publish and hide a card. A hidden card is absent from listings and direct shopper links.",
+      "estimate": 6, "dependsOn": [], "work": []
+    },
+    {
+      "id": "PBI-002", "epic": "EPIC-001", "title": "Schedule publication",
+      "route": "feature-development", "state": "candidate", "dependsOn": ["PBI-001"], "work": []
+    }
+  ],
+  "risks": [
+    {"id": "RISK-001", "target": "PBI-001", "owner": "QA", "impact": "An old link shows a hidden card", "action": "Check a previously open link after hiding", "due": "2026-12-31"}
+  ],
+  "sprints": [
+    {
+      "id": "SPRINT-001", "goal": "Let a merchant publish and withdraw one product card",
+      "start": "2026-12-29", "end": "2027-01-04", "state": "planned",
+      "approval": "Fictional exercise decision DEMO-1", "basis": "Example team calendar after other commitments. Reserve covers interruptions.",
+      "capacity": [
+        {"owner": "Developer", "available": 8, "reserve": 2},
+        {"owner": "Reviewer", "available": 3, "reserve": 1},
+        {"owner": "QA", "available": 4, "reserve": 1}
+      ],
+      "selection": [
+        {"item": "PBI-001", "plan": "Implement card states, review permissions and check both shopper paths", "allocation": {"Developer": 6, "Reviewer": 2, "QA": 2}}
+      ]
+    }
+  ]
+}

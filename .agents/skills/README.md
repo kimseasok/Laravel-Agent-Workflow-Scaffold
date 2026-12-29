@@ -1,6 +1,6 @@
 # Skills
 
-This folder holds the procedures that roles share: how to survey the project, keep a work item's record, apply the rules, fill in a template, run a checklist, record a finding, verify a claim, fill in the context files, and ask for approval. It also holds one role's procedure, design-ui, because a UI design draws on most of the others. Each one is a folder with a `SKILL.md`, in the format agent tools use for skills: a `name`, a `description` that says when to use it, then the steps.
+This folder holds the procedures that roles share: how to survey the project, keep a work item's record, apply the rules, fill in a template, run a checklist, record a finding, verify a claim, fill in the context files, and ask for approval. The design-diagrams skill coordinates visual models across roles. The design-ui skill covers screen design. Each one is a folder with a `SKILL.md`, in the format agent tools use for skills: a `name`, a `description` that says when to use it, then the steps.
 
 A skill adds no rules. Each one names the files it is based on under "Source of truth", and those files win if they disagree.
 
@@ -15,7 +15,7 @@ A skill adds no rules. Each one names the files it is based on under "Source of 
 | # | Skill | Use when | Based on |
 | --- | --- | --- | --- |
 | 1 | [survey-laravel-project](survey-laravel-project/SKILL.md) | Before stating any version, package or behaviour, and in project-initialization step 2 | [project-initialization](../workflows/project-initialization.md), the [context](../context/README.md) files |
-| 2 | [manage-work-item](manage-work-item/SKILL.md) | Starting a request, raising a question, handing over, recording a gate or decision, resuming | [orchestrator.md](../roles/orchestrator.md) |
+| 2 | [manage-work-item](manage-work-item/SKILL.md) | In installed projects only, tracking outcomes and recovery, starting a request, raising a question, handing over, recording a gate or decision, resuming | [orchestrator.md](../roles/orchestrator.md) |
 | 3 | [apply-rules](apply-rules/SKILL.md) | Before designing, building or reviewing, and whenever a rule defers to a recorded decision | [The rules README](../rules/README.md) |
 | 4 | [fill-template](fill-template/SKILL.md) | Writing any work item file other than `status.md` | [The templates README](../templates/README.md), the orchestrator's file tables |
 | 5 | [run-checklist](run-checklist/SKILL.md) | A gate, review, audit or readiness step names a checklist | [The checklists README](../checklists/README.md) |
@@ -24,12 +24,23 @@ A skill adds no rules. Each one names the files it is based on under "Source of 
 | 8 | [fill-context](fill-context/SKILL.md) | Filling in `.agents/context/`, or updating it when a recorded fact changes | [The context README](../context/README.md) |
 | 9 | [request-approval](request-approval/SKILL.md) | The next step is irreversible or reaches outside the repository | [AGENTS.md](../../AGENTS.md#ground-rules), `git.10`, `deployment.1`, [orchestrator.md](../roles/orchestrator.md) |
 | 10 | [design-ui](design-ui/SKILL.md) | A Feature work item changes the UI, or a bug fix changes what users see or do | [ui-ux-designer.md](../roles/ui-ux-designer.md), the [ui-design](../templates/design/ui-design.md) template, [design-system](../context/design-system.md) |
+| 11 | [design-diagrams](design-diagrams/SKILL.md) | Selecting, rendering and inspecting diagrams and delivering SVG and PNG previews | [visual-modeling](../rules/visual-modeling.md), [diagram-review](../checklists/diagram-review.md) |
+| 12 | [manage-documentation](manage-documentation/SKILL.md) | Discover and preserve project knowledge | [documentation](../rules/documentation.md) |
+| 13 | [write-documentation](write-documentation/SKILL.md) | Write for a specific audience and check comprehension | [documentation](../rules/documentation.md), [documentation review](../checklists/documentation-review.md) |
+| 14 | [manage-project](manage-project/SKILL.md) | Coordinate a shared roadmap, milestones, risks, planning ownership and cross-item handoffs | [project planning](../rules/project-planning.md) |
+| 15 | [manage-backlog](manage-backlog/SKILL.md) | Capture, deduplicate, order and refine product backlog items | [project planning](../rules/project-planning.md) |
+| 16 | [estimate-work](estimate-work/SKILL.md) | Forecast effort and available capacity for backlog selection, sprint changes or an interrupted plan | [project planning](../rules/project-planning.md) |
+| 17 | [manage-sprint](manage-sprint/SKILL.md) | Plan a sprint, coordinate selected work, reconcile the review and turn retrospective decisions into tracked improvements | [project planning](../rules/project-planning.md) |
+| 18 | [report-progress](report-progress/SKILL.md) | Answer project status questions with dated evidence, blockers, dependencies, risk owners and next decisions | [project planning](../rules/project-planning.md) |
+| 19 | [manage-gitlab](manage-gitlab/SKILL.md) | Coordinate issues, handoffs, sprints and merge requests with the included GitLab templates | [Git](../rules/git.md), [project planning](../rules/project-planning.md) |
 
 ## Which roles use each skill
 
 | Skill | Used by |
 | --- | --- |
 | survey-laravel-project | software-architect for the initialization survey; any role before it states a fact about the code |
+| write-documentation | Authors of project documents and independent reviewers |
+| manage-documentation | Every project role, coordinated by the orchestrator |
 | manage-work-item | The orchestrator; any role that raises a question or hands work over |
 | apply-rules | Every role, for the rule files the [rules README](../rules/README.md#which-rules-each-role-follows) lists for it |
 | fill-template | Every role that writes a work item file |
@@ -39,12 +50,21 @@ A skill adds no rules. Each one names the files it is based on under "Source of 
 | fill-context | The maintainers named in each context file: product-manager, business-analyst, software-architect, devops-engineer, technical-writer, release-manager, ui-ux-designer and frontend-engineer |
 | request-approval | Every role. Mostly the orchestrator, release-manager and devops-engineer |
 | design-ui | ui-ux-designer |
+| design-diagrams | orchestrator, business-analyst, software-architect, database-engineer, devops-engineer, ui-ux-designer, engineering-planner, test-engineer, technical-writer, code-reviewer |
+| manage-project | Orchestrator and product manager |
+| manage-backlog | Product manager and business analyst |
+| estimate-work | Engineering planner |
+| manage-sprint | Product manager and engineering planner |
+| report-progress | Orchestrator, with evidence from delivery owners |
+| manage-gitlab | Orchestrator with planning, review and DevOps roles |
 
 ## Where each skill comes in
 
 | Skill | Workflow steps |
 | --- | --- |
 | survey-laravel-project | project-initialization step 2; architecture-design step 2; any step that needs a fact from the code |
+| write-documentation | Drafting, editing, handoff and review before approval or delivery |
+| manage-documentation | Intake, planning, review and closure on every track |
 | manage-work-item | Intake in every workflow, then every handoff and gate; resume-task |
 | apply-rules | Design, build and review steps in every workflow that changes code |
 | fill-template | Every step that writes a work item file |
@@ -54,6 +74,13 @@ A skill adds no rules. Each one names the files it is based on under "Source of 
 | fill-context | project-initialization steps 3, 4 and 10; product-discovery step 7; architecture-design step 7; module-development step 7; release-management step 9; database-change, for the personal data inventory |
 | request-approval | Before every push, pull request, merge, tag, deploy, shared-database migration, data deletion, message or payment. For example: feature-development steps 10 and 12, and release-management steps 1, 4 and 6 to 9 |
 | design-ui | feature-development step 4; bug-fix, when triage (step 4) finds the fix changes what users see or do |
+| design-diagrams | Feature scope, design and plan, module and infrastructure design, changed models at review |
+| manage-project | All planning steps and delivery handoffs |
+| manage-backlog | Refinement and delivery feedback |
+| estimate-work | Refinement, forecasting and replanning |
+| manage-sprint | Sprint planning through retrospective |
+| report-progress | Status and sprint review |
+| manage-gitlab | GitLab setup, planning, intake, recovery, review and status |
 
 ## Loading the skills
 
@@ -72,6 +99,7 @@ Skills only help an agent that knows about them.
 | Use when, Not for | When to use it, and which skill or file to use instead |
 | Source of truth | The files the skill is based on. If they disagree with it, they win |
 | Steps, and tables | The procedure itself |
+| Handoff check | What to compare with the requested outcome before reporting the result, under [Execution and handoffs](../roles/orchestrator.md#execution-and-handoffs) |
 | Related skills | The skills it hands over to |
 
 ## Scaffold defaults

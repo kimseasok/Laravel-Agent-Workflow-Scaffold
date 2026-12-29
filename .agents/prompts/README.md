@@ -4,11 +4,38 @@ This folder holds the text you paste into a new agent session to start or contin
 
 A prompt adds no steps, rules or gates; those come from the workflow. It adds only a few safeguards for the session, listed under [Scaffold defaults](#scaffold-defaults). If a prompt and its workflow disagree, the prompt wins, and the agent records the mismatch as a `Q-n` so that it gets fixed ([AGENTS.md › Which instruction wins](../../AGENTS.md#which-instruction-wins)).
 
+Use the existing prompts for GitLab teams. Include the project and issue or merge request reference, the requested phase and any limits on publication. See [manage-gitlab](../skills/manage-gitlab/SKILL.md).
+
+## Goal prompt
+
+Use this block with one complete prompt from the table. Paste it above the prompt and fill in the four fields and the final prompt slot. It gives that session a measurable goal while keeping its workflow, approvals and stopping point. For an interruption, use the original goal with resume-task and include any new decisions. A goal alone grants no permission to act externally.
+
+```text
+Goal: <who needs what result and why>
+Success: <observable checks for each result, including important failure cases>
+Constraints: <what to preserve or exclude, or none>
+Scope: <phase to finish within the selected prompt, or its normal stopping point>
+
+Read AGENTS.md first. Classify the repository before creating a branch or record.
+Follow the project prompt below. Keep each outcome and constraint traceable to its source.
+For planning or design, apply .agents/skills/design-diagrams/SKILL.md. Select views from changed behavior, cite exclusions, deliver readable SVG and PNG previews, obtain independent visual review and check drift against the implementation when due.
+Use Execution and handoffs in .agents/roles/orchestrator.md. Give each role its inputs,
+ownership, checks and stopping point. Use independent reviewers when required.
+Inspect partial work before retrying. Continue authorized steps until the agreed boundary,
+a mandatory stop or a concrete blocker. Preserve unfulfilled requirements on resume.
+Run the completion audit before reporting success. State what was demonstrated, which
+checks were skipped or failed, and what remains. Never infer approval from this goal.
+
+<paste the selected project prompt here, with its own placeholders filled>
+```
+
+Example for plan-feature. The goal is to let a billing clerk export invoices. Success means the plan covers permitted exports, denied access and empty results with acceptance criteria and task owners. Preserve the existing export format. Stop at G2 before implementation.
+
 ## Prompts at a glance
 
 | # | Prompt | Starts | Covers | Use when |
 | --- | --- | --- | --- | --- |
-| 1 | [initialize-project](initialize-project.md) | project-initialization | The whole workflow, through G1 and G4. It stops for your decisions, and resume-task continues it | You start using these agents on an existing Laravel app, or start a new one |
+| 1 | [initialize-project](initialize-project.md) | project-initialization | Stops before intake if `.agents/SCAFFOLD` exists. Otherwise runs through G1 and G4. It stops for your decisions, and resume-task continues it | You start using these agents on an existing Laravel app, or start a new one |
 | 2 | [discover-product](discover-product.md) | product-discovery | The whole workflow | You have an idea for a product, product area or module, or a request too vague to scope |
 | 3 | [design-architecture](design-architecture.md) | architecture-design | The whole workflow | A project decision is missing, or you want the structure designed or changed |
 | 4 | [plan-feature](plan-feature.md) | feature-development | Steps 1–5, to G2 | You want new or changed behaviour |
@@ -20,14 +47,23 @@ A prompt adds no steps, rules or gates; those come from the workflow. It adds on
 | 10 | [audit-uncommitted-changes](audit-uncommitted-changes.md) | code-review | Steps 1–5, on the working tree | You want uncommitted work reviewed without anything in it being changed |
 | 11 | [verify-implementation](verify-implementation.md) | independent-verification | The whole workflow | You want "done" and "fixed" claims checked with evidence |
 | 12 | [prepare-release](prepare-release.md) | release-management | The whole workflow, through G6 | One or more work items are ready to ship |
-| 13 | [resume-task](resume-task.md) | The workflow in the work item's `status.md` | From the next step | A session stopped partway, or you've answered its questions |
+| 13 | [resume-task](resume-task.md) | The workflow in the work item's `status.md` | Reconcile agents and evidence, then resume the first unfinished action | A session stopped partway, or you've answered its questions |
 | 14 | [refactor-code](refactor-code.md) | refactoring | Steps 1–8, up to the merge | You want the structure changed, or a dependency upgraded, without changing behaviour |
 | 15 | [request-change](request-change.md) | change-request | Steps 1–5, then feature-development steps 4–5 to G2, for shipped behaviour or when the design or plan changes | Scope or behaviour you already approved, or that has shipped, needs to change |
-| 16 | [repair-data](repair-data.md) | database-change, on its own | Steps 1 and 3–7, with the staging run | Data in a shared environment is wrong and needs repairing |
+| 16 | [repair-data](repair-data.md) | database-change | Steps 1 and 3–7, with the staging run | Data in a shared environment is wrong and needs repairing |
 | 17 | [ship-hotfix](ship-hotfix.md) | hotfix | The whole workflow, including the release | A Critical or High bug in production can't wait for the next release |
 | 18 | [handle-incident](handle-incident.md) | incident-management | Steps 1–6 and 8–9; the fix runs in its own session | Production is down or degraded, data is corrupted, a deploy failed, or you suspect a breach |
 | 19 | [make-small-change](make-small-change.md) | small-change | Steps 1–4, the whole workflow, up to the merge | A copy or label change, a small fix whose cause you know, a small refactor in one class, or a documentation change, that meets the eligibility list |
 | 20 | [change-infrastructure](change-infrastructure.md) | infra-change | Steps 1–8, the whole workflow, each apply with its own approval | CI, an environment, a server, the deploy pipeline or production configuration changes, or a secret needs rotating |
+| 21 | [plan-project](plan-project.md) | project-management | Step 1 | Plan product goals, epics, milestones and risks |
+| 22 | [refine-backlog](refine-backlog.md) | project-management | Step 2 | Prioritize and refine the product backlog |
+| 23 | [plan-sprint](plan-sprint.md) | project-management | Step 3 | Forecast and select one sprint backlog |
+| 24 | [coordinate-work](coordinate-work.md) | project-management | Step 4 | Coordinate sprint work or Kanban flow |
+| 25 | [review-sprint](review-sprint.md) | project-management | Step 5 | Review an increment and reconcile unfinished work |
+| 26 | [run-retrospective](run-retrospective.md) | project-management | Step 6 | Agree improvements and close a reviewed sprint |
+| 27 | [project-status](project-status.md) | project-management | Step 7 | Report verified project progress without changing anything |
+
+Keep Starts identical to the `workflow` field, including comma-separated routes. Resume resolves its workflow from the selected record. For a contiguous phase, start `steps` with the numbered range and use “through gates” for an explicit list of gates in those steps.
 
 ## How the prompts connect
 
@@ -35,6 +71,11 @@ A prompt adds no steps, rules or gates; those come from the workflow. It adds on
 discover-product (if the product isn't clear yet)
   → initialize-project → resume-task, until the setup is approved
   → design-architecture (for decisions still open)
+
+optional after setup:
+  plan-project → refine-backlog → plan-sprint → coordinate-work
+  review-sprint → run-retrospective → refine-backlog
+  Kanban skips the sprint steps. project-status is read-only.
 
 then, for each piece of work:
   plan-feature → implement-feature → prepare-release
@@ -78,6 +119,13 @@ Every prompt ends by naming the prompt to run next.
 | Get your uncommitted work reviewed | [audit-uncommitted-changes](audit-uncommitted-changes.md) |
 | Check that a work item is really done | [verify-implementation](verify-implementation.md) |
 | Audit security or quality | [audit-module](audit-module.md) |
+| Plan product goals, epics, milestones and risks | [plan-project](plan-project.md) |
+| Prioritize and refine the product backlog | [refine-backlog](refine-backlog.md) |
+| Forecast and select one sprint backlog | [plan-sprint](plan-sprint.md) |
+| Coordinate sprint work or Kanban flow | [coordinate-work](coordinate-work.md) |
+| Review an increment and reconcile unfinished work | [review-sprint](review-sprint.md) |
+| Agree improvements and close a reviewed sprint | [run-retrospective](run-retrospective.md) |
+| Report verified project progress without changing anything | [project-status](project-status.md) |
 | Continue where a session stopped | [resume-task](resume-task.md) |
 
 Every workflow can be started by a prompt. [database-change](../workflows/database-change.md) runs inside the feature, bug and refactoring prompts when they change the schema; repair-data runs it on its own.
@@ -89,9 +137,11 @@ Every workflow can be started by a prompt. [database-change](../workflows/databa
 3. **Answer when the agent stops.** Each prompt lists where you'll be asked in "Where you'll be asked". Approve each irreversible or outward-facing action one at a time.
 4. **Continue with the prompt it names.** If a session stops before its end, run [resume-task](resume-task.md) with the work item folder and your answers.
 
-Each session works in one work item folder, `.agents/runtime/<YYYYMMDD>-<slug>/`, and records its progress in that folder's `status.md`. That record is what lets another session continue the work.
+Read-only project-status and planning previews use no work item. Each session making changes works in one work item folder, `.agents/runtime/<YYYYMMDD>-<slug>/`, and records its progress in that folder's `status.md`. That record is what lets another session continue the work.
 
 ## What every prompt tells the agent
+
+Read-only planning previews and status queries skip role launches and writes. Report questions and gaps in the response. For work items use the following process.
 
 - **Read first.** Read the orchestrator, the workflow, the rules index and the context files before doing anything.
 - **Run roles as the workflow says.** Start each role as a separate agent with its role file, if the tool can. If it can't, take on one role at a time and record the current role in `status.md`.
@@ -140,6 +190,14 @@ These conventions are part of the scaffold, and hold until a project records oth
 | change-infrastructure runs the whole workflow, applies included: staging first, then production, with one approval for each apply | [change-infrastructure](change-infrastructure.md) |
 
 The release folder for a release that carries several work items is defined in [orchestrator.md](../roles/orchestrator.md) (Work item folder, Releases).
+
+## Session ownership
+
+For an existing work item, follow the [status template](../templates/orchestration/work-item-status.md) before writing. A session that stops before acquiring ownership leaves the record untouched. Resume within the recorded phase. A separate review or verification does not extend the delivery scope.
+
+## Working records
+
+Check [Git protection](../scripts/README.md#git-guardphp) before the first project commit. Use [runtime storage](../runtime/README.md#where-work-items-live) even for discovery before initialization. A `docs/` branch names a branch, not a publication directory. Check [manage-documentation](../skills/manage-documentation/SKILL.md) for discovery and preservation.
 
 ## Changing or adding a prompt
 

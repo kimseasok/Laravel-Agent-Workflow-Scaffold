@@ -45,6 +45,9 @@ Decides, before the build is finished, how every acceptance criterion will be pr
 | --- | --- | --- | --- | --- |
 | AC-<n> | Unit / Feature / Browser / Manual only (reason) | <test name describing the behaviour> | test-engineer | Yes (TC-n) / No |
 
+## Diagram coverage
+<Map relevant normal, denied, retry and invalid transition paths from each model to assertions or manual cases. If none apply, cite the exclusion.>
+
 ## Required categories
 | Category (`testing.3`) | Applies? | Planned tests |
 | --- | --- | --- |
@@ -98,6 +101,8 @@ Decides, before the build is finished, how every acceptance criterion will be pr
 - Test data uses at least two tenants and no real personal data.
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) and [design diagrams](../../skills/design-diagrams/SKILL.md).
 
 - Roles: `.agents/roles/test-engineer.md`, `.agents/roles/qa-engineer.md`
 - Templates: [test-case.md](test-case.md), [test-execution-report.md](test-execution-report.md)

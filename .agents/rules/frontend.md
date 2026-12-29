@@ -22,7 +22,7 @@ How the customer-facing interface is built. The Filament panels follow `filament
 
 | Decision | Record in |
 | --- | --- |
-| The customer-facing stack: Blade, Livewire (version), or Inertia with Vue or React. (Filament runs on Livewire, so Livewire is always installed.) | `.agents/context/technology-stack.md` |
+| The customer-facing stack: Blade, Livewire (version), or Inertia with Vue or React. (Filament panels use Livewire. Check the installed stack separately for the customer-facing interface.) | `.agents/context/technology-stack.md` |
 | CSS framework and version; component library or design system, and where it lives | `.agents/context/technology-stack.md` |
 | The design system's content: brand, design tokens, layouts and breakpoints, shared components, UI patterns, and voice and tone for copy | `.agents/context/design-system.md` |
 | Supported browsers and devices | `.agents/context/known-constraints.md` |

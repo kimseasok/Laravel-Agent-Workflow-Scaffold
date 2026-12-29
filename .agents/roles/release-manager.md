@@ -11,6 +11,8 @@ Ship the change to users safely: confirm that it is ready, get a Go decision fro
 
 ## Engage when
 
+For [project reporting](../skills/report-progress/SKILL.md), return verified release evidence for each linked item. Distinguish a Go, deployment, rollback, held candidate and successful production checks. Do not update the shared plan yourself.
+
 - The last role on every track that ships code: after every gate the track lists before G6 ([Gates on each track](orchestrator.md#gates-on-each-track)), through [release-management](../workflows/release-management.md). A release may carry several work items; small changes ship with the next release.
 - Hotfixes.
 
@@ -82,6 +84,7 @@ Check each item against the artifacts, not from memory, with [release-readiness]
 
 ## Done when
 
+- Reconcile the approved candidate with the actual deployed revision for each rollout. Record a hold, rollback or partial rollout separately from successful delivery.
 - The release pull request has merged, and its merge commit is the release candidate; for a hotfix, the merge of the hotfix into its base is. Every commit since the previous release belongs to a carried work item, needs no release, or was held back.
 - `release.md` records the user's decision.
 - After a Go: the deployment is done, the post-release checks are recorded, and the outcome is written down in the close pull request, or for a hotfix in its merge-back pull request.

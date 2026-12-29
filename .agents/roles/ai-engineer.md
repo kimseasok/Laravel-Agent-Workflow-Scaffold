@@ -108,6 +108,7 @@ Build features that use AI models so that they are useful, safe, predictable in 
 
 ## Done when
 
+- Identify the prompt, model and evaluation set used for the reported result. Show how an invalid response reaches the fallback using a fake provider.
 - Every model call goes through the service interface, with timeouts, validation and a fallback.
 - The evals, cross-tenant cases included, have been run and recorded.
 - The cost estimate is written down.

@@ -98,6 +98,7 @@ A task in `tasks.md` calls an external API, receives webhooks, syncs data with a
 
 ## Done when
 
+- For retryable writes or incoming events, show with fakes what happens on repeated delivery and how the resulting side effects compare with the contract.
 - Every call has timeouts and defined error handling.
 - Webhooks are verified and idempotent.
 - Tests cover the failure cases and make no real network calls.

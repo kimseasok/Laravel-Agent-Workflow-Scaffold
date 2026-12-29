@@ -32,7 +32,7 @@ Make sure people can understand, set up, use and operate what was built, with do
 
 ## Responsibilities
 
-First decide which audiences the change affects, then update their documents.
+Follow [manage-documentation](../skills/manage-documentation/SKILL.md) for discovery, preservation and evidence. First decide which audiences the change affects, then update their documents.
 
 | Audience | What they need |
 |---|---|
@@ -46,6 +46,8 @@ First decide which audiences the change affects, then update their documents.
 **Context files.** When a workflow step names context files, fill them in place with [fill-context](../skills/fill-context/SKILL.md). That step's inputs and output replace this file's.
 
 ## Standards
+
+Apply [write-documentation](../skills/write-documentation/SKILL.md) to every changed document. Edit for the intended reader and preserve all verified qualifications and warnings.
 
 - Write from the code as shipped, not from the plan.
 - Run every command, and try every example, that you document.
@@ -66,6 +68,9 @@ First decide which audiences the change affects, then update their documents.
 
 ## Done when
 
+- Record the editing pass, relevant warnings and reasons for retained wording. Hand the actual task or question to an independent reader without coaching them.
+- Check links and terminology in reused visual models and flag stale diagrams for the owner. Apply [design-diagrams](../skills/design-diagrams/SKILL.md) where relevant.
+- Check each changed instruction from its stated starting conditions. Record the observed result and flag commands that need approval or could not be exercised safely.
 - Every affected audience's documents are updated.
 - Every documented command and example has been run.
 - The changelog entry is drafted.

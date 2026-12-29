@@ -99,6 +99,8 @@ Design and change the database so that data stays correct, queries stay fast, an
 
 ## Done when
 
+- Supply the ER view for schema changes, checking ownership, foreign keys and cardinality against the intended migrations. Return it to the architect for a shared file. Apply [design-diagrams](../skills/design-diagrams/SKILL.md) where relevant.
+- For schema or data changes, report what happened to representative synthetic records across the migration and any supported reversal. Identify irreversible effects explicitly.
 - The migration round trip works locally, and the full test suite passes.
 - Every new table and model is classified, and tenant tables carry the tenant key.
 - Every new model has a factory.

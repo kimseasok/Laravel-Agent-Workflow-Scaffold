@@ -33,7 +33,7 @@ intake → survey → options → design and ADRs → reviews → decisions (the
 - Each role reads its core rule files always, and its area rule files only when the design touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess: claims about a package's maintenance, licence or cost name the source checked.
 - No application code is changed. Follow-up work items make the changes.
-- On its own, the work item folder and the context updates are committed on the branch `docs/<work-item-id>`, and merge through a pull request when the work closes ([runtime README](../runtime/README.md#where-work-items-live)). Pushing, opening the pull request and merging each need the user's approval, or a standing approval recorded in `status.md`.
+- On its own, approved documents and context updates are committed on the branch `docs/<work-item-id>`, and merge through a pull request when the work closes ([runtime README](../runtime/README.md#where-work-items-live)). Pushing, opening the pull request and merging each need the user's approval, or a standing approval recorded in `status.md`.
 
 ## Steps
 
@@ -63,6 +63,8 @@ Each claim about maintenance, licence or cost names the source checked and the d
 - Complete `architecture-design.md`, and write one ADR per decision with `.agents/templates/architecture/adr.md`, status Proposed.
 - If the decision touches authentication, authorization, payments, files, external calls, AI or Restricted data, write `threat-model.md` with `.agents/templates/architecture/threat-model.md` (`security.23`).
 
+Apply [design-diagrams](../skills/design-diagrams/SKILL.md) to structural changes. Include the module dependency view. The orchestrator commissions any ER or topology sections from the specialists and hands their results to the architect.
+
 ### 5. Reviews
 
 - security-reviewer reviews the threat model and the security section.
@@ -70,6 +72,8 @@ Each claim about maintenance, licence or cost names the source checked and the d
 - database-engineer checks the data and tenancy model, where the decision affects them.
 
 Findings go back to software-architect, and the reviewer checks the changes.
+
+The orchestrator runs [diagram-review](../checklists/diagram-review.md) on the design and records the result before decisions. A specialist who authored a section cannot independently review it. Assign a fresh reviewer for that section.
 
 ### 6. Decisions
 
@@ -86,7 +90,7 @@ Record each decision in the ADR's status, and in `status.md`.
 ### 8. Follow-up (orchestrator)
 
 - List the work items needed to put the decisions into effect, such as [refactoring](refactoring.md), [module-development](module-development.md) or [database-change](database-change.md). The user chooses which to start.
-- On its own: commit the records, then push, open the pull request and merge it, each with the user's approval.
+- On its own: commit approved documents and context updates. Obtain approval separately to push and open the pull request. Require the [Docs review](small-change.md) on this branch (`git.9`) before asking to merge.
 
 ## Done when
 
@@ -94,7 +98,7 @@ Record each decision in the ADR's status, and in `status.md`.
 - Every accepted ADR names a real alternative, and is listed in `decision-index.md`.
 - The context files reflect the accepted decisions.
 - Follow-up work items are listed.
-- On its own, the records are merged.
+- On its own, accepted designs, ADRs and context updates are merged at their durable locations.
 
 ## Related
 

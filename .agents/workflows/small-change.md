@@ -52,8 +52,10 @@ intake and eligibility → change, with a test for any behaviour change ...... G
 - Each role follows its role file, the core rule files listed for it in the [rules README](../rules/README.md#which-rules-each-role-follows) on every task, and its area rule files when the change touches their area.
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess.
 - Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
-- The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
+- Keep working records in the selected store. Only `git` mode commits them on the work item's branch ([runtime README](../runtime/README.md#where-work-items-live)).
 - The review comes from an agent that didn't write the change: a separate agent, or a new session that wrote none of it.
+
+For an eligible change with no [diagram trigger](../rules/visual-modeling.md#rules), record the exclusion with the eligibility decision. If new behavior requires an area review, route it to the appropriate workflow instead.
 
 ## Steps
 
@@ -81,12 +83,14 @@ intake and eligibility → change, with a test for any behaviour change ...... G
 - Small change: code-reviewer reviews that commit with [code-review](code-review.md), using the small-change profile of `.agents/checklists/code-review.md`, and writes `code-review.md`. It confirms the eligibility list against the diff. The change's own tests, copy or UI text and docs don't count against it. If the change touches a sensitive area, or needs any other area checklist from the code-review workflow's table, it isn't a small change: the reviewer tells the orchestrator.
 - Docs: the role that owns the subject checks that the documentation is accurate, for example devops-engineer for deployment docs, or the owning engineer for a module's docs, and writes `code-review.md`. Commands and examples are run, not read.
 
-**Gate G4. The orchestrator checks,** as `orchestrator.md` defines it for the track: `code-review.md` is Approve on the head commit (record-only commits after it don't count, as `orchestrator.md`'s G4 says); no open Critical or High finding; every Medium verified or accepted by the user; CI green on that commit.
+For changed documentation on either track, a reviewer who did not write it runs the [reader checks](../checklists/documentation-review.md#reader-checks) and records observations in `code-review.md`. Include them when a Spike or Incident uses this Docs review.
+
+**Gate G4. The orchestrator checks,** as `orchestrator.md` defines it for the track: `code-review.md` includes applicable reader evidence and is Approve on the head commit (record-only commits after it don't count, as `orchestrator.md`'s G4 says); no open Critical or High finding; every Medium verified or accepted by the user; CI green on that commit.
 
 ### 4. Merge (orchestrator)
 
-- Record G4 in `status.md` and commit it. Then merge, with the user's approval or under a standing approval that names the merge (`git.9`, `git.10`).
-- The change ships with the next release. release-manager lists it as a carried work item in [release-management](release-management.md), step 1, and its records after the merge go in that release's pull requests ([runtime README](../runtime/README.md#where-work-items-live)).
+- Record G4 in `status.md` in the selected store. Commit it only in `git` mode. Then merge, with the user's approval or under a standing approval that names the merge (`git.9`, `git.10`).
+- The change ships with the next release. release-manager lists it as a carried work item in [release-management](release-management.md), step 1, and durable project updates after the merge go in that release's pull requests ([runtime README](../runtime/README.md#where-work-items-live)).
 
 **Gate G6. The user gives the Go** for the release that carries the change (`deployment.1`). A documentation change that ships nothing to production is closed at the merge, with G6 recorded as "N/A: ships nothing".
 

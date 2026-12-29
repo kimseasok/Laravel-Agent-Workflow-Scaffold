@@ -49,6 +49,14 @@ Records what code-reviewer read, ran and found, and the verdict that gate G4 dep
 - code-review: <a> yes, <b> N/A (items and reasons), <c> no (finding IDs)
 - <area checklist>: <result line>
 
+## Independent reader check
+| Document and revision | Reviewer and audience | Task or question | Observed outcome and failure path or limits | Findings and retest |
+| --- | --- | --- | --- | --- |
+| <path and revision> | <independent reviewer and reader profile> | <what to do or decide> | <observed result, any guess or blocked check> | <finding, disposition, revised evidence> |
+
+## Diagram coverage
+<For affected behavior, record the view, reviewed revision, implementation and test references, mismatches and finding IDs. Check exemptions against the diff. If none apply, cite the exclusion.>
+
 ## Findings
 | ID | Severity | File:line | Rule | Finding | Suggested fix | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -69,14 +77,17 @@ Records what code-reviewer read, ran and found, and the verdict that gate G4 dep
 
 ## Checks before handoff
 
+- Changed project documents have current [reader evidence](../../checklists/documentation-review.md#reader-checks). A missing check is a finding and prevents approval until the required review occurs.
 - The whole change has been read, and the checks have been run.
 - The verdict names the commit it applies to, and CI's result on that commit is recorded.
 - Every finding has a location, a severity, a rule ID and a suggested fix.
-- The verdict follows the rule: Changes requested while any Critical or High finding is open, or any Medium finding is open and not accepted by the user, with linked findings at their higher severity. A finding marked "fixed" stays open until you verify it. Otherwise Approve.
+- Once required checks are complete, request changes while any Critical or High finding is open, or any Medium finding is open and not accepted by the user, with linked findings at their higher severity. A finding marked "fixed" stays open until you verify it. Otherwise Approve.
 - Each finding's row and its block, if it has one, carry the same status.
 - Only the user's acceptance, recorded in `status.md`, sets a finding to "accepted".
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) and [design diagrams](../../skills/design-diagrams/SKILL.md).
 
 - Role: `.agents/roles/code-reviewer.md`
 - Workflows: [code-review](../../workflows/code-review.md), [independent-verification](../../workflows/independent-verification.md)

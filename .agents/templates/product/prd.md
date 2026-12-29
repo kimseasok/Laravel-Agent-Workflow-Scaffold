@@ -58,6 +58,9 @@ Business-analyst traces every user story to one of these items.
 | --- | --- | --- | --- |
 | <item> | Must / Should / Could / Won't | <goal> | |
 
+## Module scope diagrams
+<For module planning, include the analyst’s permissions matrix, use case and activity views as applicable. Give the capability or decision, current or proposed status, editable source or reference, text explanation and local validation evidence, or specific exclusions. For ordinary feature planning, refer to requirements.md.>
+
 ## Plans and entitlements
 <Which plans or entitlements give access, and any usage limits. Access is checked by entitlement, never by plan name (`billing.md`). Write "None" if the work is not gated.>
 
@@ -102,6 +105,8 @@ Tick every area this work touches. The orchestrator uses this list to bring in s
 - Every open question is in `status.md`.
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) for module scope.
 
 - Role: `.agents/roles/product-manager.md`
 - Next: [feature-specification.md](feature-specification.md), filled in by business-analyst

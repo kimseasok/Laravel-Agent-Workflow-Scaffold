@@ -27,7 +27,7 @@ How changes move through version control.
 | Commit message convention (Conventional Commits unless recorded otherwise) | `.agents/context/repository-map.md` |
 | Merge strategy: squash, rebase or merge commits | `.agents/context/repository-map.md` |
 | Required checks and reviews before merge | `.agents/context/repository-map.md` |
-| Whether work item folders in `.agents/runtime/` are committed, and on which branch | `.agents/context/repository-map.md` |
+| Runtime policy and recovery, retention and archive requirements | `.agents/context/repository-map.md` |
 | Release branch and tag naming | `.agents/context/current-release.md` |
 
 ## Rules
@@ -51,6 +51,8 @@ How changes move through version control.
   - local IDE files
   - logs, database dumps, or files containing real personal data
 
+  In installed projects, run `php .agents/scripts/check-agents.php` before staging. Before the first non-empty commit in each checkout enable [Git protection](../scripts/README.md#git-guardphp). After staging run `php .agents/scripts/git-guard.php` and inspect the staged diff before each commit. Stop on any prohibited file, sensitive content, unrelated edits or failed check. The filename check cannot identify all secrets or personal data. For the approved empty initial commit verify the index is empty first.
+
   If a secret is committed, rotate it immediately; removing it from history is not enough (`security.3`).
 - **git.6** `composer.lock` and the npm lock file MUST be committed with every dependency change (`coding-standards.19`).
 
@@ -71,6 +73,8 @@ How changes move through version control.
   - the required reviews are approved, including security review for sensitive areas (`.agents/roles/orchestrator.md`);
   - gate G4 has passed, as the work item's track defines it (`orchestrator.md`, Gates on each track).
 
+  Changes to durable project documentation outside the record-only exceptions below require Docs G4 before merge, including on a Spike or Incident branch. Apply the Docs review from small-change on that branch without changing the original track. Preserve working records in the selected store. Include runtime files only in `git` mode.
+
   A pull request that holds only records needs no code review or G4, and merges with CI green and the user's approval: a records-only pull request that changes nothing outside `.agents/runtime/`, a release pull request (release notes, the changelog's version heading, `current-release.md` and the release's work item files), a close pull request, and a hotfix's merge-back pull request whose fix matches the diffs reviewed in the hotfix's pull requests into its base. A records-only pull request may also change `.agents/context/` to record the decisions taken in that work item: what the user approved, such as a PRD, and ADRs accepted after the workflow's own reviews. Each is recorded in the work item's `status.md`.
 
 ### Agent actions
@@ -80,15 +84,17 @@ How changes move through version control.
 ### Releases and hotfixes
 
 - **git.11** Releases are tagged with the version chosen by release-manager, following the recorded scheme.
-- **git.12** A hotfix branches from the released commit: the release tag, or the production commit recorded in `current-release.md` when the project doesn't tag releases. Its pull request targets a base branch created at that commit (`hotfix/<version>-base`), not the default branch; nobody commits to the base branch directly (`git.1`). Once released, the fix is merged back to the default branch through a merge-back branch made from the base (`hotfix/<work-item-id>-merge-back`), which also carries the records written after the hotfix merged into the base.
+- **git.12** A hotfix branches from the released commit: the release tag, or the production commit recorded in `current-release.md` when the project doesn't tag releases. Its pull request targets a base branch created at that commit (`hotfix/<version>-base`), not the default branch; nobody commits to the base branch directly (`git.1`). Once released, the fix is merged back to the default branch through a merge-back branch made from the base (`hotfix/<work-item-id>-merge-back`), which also carries durable outcome updates after the hotfix merged into the base.
 
 ## How to check
 
 - The branch name contains the work item ID, and the PR description has the required sections.
 - `git diff --cached --name-only` shows none of the files listed in `git.5`.
-- `.gitignore` covers `.env*` (except `.env.example`), `vendor/`, `node_modules/` and build output.
+- `.gitignore` covers the env file and local variants, `auth.json`, dependencies and build output. The sanitized `.env.example`, lock files and permanent documentation remain trackable.
 
 ## Related
+
+- [Project planning](project-planning.md) for shared records, traceability and reporting.
 
 - Rules: `security.md`, `coding-standards.md`, `deployment.md`
 - Workflows: `.agents/workflows/hotfix.md`, `.agents/workflows/release-management.md`

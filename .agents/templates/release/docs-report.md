@@ -55,12 +55,18 @@ Shows that the documentation matches the code as shipped, for every audience the
 | --- | --- | --- |
 | <command> | <file> | <output, or "works as documented"> |
 
+## Writing checks
+| Document and revision | Reader and task | Edits and facts checked | Warning disposition or manual checks | Independent review reference or pending |
+| --- | --- | --- | --- | --- |
+| <path and revision> | <who needs to do what> | <what changed and why> | <command, result, fixes or reasons to retain wording> | <review or pending> |
+
 ## Known gaps
 - <documentation still missing, with the work item or Q-n that covers it, or None>
 ````
 
 ## Checks before handoff
 
+- The author completed [write-documentation](../../skills/write-documentation/SKILL.md) and identified the question or task for independent review.
 - Every affected audience's documents are updated, in the same change as the code.
 - Every documented command and example was run, with its result recorded.
 - The changelog entry is drafted, if users or API consumers will notice the change.

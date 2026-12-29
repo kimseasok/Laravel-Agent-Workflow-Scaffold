@@ -78,9 +78,10 @@ Each row matches a Project decisions entry in a rule file. Leave none blank: giv
 | --- | --- | --- | --- |
 | <module> | <entities> | <public API> | <modules> |
 
-```text
-<module dependency diagram; there must be no cycles (`domain-boundaries.9`)>
-```
+<Editable component view of module dependencies, including public interfaces. Check for cycles (`domain-boundaries.9`). Reuse a verified existing view if unchanged.>
+
+## Architecture diagrams
+<Link the component view above. Add affected class, sequence, state machine, ER and deployment views with the relevant decisions and boundaries. For each view, give a title, current or proposed status, editable source or stable reference, text explanation and local validation evidence with tool version and revision or digest. Group excluded views with reasons.>
 
 ## Tenancy
 - Model: <single database with tenant column | database per tenant | schema per tenant>
@@ -139,6 +140,8 @@ Each row matches a Project decisions entry in a rule file. Leave none blank: giv
 
 ## Checks before handoff
 
+- Check the applicable views, traceability and specific exclusions against [visual modeling](../../rules/visual-modeling.md). Report missing syntax evidence.
+
 - Every row in Stack decisions has a choice with its source, an ADR for each decision the rules mark "(ADR)" that applies, `N/A: not used yet`, or an open `Q-n`.
 - Every module has an owner, a public API and its dependencies, and the dependencies have no cycles.
 - Every entity is placed as tenant-owned or central.
@@ -146,6 +149,8 @@ Each row matches a Project decisions entry in a rule file. Leave none blank: giv
 - The context files to update are listed.
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) and [design diagrams](../../skills/design-diagrams/SKILL.md).
 
 - Role: `.agents/roles/software-architect.md`
 - Templates: [technical-design.md](technical-design.md), [adr.md](adr.md), [threat-model.md](threat-model.md)

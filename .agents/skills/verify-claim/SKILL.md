@@ -46,6 +46,10 @@ If this skill and these files disagree, the files win.
 5. **Give a verdict:** Verified, Verified with exceptions (naming the claims), or Not verified.
 6. **Route what failed.** Tell the orchestrator which claims failed, and who should act on each. Obstacles that only the user can remove, such as access or test data, go to the user.
 
+## Handoff check
+
+Compare the exact claim with the scope of the evidence. A filtered test run supports only the cases it exercised. Check for skips and stale revisions, and identify any unproven part before assigning the verdict.
+
 ## Related skills
 
 - [record-finding](../record-finding/SKILL.md): status changes, and new findings found while verifying.

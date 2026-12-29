@@ -53,9 +53,17 @@ php .agents/scripts/test-scripts.php
 php .agents/scripts/test-workflows.php
 php .agents/scripts/check-agents.php
 php .agents/scripts/build-register.php --check
+php tests/scaffold.php
+php tests/planning.php
+php tests/gitlab.php
+php tests/guides.php
 ```
 
 `check-agents.php` must report no problems, and the register check must report that `register.md` is up to date.
+
+The [scaffold CI workflow](.github/workflows/scaffold.yml) checks the committed register without rebuilding it first. For changes to routing, prompts, roles or gates, also use the [decision exercise and scoring procedure](tests/README.md). Keep evaluation responses outside the repository.
+
+For diagram changes, run the [diagram tools](.agents/scripts/README.md#diagram-tools) and `php tests/diagrams.php` using approved local renderers. Open the delivered previews and record the independent visual check.
 
 Also test the behaviour you changed:
 

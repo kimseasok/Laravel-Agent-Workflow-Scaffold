@@ -57,6 +57,10 @@ If this skill and these files disagree, the files win.
 - **Conflicts are questions.** If two rules conflict, or a rule conflicts with a recorded decision, don't choose. Raise a `Q-n`.
 - **A MUST that doesn't fit the work** can't be skipped. Raise a `Q-n` proposing a change to the rule.
 
+## Handoff check
+
+Compare the actual affected files and behaviors with the selected rules. For each unresolved conflict, identify the rule IDs, decision source and affected work so the orchestrator can isolate the blocker.
+
 ## Related skills
 
 - [record-finding](../record-finding/SKILL.md): a broken rule becomes a finding with the rule's severity.

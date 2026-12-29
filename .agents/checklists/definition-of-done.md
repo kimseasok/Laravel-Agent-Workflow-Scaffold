@@ -36,7 +36,7 @@ A work item is done when it is shipped, proven and recorded, not when the code i
 
 ### Docs and context
 
-- [ ] **9.** Documentation changed in the same change as the code (`documentation.1`), and [documentation-review.md](documentation-review.md) passes.
+- [ ] **9.** Documentation changed in the same change as the code (`documentation.1`), and [documentation-review.md](documentation-review.md) passes, including current independent reader evidence for changed documents (`documentation.19`).
 - [ ] **10.** A user-facing change has a changelog entry (`documentation.7`).
 - [ ] **11.** `.agents/context/` files are updated where facts changed (`documentation.8`). Accepted ADRs are in `decision-index.md` (`documentation.4`).
 
@@ -48,7 +48,7 @@ A work item is done when it is shipped, proven and recorded, not when the code i
 
 ### Close
 
-- [ ] **15.** Follow-up work is recorded as work items: deferred scope, the contract step of an expand and contract, deeper fixes.
+- [ ] **15.** For linked work, reconcile the planning source and identify pending updates with owners (`project-planning.5`). Record follow-up work as work items for deferred scope, the contract step of an expand and contract, deeper fixes.
 - [ ] **16.** `status.md` shows what shipped, what was deferred, and which risks were accepted. No `Q-n` is left open.
 
 ### Process
@@ -56,6 +56,12 @@ A work item is done when it is shipped, proven and recorded, not when the code i
 - [ ] **17.** Security findings were rated on the orchestrator's severity scale. Critical and High ones were closed before release, and any sign of a breach started incident-management (`security.24`).
 - [ ] **18.** The work item's branch was short-lived, and kept close to the default branch while it was open (`git.2`).
 - [ ] **19.** Any test the work item quarantined as flaky names its issue and owner, and is fixed within the recorded time limit (`testing.14`).
+
+### Outcomes
+
+- [ ] **20.** Compare the request and later decisions with Outcomes in `status.md`. Each delivered result has current evidence covering the requested behavior. Each deferral links to the user decision and follow-up (orchestrator, Execution and handoffs).
+
+- [ ] **21.** An independent reader verified durable knowledge, evidence access, recovery and retention. No outstanding preservation gap remains (`documentation.16`, `documentation.17`).
 
 ## Related
 

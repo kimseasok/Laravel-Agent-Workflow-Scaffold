@@ -2,7 +2,7 @@
 name: resume-task
 description: Picks up a work item in a new session - reads its status.md, checks the recorded state against the repository and files rather than trusting it, reports any gaps, then continues the workflow it names from the next step.
 workflow: the workflow named in the work item's status.md
-steps: from the step after the last one recorded as done
+steps: from the first unfinished action confirmed against current evidence
 acts_as: orchestrator
 next: whatever the workflow reaches next
 ---
@@ -30,25 +30,30 @@ You are the orchestrator in this repository. Read and follow:
 - for each role you take on yourself, its core rule files always, and its area rule files only when the work touches their area, as .agents/rules/README.md lists them under "Which rules each role follows". A role you start as a separate agent reads its own.
 - the files .agents/context/README.md lists for each role you take on yourself
 
+If .agents/SCAFFOLD exists, stop before looking for work items or switching branches. Follow AGENTS.md, Maintaining the scaffold.
+
 If any file in .agents/context/ still has status: template in its frontmatter, the project isn't set up. Continue only if the work item is one AGENTS.md (Start here, step 3) allows before setup: project initialization, product discovery, an incident, a fix the incident handed on, the release that carries such fixes, or a review or audit. Otherwise stop and tell me to run .agents/prompts/initialize-project.md first.
 
 The work item is .agents/runtime/<work-item>/.
 My answers since the last session: <answers to open Q-n, decisions, or "none">
 
-If I didn't name a work item, list the work items on the current branch (the folders in .agents/runtime/) and on every other local branch (git ls-tree -d --name-only BRANCH .agents/runtime/, for each BRANCH). For each, give its branch, and from its status.md the track, workflow, Step, Next, Waiting for user, last gate passed and open questions. Ask me which to resume.
+Check the project's runtime location and Git policy in .agents/context/repository-map.md first. For records stored elsewhere, use that location for discovery and updates, preserve its access rules, and use Git only for the branch and code evidence. For local mode, list folders in this working tree and use each status.md to identify its branch. A different clone needs authorized recovery evidence. Never infer completion or recreate missing items from Git alone. For git mode, if I didn't name a work item, list the work items on the current branch (the folders in .agents/runtime/) and on every other local branch (git ls-tree -d --name-only BRANCH .agents/runtime/, for each BRANCH). For each, give its branch, and from its status.md the track, workflow, Step, Next, Waiting for user, last gate passed and open questions. Ask me which to resume.
+
+For GitLab-linked work follow .agents/skills/manage-gitlab/SKILL.md before switching or writing. Verify shared ownership, handoff records and the exact checkpoint. A local status file alone cannot establish exclusive ownership.
 
 Before you continue:
-1. If git status shows changes outside .agents/runtime/, stop and ask me what they are before you switch branches. Don't commit, stash or discard them. Record the git status output in the work item's status.md once you can.
-2. Check out the work item's branch, the one its folder is on. Read status.md and every file in the folder. If status.md names another active session that started less than a day ago, stop and ask me. Otherwise set Active session to this one. If it lists Agents running, check `git status` for changes to their files: while those still change, the agents are still working, so don't start a role that writes the same files. Ask me whether they have stopped before you start one again.
-3. Check the recorded state against the evidence, rather than trusting status.md:
+1. If git status shows changes outside .agents/runtime/, or pending tracked or untracked work records could be lost or overwritten, stop and ask me what they are before you switch branches. Don't commit, stash or discard them. Record the git status output in the work item's status.md once you can.
+2. Before switching branches, check for collisions with ignored records and policy differences. Stop on any risk of loss. In git mode inspect the target branch's status.md with git show when available. Check for active writers in this working tree and follow the ownership rules in AGENTS.md. If a switch would disturb another session, stop without switching. Otherwise check out the work item's branch. Read status.md and every file in the folder. Follow the Active session instructions in .agents/templates/orchestration/work-item-status.md before writing. If another session owns the record and you cannot take over, stop and ask me without changing it. For Agents running, follow Resuming agents in .agents/roles/orchestrator.md. Check live handles and reconcile partial work before assigning overlapping files.
+3. Record my answers against their Q-n and log any new decisions. Apply scope changes before evaluating earlier results. Preserve the originating prompt and stopping point unless I explicitly extend the request.
+4. Check the recorded state against the evidence, rather than trusting status.md:
+   - compare Outcomes with the original request, amendments and current evidence. For older records, reconstruct missing rows from the request and decisions. Recheck any older Met state against the completion audit before converting it to Completed. Flag any uncertainty;
    - the branch and commits it names exist;
    - the files it says were written exist, and meet the "Done when" list of the role that wrote them;
    - the conditions of the last gate it says passed still hold, including the full test suite if G3 or a later gate passed;
    - findings and bugs marked "fixed" or "verified" have the evidence the workflow requires.
-4. Record my answers above against their Q-n, and any decision in status.md.
 5. Tell me in a few lines where the work stands, and anything that didn't match the record.
 
-If anything didn't match the record, or a question for me is still open, stop there and wait for me. Otherwise continue the workflow from the next step, and say which step that is.
+If anything didn't match the record, or a question for me is still open, stop there and wait for me. Otherwise resume the first unfinished action within the recorded scope, including partial steps. If the stopping point has been reached, report it and the next prompt without advancing. If the original limit is unclear, ask before extending the work.
 
 Run each step with the role the workflow names. Start each role as a separate agent, giving it its file from .agents/roles/, the work item folder and the inputs and output the step names (where the step names none, those its role file lists). If you can't start separate agents, take on one role at a time by reading its file, and record the current role in status.md.
 
@@ -63,14 +68,14 @@ Ground rules:
 - Stop and wait for me wherever the workflow says I decide.
 - Record every handoff, question, decision and gate in status.md as you go, so that another session can resume from it.
 
-When you stop, set Active session back to none, update Step, Next and Waiting for user in status.md, and tell me: the work item folder, the last gate passed, the questions waiting for me, and the prompt to run next.
+When you stop, update Step, Next and Waiting for user and clear Active session only if this session owns the record. Otherwise leave it unchanged. Tell me: the work item folder, the last gate passed, the questions waiting for me, and the prompt to run next.
 ```
 
 ## Placeholders
 
 | Placeholder | What to put |
 | --- | --- |
-| `<work-item>` | The work item folder name, `<YYYYMMDD>-<slug>`. Leave the placeholder in to get a list of work items on every local branch to choose from |
+| `<work-item>` | The work item folder name, `<YYYYMMDD>-<slug>`. Leave the placeholder in to get a list of work items in the selected store (other local branches only in Git mode) |
 | `<answers to open Q-n, ...>` | Your answers, each with its `Q-n`, for example "Q-3: monthly and yearly plans only". Or "none" |
 
 ## Where you'll be asked
@@ -82,7 +87,7 @@ When you stop, set Active session back to none, update Step, Next and Waiting fo
 
 - A short account of where the work stands, checked against the evidence.
 - Any mismatch between the record and the repository, recorded in `status.md`.
-- The workflow continued from the right step, to its next stop.
+- The workflow continued within the original prompt’s scope, up to its next stop.
 
 ## Related
 

@@ -28,11 +28,14 @@ Each file covers one concern, such as tenancy, billing or deployment. Every rule
 | 18 | [testing](testing.md) | Tracing tests to acceptance criteria, required kinds of test, determinism, architecture tests, coverage, flaky tests | 17 |
 | 19 | [observability](observability.md) | Structured logs with context, error reporting, health checks, metrics, monitoring scheduled tasks, alerts | 15 |
 | 20 | [performance](performance.md) | Budgets, query discipline, pagination, tenant-safe caching, keeping slow work off the request, Octane | 17 |
-| 21 | [documentation](documentation.md) | What gets documented and where, ADRs, API specs, runbooks, changelog, keeping `.agents/context/` current | 14 |
-| 22 | [git](git.md) | Branches, commits, pull requests, what is never committed, which git actions need the user's approval | 12 |
+| 21 | [documentation](documentation.md) | What gets documented and where, ADRs, API specs, runbooks, changelog, retention, writing and comprehension | 19 |
+| 22 | [git](git.md) | Branches, commits, pull requests, Git protection and prohibited files, which git actions need the user's approval | 12 |
 | 23 | [deployment](deployment.md) | Promotion between environments, deploy steps, safe migrations, restarts, backups, rollback, post-deploy checks | 18 |
+| 24 | [visual-modeling](visual-modeling.md) | Diagram triggers, notation, evidence, exemptions and implementation review | 7 |
+| 25 | [diagram-quality](diagram-quality.md) | Layout, human-viewable previews, automated checks and visual sign-off | 5 |
+| 26 | [project-planning](project-planning.md) | Backlog, delivery modes, capacity, sprints, reporting and evidence | 7 |
 
-That is 416 rules in all. Tenancy, billing, realtime, Filament and AI each have their own file, because the product needs them. How each one is implemented (package, provider, driver, version) is left to the project; see [Project decisions](#project-decisions).
+That is 440 rules in all. Tenancy, billing, realtime, Filament and AI each have their own file, so projects can apply them where relevant. How each one is implemented (package, provider, driver, version) is left to the project; see [Project decisions](#project-decisions).
 
 ## Which rules each role follows
 
@@ -45,24 +48,24 @@ Each file's `applies_to` frontmatter lists the roles that must follow it. A role
 
 | Role | Core: every task | Area: when the task touches it |
 | --- | --- | --- |
-| [Orchestrator](../roles/orchestrator.md) | git | None |
-| [Product Manager](../roles/product-manager.md) | None | ai-safety, billing |
-| [Business Analyst](../roles/business-analyst.md) | authorization | ai-safety, billing, performance |
-| [Software Architect](../roles/software-architect.md) | architecture, domain-boundaries, tenancy, security, documentation | ai-safety, api, authentication, authorization, billing, database, events, filament, integrations, observability, performance, queues, realtime |
-| [Engineering Planner](../roles/engineering-planner.md) | architecture, domain-boundaries, tenancy | None |
-| [UI/UX Designer](../roles/ui-ux-designer.md) | frontend | None |
-| [Database Engineer](../roles/database-engineer.md) | database, tenancy, security, coding-standards, testing, git | architecture, deployment, documentation, domain-boundaries, performance |
+| [Orchestrator](../roles/orchestrator.md) | git | visual-modeling, diagram-quality, project-planning |
+| [Product Manager](../roles/product-manager.md) | None | ai-safety, billing, project-planning |
+| [Business Analyst](../roles/business-analyst.md) | authorization | ai-safety, billing, performance, visual-modeling, diagram-quality, project-planning |
+| [Software Architect](../roles/software-architect.md) | architecture, domain-boundaries, tenancy, security, documentation | ai-safety, api, authentication, authorization, billing, database, events, filament, integrations, observability, performance, queues, realtime, visual-modeling, diagram-quality |
+| [Engineering Planner](../roles/engineering-planner.md) | architecture, domain-boundaries, tenancy | visual-modeling, diagram-quality, project-planning |
+| [UI/UX Designer](../roles/ui-ux-designer.md) | frontend | visual-modeling, diagram-quality |
+| [Database Engineer](../roles/database-engineer.md) | database, tenancy, security, coding-standards, testing, git | architecture, deployment, documentation, domain-boundaries, performance, visual-modeling, diagram-quality |
 | [Backend Engineer](../roles/backend-engineer.md) | architecture, coding-standards, tenancy, security, testing, git | Every other file, by area |
 | [Frontend Engineer](../roles/frontend-engineer.md) | frontend, coding-standards, tenancy, security, testing, git | ai-safety, architecture, authentication, authorization, billing, documentation, domain-boundaries, filament, performance, realtime |
 | [Integration Engineer](../roles/integration-engineer.md) | integrations, coding-standards, tenancy, security, testing, git | api, architecture, authentication, authorization, billing, deployment, documentation, domain-boundaries, events, observability, performance, queues |
 | [AI Engineer](../roles/ai-engineer.md) | ai-safety, coding-standards, tenancy, security, testing, git | architecture, authorization, documentation, domain-boundaries, events, observability, performance, queues |
-| [Test Engineer](../roles/test-engineer.md) | testing, authorization, coding-standards, tenancy, security, git | ai-safety, api, authentication, billing, database, events, filament, frontend, integrations, queues, realtime |
+| [Test Engineer](../roles/test-engineer.md) | testing, authorization, coding-standards, tenancy, security, git | ai-safety, api, authentication, billing, database, events, filament, frontend, integrations, queues, realtime, visual-modeling, diagram-quality |
 | [Code Reviewer](../roles/code-reviewer.md) | architecture, coding-standards, tenancy, security, testing, git | Every other file, by area |
 | [Security Reviewer](../roles/security-reviewer.md) | security, tenancy, authentication, authorization | ai-safety, api, billing, database, deployment, filament, frontend, integrations, realtime |
 | [QA Engineer](../roles/qa-engineer.md) | testing, tenancy, security, authorization | ai-safety, authentication, billing, filament, frontend |
-| [DevOps Engineer](../roles/devops-engineer.md) | deployment, observability, tenancy, security, git | billing, coding-standards, database, documentation, filament, integrations, performance, queues, realtime, testing |
-| [Technical Writer](../roles/technical-writer.md) | documentation, git | api, observability |
-| [Release Manager](../roles/release-manager.md) | deployment, documentation, git | billing, database, observability, security |
+| [DevOps Engineer](../roles/devops-engineer.md) | deployment, observability, tenancy, security, git | billing, coding-standards, database, documentation, filament, integrations, performance, queues, realtime, testing, visual-modeling, diagram-quality |
+| [Technical Writer](../roles/technical-writer.md) | documentation, git | api, observability, visual-modeling, diagram-quality, project-planning |
+| [Release Manager](../roles/release-manager.md) | deployment, documentation, git | billing, database, observability, security, project-planning |
 
 A role reads an area file only if the file's `applies_to` lists the role. Read it when the task touches:
 
@@ -86,11 +89,14 @@ A role reads an area file only if the file's `applies_to` lists the role. Read i
 | integrations | A provider client, inbound or outbound webhook, or a request to a user-supplied URL |
 | observability | Logging, error handling, health checks, monitoring or alerts |
 | performance | Queries on growing tables, caching, hot paths, quotas or Octane |
+| project-planning | Shared project plans, linked delivery work, sprint forecasts or status reports |
 | queues | A job, scheduled task, queue or worker setting |
 | realtime | Broadcasting, channels or client listeners |
 | security | Always core where listed |
 | tenancy | Always core where listed |
 | testing | Tests, or the test setup and CI |
+| diagram-quality | Creating, publishing or reviewing any diagram or preview |
+| visual-modeling | Scope, design, planning or review of changed behavior, data, interfaces, screens or deployment topology |
 
 ## How a rule file is laid out
 
@@ -121,7 +127,7 @@ The rules use the same Critical, High, Medium and Low scale as the roles (see [o
 
 - Each file states its default severity, and the cases that raise it. For example, any path that lets one tenant read another tenant's data is Critical (`tenancy.md`).
 - A severity marked on a rule itself, such as *(High.)*, overrides the file's default.
-- Critical and High block release. A Medium must be fixed or accepted by the user.
+- Critical and High block release. A Medium needs a verified fix or acceptance by the user.
 
 ## Project decisions
 
@@ -132,6 +138,7 @@ Nothing in the rules hard-codes this project's stack. The Laravel version, tenan
 | `.agents/context/technology-stack.md` | architecture, coding-standards, domain-boundaries, tenancy, authentication, authorization, database, queues, realtime, frontend, filament, integrations, ai-safety, billing, security, testing, observability, performance, deployment |
 | `.agents/context/architecture-context.md` | architecture, domain-boundaries, tenancy, authentication, authorization, database, api, events, queues, filament, integrations, billing, security, deployment |
 | `.agents/context/known-constraints.md` | tenancy, authentication, database, queues, frontend, ai-safety, billing, security, testing, observability, performance, deployment |
+| `.agents/context/project-overview.md` | project-planning |
 | `.agents/context/product-context.md` | authentication, database, api, realtime, frontend, integrations, ai-safety, billing |
 | `.agents/context/repository-map.md` | architecture, domain-boundaries, git |
 | `.agents/context/current-release.md` | git, deployment |

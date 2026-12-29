@@ -61,6 +61,10 @@ Number within the work item, and never reuse an ID.
 
 A finding stays open until it is verified or accepted: "fixed" alone doesn't close it, for a verdict, a gate or a release. Critical and High findings block release. A Medium finding blocks release unless it is verified, or the user accepts it. Keep the row and the block of a finding at the same status.
 
+## Handoff check
+
+Match the ID, severity and status across the summary and detail. For a verification, cite the checked revision and result. For an accepted risk, point to the user decision. Keep restricted details out of both locations.
+
 ## Related skills
 
 - [apply-rules](../apply-rules/SKILL.md): finding the rule and its severity.

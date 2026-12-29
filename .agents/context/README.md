@@ -4,24 +4,26 @@ This folder holds the facts and decisions that are specific to one project: its 
 
 In this scaffold, every file here is a **reusable template**. It has empty placeholders and `status: template`. Each project fills in its own copy, through [initialize-project](../prompts/initialize-project.md).
 
+For GitLab, record code hosting and recovery in the repository map. Record the planning source and agreement separately in the project overview. See [manage-gitlab](../skills/manage-gitlab/SKILL.md).
+
 ## Files at a glance
 
 | # | File | Holds | Rule decisions | Maintained by |
 | --- | --- | --- | --- | --- |
-| 1 | [project-overview](project-overview.md) | What the product is, who it's for, where it stands, who approves the work | 0 | product-manager, software-architect, technical-writer |
+| 1 | [project-overview](project-overview.md) | What the product is, who it's for, where it stands, approvers, delivery mode and planning source | 3 | product-manager, software-architect, technical-writer |
 | 2 | [product-context](product-context.md) | Users, tenants in product terms, plans and entitlements, product rules, obligations to customers | 11 | product-manager, business-analyst |
 | 3 | [architecture-context](architecture-context.md) | Structure and conventions: business operations, modules, events, queues, tenancy, identity, data, API, admin panels, deploy mode, security headers, hosts and proxies | 32 | software-architect |
 | 4 | [technology-stack](technology-stack.md) | Versions, packages, drivers, services and tools, integrations, and every installed package with its ADR | 43 | software-architect, devops-engineer |
 | 5 | [domain-glossary](domain-glossary.md) | Domain terms per module, the tenant model, the role list | 2 | business-analyst, product-manager, software-architect |
 | 6 | [domain-map](domain-map.md) | Modules, what each owns, allowed dependencies, events between modules, central and tenant-owned models | 2 | software-architect |
-| 7 | [repository-map](repository-map.md) | Directories, namespaces, test suites, how git is used, and whether work items are committed | 9 | software-architect, devops-engineer |
+| 7 | [repository-map](repository-map.md) | Directories, namespaces, test suites, how git is used, and runtime policy and retention | 10 | software-architect, devops-engineer |
 | 8 | [current-release](current-release.md) | Version scheme, what is live, deploy windows, freeze periods, release history | 2 | release-manager |
 | 9 | [known-constraints](known-constraints.md) | Budgets, limits and obligations, the personal data inventory, and the critical user journeys | 29 | software-architect, product-manager, devops-engineer |
 | 10 | [decision-index](decision-index.md) | Every accepted ADR with its status, and decisions made before the index | 0 | software-architect |
-| 11 | [documentation-index](documentation-index.md) | Where each kind of document lives, and the changelog format | 4 | technical-writer |
+| 11 | [documentation-index](documentation-index.md) | Document and planning locations, and the changelog format | 4 | technical-writer |
 | 12 | [design-system](design-system.md) | Where the brand and design tokens are defined; layouts, breakpoints, shared components, UI patterns, voice and tone, email and admin panel styling | 1 | ui-ux-designer, frontend-engineer |
 
-"Rule decisions" counts the Project decisions entries in `.agents/rules/` that name the file: 135 in all. Each one has a row in that file, with the rule files that depend on it.
+"Rule decisions" counts the Project decisions entries in `.agents/rules/` that name the file: 139 in all. Each one has a row in that file, with the rule files that depend on it.
 
 ## Status: template, draft, approved
 
@@ -29,14 +31,14 @@ Each file's frontmatter has a `status`:
 
 | Status | Means | What agents do |
 | --- | --- | --- |
-| `template` | Nothing is filled in | Treat every entry as undecided, and raise a `Q-n` instead of choosing. plan-feature, implement-module, fix-bug and prepare-release stop, and ask for [initialize-project](../prompts/initialize-project.md) to be run. Review prompts note it in their report |
+| `template` | Pending setup. The installer’s Runtime policy already applies | Treat other entries as undecided, and raise a `Q-n` instead of choosing. plan-feature, implement-module, fix-bug and prepare-release stop, and ask for [initialize-project](../prompts/initialize-project.md) to be run. Review prompts note it in their report |
 | `draft` | Filled in, but not yet approved by you | Use the values that have a source. Entries marked `Open:` are still questions |
 | `approved` | You approved it, in step 10 of [project-initialization](../workflows/project-initialization.md) | Use it. Later changes go through a work item, which reviews them with the rest of the change |
 
 ## How an entry is written
 
 - **Value, Source, Rules.** Most entries are table rows with these three columns. The Rules column names the rule files in `.agents/rules/` that depend on the entry.
-- **Every value has a source:** a file and line in the repository; a command and what it showed, when no file holds the fact; a work item document or an ADR (`<work-item>/ADR-n`); a contract or regulation; the rule whose default applies; or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- **Every value has a source:** a file and line in the repository; a command and what it showed, when no file holds the fact; a durable document or decision link with its work item ID; a contract or regulation; the rule whose default applies; or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
 - **Undecided is `Open: <work-item>/Q-n`,** or `Open: <work-item>/Q-3, Q-7` for several questions. Nobody fills a gap with a guess. Legal and compliance values come from the user, never from an agent's reading of the law.
 - **Not applicable is `N/A: <reason>`,** for example "N/A: no billing". Optional features such as billing, AI, realtime and Filament are switched off this way, by the user's decision. A package that just isn't installed yet isn't N/A: the entry stays `Open:` until the user says the product doesn't need it. An area the user says the product doesn't use yet is `N/A: not used yet` (project-initialization step 3), and the first work item that uses it fills its rows in.
 - **Defaults are written `Default: <value>`.** Where a rule sets a default (one action class per operation, snake_case JSON, Conventional Commits, WCAG 2.2 AA), the row says so. Writing `Default: <value>`, with the rule as the source, counts as filled in, and the default holds until the user decides otherwise.
@@ -50,7 +52,7 @@ Read the files for your role, not all of them. Read another file when a rule you
 | Role | Files |
 | --- | --- |
 | Every role | [project-overview](project-overview.md), [domain-glossary](domain-glossary.md) |
-| orchestrator | [repository-map](repository-map.md), and [current-release](current-release.md) for release work |
+| orchestrator | [documentation-index](documentation-index.md), [repository-map](repository-map.md), and [current-release](current-release.md) for release work |
 | product-manager, business-analyst | [product-context](product-context.md), [domain-map](domain-map.md), [known-constraints](known-constraints.md) |
 | software-architect | [technology-stack](technology-stack.md), [architecture-context](architecture-context.md), [domain-map](domain-map.md), [repository-map](repository-map.md), [known-constraints](known-constraints.md), [decision-index](decision-index.md) |
 | engineering-planner | [architecture-context](architecture-context.md), [domain-map](domain-map.md), [repository-map](repository-map.md) |

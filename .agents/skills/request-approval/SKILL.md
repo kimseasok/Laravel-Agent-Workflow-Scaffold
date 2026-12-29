@@ -28,6 +28,7 @@ If this skill and these files disagree, the files win.
 | Area | Actions |
 | --- | --- |
 | Git and code hosting | Pushing; opening a pull request or posting comments on one; merging; tagging; creating a release; deleting a branch; rewriting history |
+| External planning | Creating or editing a tracker record, assigning work, changing a shared writer slot, updating labels, board or sprint settings, moving or closing items |
 | Environments | Deploying; running migrations on a shared database; changing production configuration; rotating secrets; rolling back |
 | Data | Deleting data; running a data fix outside a local or test database; using production data or reproducing a bug against production |
 | Outside the project | Sending email, chat or webhook messages; publishing anything; spending money or starting a paid service |
@@ -52,6 +53,11 @@ When in doubt, treat it as needing approval.
 - **Record it** in `status.md`, under Decisions, approvals and accepted risks: the date, the action and target, "approved by the user", and their words. A G6 Go is recorded in `release.md` (`deployment.1`).
 - **If the answer is no,** don't take the action, and don't look for another way to do the same thing. Record the refusal, and ask how the user wants to proceed.
 
+## Handoff check
+
+Immediately before acting, compare the intended action and current target with the recorded grant, including any revision, environment, limits and expiry. If outside scope, leave it pending and request only the missing authorization. Record the actual result separately from permission.
+
 ## Related skills
 
+- [manage-gitlab](../manage-gitlab/SKILL.md) for selected GitLab projects.
 - [manage-work-item](../manage-work-item/SKILL.md): where approvals and refusals are recorded.

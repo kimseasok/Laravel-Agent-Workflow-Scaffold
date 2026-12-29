@@ -7,7 +7,7 @@ output: status.md
 
 # Work item status
 
-The record of a work item: what was asked, where it stands, what is waiting for the user, and everything that was handed over, decided or approved. Another session resumes from this file alone, so it is updated at every handoff, not at the end.
+The record of a work item: what was asked, where it stands, what is waiting for the user, and everything that was handed over, decided or approved. Another session uses this file to locate and check the evidence, so it is updated at every handoff, not at the end.
 
 **When to use.** Every work item, on every track. The orchestrator creates it at intake, before any other file.
 
@@ -17,11 +17,11 @@ The record of a work item: what was asked, where it stands, what is waiting for 
 
 - Copy the block below into the file named in **Save as**, and replace every `<placeholder>`.
 - Keep every heading. A section with nothing in it yet says "None yet". The sections marked "Incident only" and "Release only" are deleted on other tracks.
-- **Updated in place:** the header fields, the Status of each question and assumption, and the Gates table. Keep them current, so that the header alone says where the work stands, what happens next and what is waiting for the user.
+- **Updated in place:** the header fields, the Status of each question and assumption, the Outcomes table and the Gates table. Log changes to scope or previously reported results. Keep them current, so that the header alone says where the work stands, what happens next and what is waiting for the user.
 - **Append-only:** Decisions, approvals and accepted risks; Checklist results; Timeline; Log. Write entries as they happen, newest last. Never rewrite or delete one: correct it with a new entry that says what changed.
 - **Only the orchestrator writes this file.** Roles that run as separate agents return their questions and results, and the orchestrator records them (`AGENTS.md`, Working as a role agent).
-- **Active session:** set it when a session starts work on this item, and set it back to "none" when the session stops. If it names another session that started less than a day ago, don't work on the item: ask the user. One session works on a work item at a time.
-- **Agents running:** the role agents this session has started and not yet heard back from, each with the files it writes. A session that stops while agents run leaves them listed, so the next session knows to wait for them rather than start the same role again.
+- **Active session:** only one session may own the record. If another session started less than a day ago, stop and ask the user. For older entries, confirm the previous writer stopped before taking over. If uncertain, ask. Set this field on acquisition. Only the owner may update the record and clear its own entry on exit. For a [GitLab transfer](../../skills/manage-gitlab/SKILL.md#share-ownership-and-resume), keep the shared writer slot until the cleared record is available to the recipient.
+- **Agents running:** the role agents this session has started and not yet heard back from, each with the files it writes. A session that stops while agents run leaves them listed, so the next session can check their actual state before assigning overlapping work. Use a non-sensitive agent reference where available. Never store access tokens.
 - The formats of questions, assumptions, decisions, approvals and handoffs are in [manage-work-item](../../skills/manage-work-item/SKILL.md). Approvals follow [request-approval](../../skills/request-approval/SKILL.md): the date, the action and its target, and the user's words.
 - Before setting "Last gate passed", check the gate's conditions against the files ([orchestrator.md](../../roles/orchestrator.md), Gates). A gate the track doesn't use is recorded as "N/A on this track" ([Gates on each track](../../roles/orchestrator.md#gates-on-each-track)).
 - Keep real personal data, secrets and tokens out of this file. Refer to tenants and users by ID.
@@ -35,16 +35,23 @@ The record of a work item: what was asked, where it stands, what is waiting for 
 - Work item: <YYYYMMDD-slug>
 - Track: Feature | Bug | Refactor / chore | Small change | Docs | Infra / CI | Setup | Spike | Incident | Release
 - Workflow: <file in .agents/workflows/>
+- Scope: <originating prompt or direct request, current authorized phase and stopping point>
 - Branch: <type>/<work-item-id>, or "none yet"
 - Step: <step number and name in the workflow>
 - Current role: <role>
 - Next: <the next step, and who takes it>
 - Waiting for user: <each open Q-n, each approval asked for with its action and target, and each gate the user decides>, or nothing
 - Active session: <who, started YYYY-MM-DD HH:MM>, or none
-- Agents running: <role, the files it writes, started YYYY-MM-DD HH:MM; one line each>, or none
+- Agents running: <role, safe agent reference if available, the files it writes, started YYYY-MM-DD HH:MM; one line each>, or none
 - Last gate passed: <G1..G6, or none>
 - Request: <one-paragraph restatement of what was asked, in the user's terms>
+- Planning links: <source and revision, goal / epic / backlog and sprint IDs if applicable, evidence reported and pending sync, or None. For GitLab include safe project, issue, writer, checkpoint, recovery, MR and pipeline references when applicable>
 - Linked work items: <work item IDs and how they relate (shipped by, fixes, follows up, released in), or None>
+
+## Outcomes
+| Requested result or constraint | Source or ID | Owner | How to check | State | Evidence or next action |
+| --- | --- | --- | --- | --- | --- |
+| <observable result> | <request, AC or decision> | <role> | <expected observation> | Pending / Running / Partial / Failed / Blocked / Verified / Completed / Deferred | <artifact and revision, result, blocker or user decision> |
 
 ## Gates
 | Gate | Result | Date | Checked or approved by | Notes |
@@ -63,6 +70,11 @@ The record of a work item: what was asked, where it stands, what is waiting for 
 ## Skipped roles
 - <role>: <reason, allowed by the track>
 
+## Documentation and recovery
+- Policy and branch, owner, authorized recovery location and retention or unresolved question: <safe references>
+- Existing sources checked, conflicts, planned changes and owners: <paths and outcome>
+- Approved knowledge and required evidence: <source → durable destination or justified exclusion, access and restore checks, reviewer, date and pending follow-up>
+
 ## Checklist results
 - <date> <checklist>: <a> yes, <b> N/A (items and reasons), <c> no (finding IDs)
 
@@ -77,20 +89,23 @@ The record of a work item: what was asked, where it stands, what is waiting for 
 | <YYYYMMDD-slug> | <version> | Included / Removed: <reason> / Closed |
 
 ## Log
-- <YYYY-MM-DD HH:MM> step <n> <role>: <what was started, handed over or returned>
+- <YYYY-MM-DD HH:MM> step <n> <role>: <outcome or task, change of state, observed evidence, reason and next action>
 ````
 
 ## Checks before handoff
 
 The orchestrator checks these before each handoff, and when resuming:
 
-- Every header field is up to date: Step, Current role, Next, Waiting for user, Active session, Agents running and Last gate passed.
+- Every header field is up to date: Scope, Step, Current role, Next, Waiting for user, Active session, Agents running and Last gate passed.
+- Each requested outcome has an owner and a check. Use [Progress and recovery](../../roles/orchestrator.md#progress-and-recovery) for state changes. Run the [completion audit](../../roles/orchestrator.md#completion-audit) before declaring success. Deferred requires a recorded user decision. For unfinished outcomes, name the next action and any blocker.
 - Every question raised by any role is listed, with its status.
 - Every approval of an irreversible or outward-facing action is recorded with the user's words.
 - Every gate result was checked against the files, not taken from a role's report.
 - The Log names the last handoff, so that a new session knows the next step.
 
 ## Related
+
+- [Diagram review](../../checklists/diagram-review.md) and [design diagrams](../../skills/design-diagrams/SKILL.md).
 
 - Role: `.agents/roles/orchestrator.md`, Output: `status.md`
 - Skills: [manage-work-item](../../skills/manage-work-item/SKILL.md), [request-approval](../../skills/request-approval/SKILL.md)

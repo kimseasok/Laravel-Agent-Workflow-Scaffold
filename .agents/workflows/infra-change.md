@@ -42,7 +42,7 @@ intake → plan: changes, environments, rollback, secrets, downtime ............
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess about the platform, its limits or what a setting does.
 - Every apply to a shared environment, and every change to production configuration, needs the user's approval for that action, recorded in `status.md` (`deployment.1`). A standing approval can cover pushing the branch and updating its pull request, never an apply to production.
 - **Secrets.** Secret values never appear in the work item, the repository, CI logs or the pull request: refer to a secret by its name and where it is stored (`security.3`). Rotating a secret is asked for on its own, one secret at a time, every time; no standing approval or Go covers it.
-- The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)). Records written after the merge, such as apply results, go in a close pull request, `chore/<work-item-id>-close`, which changes no code or configuration.
+- Keep working records in the selected store. Only `git` mode commits them on the work item's branch ([runtime README](../runtime/README.md#where-work-items-live)). Durable updates after the merge, such as safe references to apply results, go in a close pull request, `chore/<work-item-id>-close`, which changes no code or configuration.
 - Reviews come from agents that didn't write the change: a separate agent, or a new session that wrote none of it.
 
 ## Steps
@@ -58,6 +58,8 @@ intake → plan: changes, environments, rollback, secrets, downtime ............
 Write `infra-plan.md` in the work item folder, with these sections:
 
 - **Change:** what changes, in which files or consoles, and why.
+- **Deployment view:** show topology changes, boundary crossings and rollback in `infra-plan.md`, or explain why topology is unaffected.
+
 - **Environments:** each environment it touches, in the order it is applied. Staging comes first wherever a staging environment exists (`deployment.2`).
 - **Secrets:** each secret added, changed, rotated or removed, by name and secret store, never by value. For a rotation: where the new value is set, what reloads or redeploys to pick it up, how to check it works, and when the old value is revoked. Rotating `APP_KEY` needs its own plan (`security.5`). CI and deploy credentials get the least privilege they need (`security.27`).
 - **Downtime and risk:** expected downtime, if any, and what users notice; maintenance mode only where zero downtime isn't possible (`deployment.9`); what else depends on the thing changing, such as queue workers, the scheduler or shared storage (`deployment.10`, `deployment.11`, `deployment.12`).
@@ -66,6 +68,8 @@ Write `infra-plan.md` in the work item folder, with these sections:
 - **Context changes:** the rows in `.agents/context/` that change, such as `technology-stack.md`'s environments, hosting and secret store.
 
 A change to hosting, environments or the platform that sets or changes a project decision needs an ADR, which the user decides.
+
+Run [diagram-review](../checklists/diagram-review.md) before G2. The orchestrator records the result with the plan.
 
 **Gate G2. The orchestrator checks:** `infra-plan.md` has every section, rollback included; any ADR is decided. If the plan touches a shared environment, the user approves the plan. Approving the plan isn't approving any apply.
 
@@ -85,7 +89,7 @@ A change to hosting, environments or the platform that sets or changes a project
 
 ### 5. Merge (orchestrator)
 
-Record G4 in `status.md` and commit it. Then merge, with the user's approval or under a standing approval that names the merge (`git.9`, `git.10`).
+Record G4 in `status.md` in the selected store. Commit it only in `git` mode. Then merge, with the user's approval or under a standing approval that names the merge (`git.9`, `git.10`).
 
 ### 6. Apply to staging, and verify (devops-engineer)
 
@@ -106,7 +110,7 @@ Where there is no staging environment, record that in `status.md`, and the user 
 ### 8. Record and close (devops-engineer, technical-writer)
 
 - Update the rows in `.agents/context/` that the reviewed plan named, as it named them, with the work item as their source ([fill-context](../skills/fill-context/SKILL.md)). These record a reviewed decision, so the close pull request needs no new review (`git.9`). Any other context change, or a runbook step the apply showed was wrong, is its own Docs change, through [small-change](small-change.md).
-- Commit the apply results and context updates in the close pull request `chore/<work-item-id>-close`, with the user's approval, and close the work item.
+- Commit safe references to the apply results and context updates in the close pull request `chore/<work-item-id>-close`, with the user's approval, and close the work item.
 
 ## Loops and stops
 

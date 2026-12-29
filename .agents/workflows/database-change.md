@@ -45,6 +45,8 @@ Record in the Data model outline and Database changes sections of `architecture.
 - personal data, added to the data inventory (`database.22`), and retention with automatic pruning (`database.23`);
 - for a data fix: the records affected, counted by tenant with read-only queries, each query run on a shared environment with the user's approval. Report the counts, which the orchestrator records in `status.md`: they are the baseline for step 8.
 
+For changed schema or relationships, database-engineer supplies the ER view for the architect to include. Check the view against the [modeling rules](../rules/visual-modeling.md#rules) before build. Record a reason for data-only exclusions.
+
 ### 2. Compatibility plan (database-engineer)
 
 - Decide whether each change works with the code still running during the deploy (`deployment.7`).
@@ -101,7 +103,7 @@ Review with [code-review](code-review.md) and `.agents/checklists/database-migra
 - **A data fix's staging run,** after the review. Each of these needs the user's approval, asked for on its own: deploying the reviewed branch to staging, following its Deployment notes and the standard pipeline (`deployment.3`); loading the fixture there; the real run; and the second run. The dry run needs none, because it changes nothing.
   - devops-engineer deploys and loads the fixture.
   - database-engineer runs the dry run, whose counts must match the fixture, then the real run, then the second run, which must change nothing. They report all three results, which the orchestrator records in `status.md`.
-  - devops-engineer adds the results to the Data fixes line of the Deployment notes in `implementation.md`, as a record-only commit, so that release-management step 3 carries them into `deployment.md`.
+  - devops-engineer adds the results to the Data fixes line of the Deployment notes in `implementation.md`, in the selected work item store, so that release-management step 3 carries them into `deployment.md`.
   - qa-engineer checks the three results against the fixture, and records the check in `qa-report.md` with `.agents/templates/qa/test-execution-report.md`, Part B. G5 is checked against that file.
 - In production, they run as part of a release the user gave a Go for (`deployment.1`). Follow [release-management](release-management.md).
 - For a data fix, run the production dry run first, and compare its counts with the counts recorded in step 1. If they don't match, stop and bring both to the user: the data has changed, or the fix selects the wrong records.

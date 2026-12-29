@@ -25,7 +25,7 @@ If this skill and these files disagree, the files win.
 
 ## Steps
 
-1. **Check the file's `status`.** `template` means nothing is filled in yet. `draft` and `approved` mean you are updating it.
+1. **Check the file's `status`.** `template` is pending setup. Preserve the installed Runtime policy row, which already applies. `draft` and `approved` mean you are updating it.
 2. **Fill in each entry in place.** Keep the sections, rows and columns; don't delete or reorder them.
    - **Value:** what is true or decided.
    - **Source:** one of these:
@@ -51,6 +51,10 @@ If this skill and these files disagree, the files win.
 - A change to a recorded structural decision needs an ADR first (`architecture.12`). Add the ADR to [decision-index](../../context/decision-index.md).
 - Personal data added by a change goes into the Personal data inventory in [known-constraints](../../context/known-constraints.md) (`security.2`, `database.22`).
 - Never overwrite a filled-in file with a template.
+
+## Handoff check
+
+Compare each changed value with its cited source and any other context file that repeats it. Distinguish what is installed from what was approved or proposed. Raise discrepancies before marking a value settled.
 
 ## Related skills
 

@@ -51,6 +51,7 @@ Work out how the app is built, tested and deployed today, from the files above a
 
 ### CI
 
+For GitLab CI use [manage-gitlab](../skills/manage-gitlab/SKILL.md). Check the merged CI configuration, runner prerequisites and MR and default branch rules. Verify required jobs, protected variables, environment approvals and rollback evidence. Keep untrusted MR jobs away from deployment credentials. Return proposed settings changes to the orchestrator for approval.
 - The pipeline runs on every change, with the commands the Commands table in `AGENTS.md` records: install dependencies from the lock files, the frontend build if the project uses Node, the formatting check, static analysis, the full test suite against a separate test database, and the dependency audit.
 - The CI PHP version and extensions match production.
 - Dependencies are cached, and secrets come from the CI secret store.
@@ -107,6 +108,8 @@ Work out how the app is built, tested and deployed today, from the files above a
 
 ## Done when
 
+- Map changed runtime boundaries and rollback in a deployment view, using environment labels without sensitive addresses. Apply [design-diagrams](../skills/design-diagrams/SKILL.md) where relevant.
+- Identify the revision and environment for each check. Distinguish a proposed command, a dry run and an applied change when reporting deployment or rollback readiness.
 - CI runs the checks above and passes.
 - For a work item that changes application code: the Deployment notes section of `implementation.md` lists every deploy-affecting item, or says "None beyond the standard pipeline".
 - For an Infra / CI work item: `infra-plan.md` has every section, its rollback included, and each apply's checks are reported.

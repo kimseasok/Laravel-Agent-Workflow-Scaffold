@@ -66,6 +66,10 @@ If this skill and these files disagree, the files win.
 - `Q-n`s for what the files don't settle.
 - What couldn't be checked, and why. For example: "`vendor/` is missing, so `route:list` wasn't run."
 
+## Handoff check
+
+Distinguish a declared version range, the locked version and the running version. Report which sources were available and any mismatch, without inferring runtime behavior from a manifest alone.
+
 ## Related skills
 
 - [fill-context](../fill-context/SKILL.md): writing the facts into `.agents/context/`.

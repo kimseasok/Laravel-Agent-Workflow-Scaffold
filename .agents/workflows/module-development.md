@@ -28,7 +28,7 @@ intake → product scope (G1) → module design → the user approves the module
 - Each role reads its core rule files always, and its area rule files only when the change touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess.
 - Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval).
-- The work item folder is committed on the work item's branch, and merges with it ([runtime README](../runtime/README.md#where-work-items-live)).
+- Keep working records in the selected store. Only `git` mode commits them on the work item's branch ([runtime README](../runtime/README.md#where-work-items-live)).
 
 ## Steps
 
@@ -41,6 +41,8 @@ intake → product scope (G1) → module design → the user approves the module
 
 - product-manager fills in `brief.md` from `.agents/templates/product/prd.md` for the module as a whole.
 - business-analyst adds the module's domain terms to the glossary draft, and lists its capabilities in priority order.
+
+The business analyst supplies applicable actor and activity views to the brief owner. The orchestrator runs [diagram-review](../checklists/diagram-review.md) on the scope before approval. The new module requires a component view at step 3.
 
 **Gate G1 Scope. The user approves** the module's `brief.md` and its list of capabilities.
 

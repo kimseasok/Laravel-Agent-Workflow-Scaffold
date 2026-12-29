@@ -7,6 +7,8 @@ roles: [orchestrator, software-architect, product-manager, database-engineer, ba
 
 # Project initialisation
 
+**Before intake.** Check for `.agents/SCAFFOLD` first. If it exists, stop before classifying the application, creating a branch or writing any work item. Explain that initialization runs in the target project after installing the scaffold there. A missing `composer.json` does not override the marker.
+
 Gets a repository ready for the other workflows. Every rule file defers project-specific choices to `.agents/context/`, so until those files are filled in, agents can only raise questions. This workflow fills them in, from the code where there is code, and from the user's decisions where there isn't.
 
 **Use for.**
@@ -37,16 +39,17 @@ intake → survey → context draft → the user's decisions, in two rounds ....
 - Missing or conflicting information becomes a `Q-n`, with the context file and row it settles. Nobody fills the gap with a guess: a context file states only facts found in the repository, with their source, or decisions the user made.
 - **Outputs of steps 5 to 8.** backend-engineer and database-engineer write their sections of `implementation.md` from `.agents/templates/engineering/implementation-report.md`, and devops-engineer its Tooling and CI section: what each built, the files, the rules it applied and the checks it ran. test-engineer writes `test-report.md` (Part A of `.agents/templates/qa/test-execution-report.md`), and technical-writer writes `docs.md` from `.agents/templates/release/docs-report.md`. The reviewers in step 9 review the branch against these, `architecture-design.md` and the decisions in `status.md`. For an existing app, where step 5 is skipped, they are written for whatever steps 6 to 8 change.
 - **Meet the review's checks while building.** Before building, each role in steps 5 to 8 reads the checklists its reviewers will use for what it touches: [code-review](../checklists/code-review.md) and its area table, [tenant-isolation](../checklists/tenant-isolation.md) and [security-review](../checklists/security-review.md). The review still runs independently in step 9.
-- Everything is committed on the branch `chore/<work-item-id>`, the work item folder included, and merges through one pull request at the end ([runtime README](../runtime/README.md#where-work-items-live)).
+- Commit project changes on `chore/<work-item-id>`. Include the folder only in `git` mode. Follow the runtime approval rule in `AGENTS.md`. The work is reviewed together and merges through one pull request at the end ([runtime README](../runtime/README.md#where-work-items-live)).
 - Ask the user before irreversible or outward-facing actions, using the [approval procedure](../skills/request-approval/SKILL.md#actions-that-need-approval). Ask before creating remote repositories, changing repository settings or provisioning paid services.
 
 ## Steps
 
 ### 1. Intake (orchestrator)
 
-- Create the branch `chore/<work-item-id>` (orchestrator.md, Branches), the work item folder and `status.md` from [.agents/templates/orchestration/work-item-status.md](../templates/orchestration/work-item-status.md), with track Setup.
-- If the repository has no commit yet, there is no default branch for the setup's pull request to merge into. With the user's approval, create it with an empty first commit, `git commit --allow-empty -m "chore: initial commit"`, the one commit `git.1` allows on the default branch. Then create the branch.
-- If the scaffold install isn't committed yet (`.agents/`, the changes to `AGENTS.md` and `CLAUDE.md`, and the skill copies in `.claude/skills/`), commit it as the first commit on this branch, `chore(<work-item-id>): install the .agents scaffold`, before anything else changes. It reaches the default branch with the setup's pull request (`git.1`).
+- Confirm the intended Git root and the installer’s `.gitignore`. If a new project has no repository, initialize Git there first. Never initialize inside another working tree without confirming the target. Run `php .agents/scripts/check-agents.php` before staging. Resolve missing or conflicting exclusions first. Check the index for unrelated files. Never unstage another writer’s work.
+- If the repository has no commit yet, there is no default branch for the setup's pull request to merge into. Verify `git ls-files --cached` is empty. The `--allow-empty` option can include staged files. With the user's approval, create the default branch with an empty first commit, `git commit --allow-empty -m "chore: initial commit"`, the one commit `git.1` allows on the default branch.
+- Create the branch `chore/<work-item-id>` (orchestrator.md, Branches), the work item folder and `status.md` from [.agents/templates/orchestration/work-item-status.md](../templates/orchestration/work-item-status.md), with track Setup. Run `php .agents/scripts/git-guard.php --enable-hook` before the first non-empty commit. For an existing or managed hook follow [Git protection](../scripts/README.md#git-guardphp). Keep its existing checks and require the guard to pass.
+- If the scaffold install isn't committed yet (`.gitignore`, `.agents/` excluding local records, the changes to `AGENTS.md` and `CLAUDE.md`, the skill copies in `.claude/skills/` and any GitLab files added by the opted-in installer), stage only those files, inspect the staged diff, run `php .agents/scripts/git-guard.php` and commit them as the first commit on this branch, `chore(<work-item-id>): install the .agents scaffold`, before anything else changes. It reaches the default branch with the setup's pull request (`git.1`).
 - Decide which case applies, and record it with the evidence:
 
   | Case | How to tell |
@@ -73,7 +76,7 @@ intake → survey → context draft → the user's decisions, in two rounds ....
 
 ### 3. Context draft (software-architect, product-manager, technical-writer)
 
-- **Reads:** the survey, the user's answers, and the approved `brief.md` and `findings.md` if [product-discovery](product-discovery.md) was done.
+- **Reads:** the survey, the user's answers, and the durable approved PRD and capability map if [product-discovery](product-discovery.md) was done.
 - **Writes:** every file in `.agents/context/`, following [fill-context](../skills/fill-context/SKILL.md). Each file is a template (`status: template`): fill it in place, keeping its sections and columns, and set its `status` to `draft`.
 
 Each file is drafted by the role below. Where its usual maintainer (`maintained_by`) isn't part of this workflow, another role drafts it, and its maintainer takes it over afterwards.
@@ -99,7 +102,9 @@ Roles that write the same file run one after the other. Every Project decisions 
 
 **Personal data in logs.** The personal data inventory in `known-constraints.md` includes the logs: `observability.2` puts the user ID and tenant ID in every log entry.
 
-Commit the drafts and the work item folder on the branch.
+Confirm [delivery planning](../context/project-overview.md#delivery-planning) with the user. Offer on-demand with no shared plan for simple work. Otherwise identify a single repository or external source, planning owner, capacity units, work limits, cadence and permissions. Do not infer a tracker or sprint length. Record unresolved choices for step 4. Use plain lowercase mode and source values in the table.
+
+Confirm the installer policy, recovery and retention with the user. Record durable destinations for approved knowledge and restricted evidence. Commit context drafts on the branch. Include the folder only in `git` mode.
 
 ### 4. The user's decisions
 
@@ -110,6 +115,8 @@ Commit the drafts and the work item folder on the branch.
 - Each decision is written into its context file, with the user as its source. A decision the user defers stays as an open `Q-n`.
 - **Threat model.** The tenancy plumbing step 5 builds decides how tenants are isolated, so `security.23` applies. software-architect writes `threat-model.md` from `.agents/templates/architecture/threat-model.md` with the ADRs, and security-reviewer, started as a separate agent, reviews it before step 5 begins. For an existing app, it covers the plumbing the survey found.
 
+For architectural decisions proposed in this step, include applicable [visual models](../rules/visual-modeling.md#rules) in `architecture-design.md` and check them with [diagram-review](../checklists/diagram-review.md). A survey alone does not require a proposed design.
+
 **Gate G1. The orchestrator checks:** every root decision is answered, and every other `Q-n` is answered or deferred by the user.
 
 ### 5. Scaffold and baseline (backend-engineer, database-engineer for migrations; new app or unmodified skeleton only)
@@ -117,7 +124,7 @@ Commit the drafts and the work item folder on the branch.
 For a **new app**, create the application without overwriting anything the repository already holds:
 
 1. Create it in a temporary folder outside the repository, on the Laravel version the user decided, with the installer or `composer create-project`.
-2. Move its files into the repository. Never overwrite `.agents/`, `.git`, `AGENTS.md`, `CLAUDE.md` or the repository's `README.md`. Merge `.gitignore`, keeping both sets of lines.
+2. Run `php .agents/scripts/git-guard.php --merge-ignore /path/to/skeleton/.gitignore` using the temporary app’s actual path. Review the merged rules. Move the other files into the repository. Never overwrite `.agents/`, `.git`, `AGENTS.md`, `CLAUDE.md` or the repository's `README.md`. Keep the merged `.gitignore` in place. Recheck effective exclusions with `php .agents/scripts/check-agents.php`.
 3. If Laravel created its own `AGENTS.md` or `CLAUDE.md`, merge each into the repository's file, with the user's approval: keep the repository's text first, then add Laravel's `<laravel-boost-guidelines>` block after it, as `.agents/scripts/install.php` does. Laravel Boost rewrites only that block, so the order holds.
 4. Delete the temporary folder.
 
@@ -145,9 +152,12 @@ For a new app and an unmodified skeleton alike:
 Set up:
 
 - the formatter, and the static analysis tool and level the user decided in `technology-stack.md` (`coding-standards.2`). If the user decided on none, record that: `coding-standards.2` then has nothing to run, and the checks `testing.12` asks for are made with architecture tests;
+- `php .agents/scripts/check-agents.php` in a clean Git checkout in CI or in the local equivalent. Also run it in the active working tree before staging to check files missing from CI, including ignored records.
 - the test suite in CI, blocking merges on failure (`testing.13`). With no CI service yet, record in `technology-stack.md` the local command that stands in for CI, such as a `composer ci` script running every check: G4 then needs its result on the reviewed commit, recorded with the commit's hash in `status.md`;
 - `composer audit`, and `npm audit` where Node is used (`security.22`). `npm audit` needs a lock file, which the Laravel skeleton doesn't ship: create one with `npm install --package-lock-only --ignore-scripts`, which uses the network, and commit it;
 - `.env.example` listing every variable the app needs in some environment, including each one the setup adds. Variables for drivers the app doesn't use can stay out.
+
+When the team chooses GitLab, apply [manage-gitlab](../skills/manage-gitlab/SKILL.md). Confirm code hosting separately from planning, the shared writer procedure, actual features and fallback. Preserve existing pipelines. Integrate and validate the [optional CI job](../scripts/README.md#installphp) only if selected. Run the application checks too. For the setup MR use the local template until the templates reach the default branch. Skip live tracker operations during setup.
 
 Confirm the environment rows of `technology-stack.md` and the CI and hosting rows of `repository-map.md`. Branch protection and repository settings are outside the repository: the user sets them, or approves each change.
 
@@ -158,11 +168,14 @@ Confirm the environment rows of `technology-stack.md` and the CI and hosting row
 - Architecture tests for the rules that can be checked mechanically, with the tool `technology-stack.md` records (`testing.12`). With no Pest and no static analysis, they are plain tests in the project's test framework that read the source files and the route list.
 - The tenancy checks come from a sweep, not from a list of known cases: go through the installed framework's Eloquent builder, model and relation classes, list every public method that drops global scopes or skips model events, record the list with the Laravel version in `implementation.md`, and give each method a check or a reason it needs none (`tenancy.5`, `tenancy.10`). Reviewers check the sweep against the framework.
 
-### 8. Docs (technical-writer)
+### 8. Docs (technical-writer, product-manager for optional planning)
+
+- For a confirmed repository plan, the product manager validates the existing source or creates [the plan](../templates/product/project-plan.md) using only verified facts. Start with empty lists where necessary. Never copy sample commitments. Run `php .agents/scripts/project-plan.php --report` and check the plan is tracked and readable in a fresh checkout before G4. Reconcile the approved PRD and capability map as proposed items for user ordering. For an external tracker confirm access and field mapping without publishing. Record the location in the documentation index. For on-demand without planning skip plan creation. Resolve planning settings before review. Apply [project planning review](../checklists/project-planning.md) for the selected mode.
 
 - Write the setup steps in the README, and run every command in them (`documentation.9`). For an unmodified skeleton, Laravel's own README is replaced with the project's; only step 5 forbids overwriting a README the repository already had.
 - Create the changelog in the format `current-release.md` records, with the setup's user-visible changes under Unreleased, if there isn't one yet.
 - Fill in the Commands table in `AGENTS.md` at the repository root, from `technology-stack.md`, and run every command in it (`documentation.9`).
+- Preserve accepted ADRs, approved requirements and relevant design sources using [manage-documentation](../skills/manage-documentation/SKILL.md).
 - Add to `documentation-index.md` the documents this step wrote.
 
 ### 9. Review (code-reviewer, security-reviewer)
@@ -178,7 +191,7 @@ Confirm the environment rows of `technology-stack.md` and the CI and hosting row
 
 - The user approves the context files and the setup. Record it in `status.md`, and set each context file's `status` to `approved`.
 - Run `php .agents/scripts/check-agents.php --setup` and record its output in `status.md`. Apart from approving the context files, each item it lists is recorded as an open `Q-n`. Work it still lists, such as a context file to fill in or the Commands table, goes back to its step, and then needs the review in step 9 again: after G4, only record-only commits are made (`orchestrator.md`, G4).
-- Before merging, record the user's approval of the merge in `status.md`, set Active session back to none and Next to the merge, and commit. That is the work item's last commit: nothing is committed to the default branch directly (`git.1`).
+- Before merging, record the user's merge approval in `status.md`. Set Next to the merge and clear your Active session as the last edit. Preserve the record in the selected store. Commit approved changes on the setup branch, including work item records only in `git` mode (`git.1`).
 - Merge the pull request with the user's approval (`git.9`, `git.10`). The merge commit and the CI result on the default branch are recorded by the first release, in its release pull request ([runtime README](../runtime/README.md#where-work-items-live)). From then on, every new branch starts from a default branch whose context is filled in.
 
 ## Done when

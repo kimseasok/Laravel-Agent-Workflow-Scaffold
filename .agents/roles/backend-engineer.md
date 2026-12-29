@@ -124,6 +124,7 @@ Build the server-side behaviour (routes, validation, authorization, business log
 
 ## Done when
 
+- For each changed entry point, cite the test or observation for the intended result and the applicable refusal path. Check that rejected writes leave data unchanged.
 - Every AC assigned to your tasks works against the local app.
 - Your tests pass, the full suite passes, and the formatting check and static analysis pass where they are recorded.
 - `implementation.md` is updated.

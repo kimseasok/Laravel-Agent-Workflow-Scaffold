@@ -25,7 +25,9 @@ Always. Every request starts here, and every role hands back here when it finish
 
 Each request that changes something gets its own folder: `.agents/runtime/<YYYYMMDD>-<short-slug>/`. Roles write their artifacts there, each from the template named below. A role file's Output section summarises the same document. Questions and read-only investigations that change nothing need no folder.
 
-The folder is committed with the work, on the work item's branch, and merges with it. Records written after the merge go in the release pull request or the close pull request. [runtime/README.md](../runtime/README.md#where-work-items-live) has the rule, and how to see work in flight on other branches.
+Read [runtime storage](../runtime/README.md#where-work-items-live) before discovery, intake or resumption. Use the selected store for all folder references. Commit work item folders only in `git` mode. For local or external mode, provide authorized reviewers and release owners access to the current evidence separately. Stop if they cannot retrieve it. Do not create empty record-only pull requests.
+
+Use [manage-documentation](../skills/manage-documentation/SKILL.md) on every track. Before planning, identify relevant sources and owners. At G2 or before building, check the documentation impact. Assign an independent reader for changed documentation. Before G4 approval or delivery on other tracks, check the reader’s observed results, supporting revision and unresolved findings (`documentation.18` and `documentation.19`). Apply the small-change Docs G4 review before merging project documentation on any track (`git.9`). Before closure, including no-code and abandoned work, verify publication, required evidence and recovery (`documentation.17`). Preserve pending obligations at intermediate stops.
 
 | Artifact | Owner | Template |
 | --- | --- | --- |
@@ -67,7 +69,7 @@ Paths in these tables are relative to `.agents/`. Code, migrations, tests and do
 
 ### Branches
 
-Create the work item's branch at intake, from the default branch, named `<type>/<YYYYMMDD>-<slug>` (`git.1`). The work item folder is committed on it.
+Create the work item's branch at intake, from the default branch, named `<type>/<YYYYMMDD>-<slug>` (`git.1`). Commit the folder there only when the project’s runtime policy calls for it.
 
 | Track | Branch type |
 | --- | --- |
@@ -123,7 +125,7 @@ Classify the request, then follow its track. Skip a role only where the track al
 | Infra / CI | Pipelines, CI, servers, environments, production configuration, secret rotation | devops-engineer plans → **G2** (the user approves a plan that touches a shared environment) → devops-engineer applies on a branch → code-reviewer ∥ security-reviewer → **G4** → each apply to a shared environment, with its own approval |
 | Docs | Documentation only | technical-writer, through [small-change](../workflows/small-change.md), at any size → the role that owns the subject checks accuracy → **G4** → merge |
 | Setup | Setting up a repository for these agents | As [project-initialization](../workflows/project-initialization.md) names its steps |
-| Spike | A question to answer, not code to ship | software-architect, or the role closest to the question → findings note in the work item folder. No application code is merged; the records merge through a `docs/` pull request |
+| Spike | A question to answer, not code to ship | software-architect, or the role closest to the question → findings note in the work item folder. No application code is merged; durable repository changes merge through a `docs/` pull request |
 
 **Sensitive areas** always get security-reviewer, on any track:
 
@@ -136,7 +138,7 @@ Classify the request, then follow its track. Skip a role only where the track al
 
 Ordinary validated form input, and changes that don't touch these, don't count.
 
-Task owners work in parallel when `tasks.md` shows no dependency between their tasks. Role agents that run at the same time on one branch share a working tree: when you start each one, name the files it may change, with no file in two sets, and tell it to leave the others' unfinished files alone. When all of them are done, run the full test suite before the next step. Record in `status.md`, under Agents running, each agent you start and the files it writes, and clear the entry when it reports.
+Task owners can work in parallel when `tasks.md` shows no dependency and their writes are disjoint. Schedule one writer at a time for the shared Git index, from staging through commit. Each owner checks the staged paths before committing and stops on unrelated changes. Serialize checks that mutate the same test database, cache, queue or output directory unless the project provides isolated resources. Role agents that run at the same time on one branch share a working tree: when you start each one, name the files it may change, with no file in two sets, and tell it to leave the others' unfinished files alone. When all of them are done, run the full test suite before the next step. Record in `status.md`, under Agents running, each agent you start and the files it writes, and clear the entry only after confirming the agent has stopped and reconciling its work.
 
 ## Workflows
 
@@ -144,6 +146,8 @@ Task owners work in parallel when `tasks.md` shows no dependency between their t
 
 | Request | Workflow | Track |
 | --- | --- | --- |
+| Product roadmap, backlog, sprint or flow changes | `project-management.md` | Docs for repository updates, Spike for external coordination |
+| Project status or a planning preview | `project-management.md` | Read-only, no work item |
 | New or changed behaviour | `feature-development.md` | Feature |
 | A new module | `module-development.md` | Feature |
 | A change to approved scope, or to shipped behaviour | `change-request.md` | Feature (re-entry) |
@@ -179,16 +183,16 @@ The table defines the gates on the Feature track. [Gates on each track](#gates-o
 
 | Gate | Passes when | Approved by |
 | --- | --- | --- |
-| G1 Scope | `brief.md` and `requirements.md` are complete and their open questions are answered | the user |
-| G2 Design | `architecture.md`, `tasks.md`, and `design.md` if the UI changes, are complete; every AC maps to at least one task | orchestrator |
+| G1 Scope | `brief.md` and `requirements.md` are complete, scope views or exclusions checked and open questions answered | the user |
+| G2 Design | `architecture.md`, `tasks.md`, and `design.md` if the UI changes, are complete; every AC maps to at least one task and design views or exclusions pass diagram-review | orchestrator |
 | G3 Build | every task is done; the full test suite passes; `test-report.md` maps every AC to a test | orchestrator |
-| G4 Review | `code-review.md` verdict is Approve; neither review has an open Critical or High finding; every Medium finding is verified, or accepted by the user in `status.md`; CI is green on the commit that was reviewed (with no CI service, the local command `technology-stack.md` records in its place, with the commit's hash). The reviewed commit must be the head of the branch, except for record-only commits after it, which need no new review. A record-only commit changes nothing outside `.agents/runtime/`, apart from `.agents/context/current-release.md`, the `status:` and `last_updated:` lines of `.agents/context/` files when the user approves them, and a context value the user decides during the work item that changes no code, such as the restricted place in `known-constraints.md` (`security.1`), recorded in `status.md` | orchestrator |
-| G5 Acceptance | `qa-report.md` passes every AC; no open Critical or High `BUG-n` | orchestrator |
+| G4 Review | `code-review.md` verdict is Approve with independent reader evidence for changed documentation and affected diagrams checked against implementation; neither review has an open Critical or High finding; every Medium finding is verified, or accepted by the user in `status.md`; CI is green on the commit that was reviewed (with no CI service, the local command `technology-stack.md` records in its place, with the commit's hash). The reviewed commit must be the head of the branch, except for record-only commits after it, which need no new full review. Recheck altered diagram sources or exclusions independently before relying on that evidence. A record-only commit changes nothing outside `.agents/runtime/`, apart from `.agents/context/current-release.md`, the `status:` and `last_updated:` lines of `.agents/context/` files when the user approves them, and a context value the user decides during the work item that changes no code, such as the restricted place in `known-constraints.md` (`security.1`), recorded in `status.md` | orchestrator |
+| G5 Acceptance | `qa-report.md` passes every AC; no open Critical or High `BUG-n`; each Medium bug is verified by the role that raised it or accepted by the user in `status.md` | orchestrator |
 | G6 Release | `release.md` records a Go decision | the user |
 
 ### Gates on each track
 
-Every track that merges code passes G4 before it merges (`git.9`). A gate a track doesn't list is recorded in `status.md` as "N/A on this track".
+Every track that merges code passes G4 before it merges (`git.9`). Apply Docs G4 on the original track for durable documentation outside the `git.9` exceptions, including a Spike or Incident. Check this condition before marking any gate inapplicable. A gate a track doesn't use is recorded in `status.md` as "N/A on this track".
 
 | Track | Gates | What they mean on this track |
 | --- | --- | --- |
@@ -197,27 +201,90 @@ Every track that merges code passes G4 before it merges (`git.9`). A gate a trac
 | Bug, as a hotfix | G3, G4, G5, G6 | As Bug, with the user's confirmation of urgency at intake. **G5:** qa-engineer's check on staging |
 | Refactor / chore | G2, G3, G4, G6 | **G2:** `tasks.md` is complete, and `architecture.md` if the structure changes. **G3:** the full suite passes, with the same results as the baseline recorded before the change. If the user approved behaviour changes that an upgrade needs, each has an AC and a test, and **G5** applies to them |
 | Small change | G3, G4, then the next release's G6 | **G3:** a test covers the change, or the reason none applies is recorded; the full suite passes. **G4:** `code-review.md` is Approve, using the small-change profile of the code-review checklist |
-| Docs | G4 | **G4:** the role that owns the subject confirms the change is accurate |
+| Docs | G4 | **G4:** an independent subject reviewer confirms accuracy and tests comprehension (`documentation.19`) |
 | Infra / CI | G2, G4, plus an approval for each apply to a shared environment | **G2:** devops-engineer's plan, rollback included, is complete; the user approves it when it touches a shared environment. **G4:** as above. G6 applies only if application code ships |
 | Setup | G1, G4, then the user's approval at the last step | **G1:** the user has answered the root decisions (step 4, round 1), and answered every other step-4 decision or deferred it as an open `Q-n`. **G4:** as above, on the tooling, CI and test base. The user then approves the context files and the setup, and the setup's pull request merges |
-| Spike | None | Findings are recorded. An ADR that sets or changes a project decision is the user's to decide |
+| Spike | Docs G4 if publishing project documentation | Findings are recorded. An ADR that sets or changes a project decision is the user's to decide |
 | Release | G6 | Every carried work item has passed every gate its own track lists |
-| Incident | None | The user's decisions in [incident-management](../workflows/incident-management.md) |
+| Incident | Docs G4 if publishing project documentation after mitigation | The user's decisions in [incident-management](../workflows/incident-management.md) |
+
+## Execution and handoffs
+
+1. **Define success.** In the Outcomes table of `status.md`, map the request and its constraints to observable results. Reuse AC, task and finding IDs where they exist. Link to detailed coverage tables instead of duplicating them. Record the originating prompt, current authorized phase and stopping point in Scope. Log phase changes when the user requests the next phase. Preserve the delivery scope during separate reviews and verification. For example, a plan through G2 needs design and task coverage, while implementation remains pending.
+2. **Delegate a bounded step.** Give each role the work item, step, assigned outcomes, inputs and revision, dependencies, permitted files (or read-only scope), expected output, checks and stop conditions. Identify the author when assigning independent review. Resolve overlapping writes before launch. Apply the same instructions when performing a role yourself.
+3. **Reconcile results.** Inspect the actual diff and artifacts against the assignment and applicable completion criteria. Match each reported check to the revision, environment and behavior it covers. Route failed, skipped or unsupported checks to their owner with the missing evidence. An interrupted agent may have left partial changes. Inspect them before reassigning only unfinished work. Continue independent work where the workflow permits.
+4. **Handle changes.** Log the user's amendments and their effect on scope. Reopen affected outcomes when inputs, code or decisions change. Recheck dependent evidence, approvals and gates under their own rules, including G4's record-only exception. Preserve the earlier result in the Log.
+5. **Report precisely.** Compare the current request with the evidence for each outcome before stopping. Report completed work, remaining gaps, decisions and the next authorized step. A user stop, pending approval or failed check cannot count as successful completion.
+
+### Planning across work items
+
+For GitLab follow [manage-gitlab](../skills/manage-gitlab/SKILL.md). For linked delivery check the shared writer before intake or resumption. Use `glIID-slug` in the work ID and keep that ID on close and hotfix branches. Coordinate one writer across clones. At G4 and before merge recheck the MR target, source head, approvals and required pipeline jobs against the reviewed change. Verify recovery access with a second reader before releasing ownership.
+At intake, read the [planning agreement](../context/project-overview.md#delivery-planning). For on-demand work without a source continue the existing track. Otherwise identify the relevant backlog ID, goal, dependencies and any active sprint. Attach stable IDs and the source revision to Planning links in `status.md`. An unassigned candidate needs no runtime folder. Each authorized delivery request still uses its normal workflow and gates.
+
+Apply [project management](../workflows/project-management.md) at intake, replanning, blocker changes, acceptance, merge, release and closure. Send the product manager only the authorized item updates and safe evidence. The plan writer reconciles the latest revision, checks the linked work item and returns the resulting reference. For pending writes log the proposed update, reason, owner and next check. Avoid concurrent edits, post-review changes to a reviewed commit and changes to other sessions’ records. Use a separately reviewed Docs update for later repository changes.
+
+For a read-only report or preview, omit ownership, handoff writes, checkout, commits and publication. Use [report-progress](../skills/report-progress/SKILL.md) for status. Apply the same evidence standard as the completion audit.
+
+### Visual modeling
+
+Apply [design-diagrams](../skills/design-diagrams/SKILL.md) to planning and design. Assign only triggered views. At each applicable checkpoint run [diagram-review](../checklists/diagram-review.md) on the views due, including exclusions. Assign a reader who did not create the diagram to open both previews. Log their result and evidence in `status.md`. Put unresolved readability, syntax or coverage in Outcomes and return the gap before advancing. G4 uses an independent code reviewer to reconcile affected implementation and diagrams.
+
+### Assignment and return
+
+Use this message for a role, including a role you perform in sequence. Fill it from the current step. It launches no additional workflow and creates no extra document.
+
+```text
+Role and scope: <role file>, <work item>, <workflow step and stopping point>
+Outcome: <request or AC IDs>, <observable expected result and exclusions>
+Inputs: <revision or working diff>, <dependencies and source paths or sections>
+Ownership: <allowed files or read only>, <shared resources and sequencing>
+Deliverable: <template and output path or report section>, <required checks>
+Independence: <authors excluded from review or verification, if applicable>
+Return: <outcome, observed result, evidence and revision, changed files, remaining gap and next action>
+Follow AGENTS.md, Working as a role agent. End with QUESTION: or NEEDS APPROVAL: lines when applicable.
+```
+
+Send the relevant sources by path and ID. Load the role's required rules, context and step inputs once per unchanged revision within a session. Reuse a prior reading only when the source and relevant working changes are unchanged. Refresh on a new session, changed decision, changed file or uncertain provenance. A verifier gathers fresh evidence. A summary cannot replace required reading or an independent check.
+
+### Progress and recovery
+
+Use one state per outcome in the status template. State describes the evidence for that row, not authority to pass a gate.
+
+| State | Evidence and next action |
+| --- | --- |
+| Pending | Assigned or queued, with no confirmed start. Identify prerequisites. |
+| Running | Work is underway, confirmed by the executing role or live handle. Recheck on resume. |
+| Partial | A usable subset exists. Name what remains and preserve the working part. |
+| Failed | A check or attempt failed. Record expected versus actual and diagnose the cause. |
+| Blocked | A named dependency, decision or approval prevents the next action. Identify who can unblock it. |
+| Verified | An independent role confirmed the result on the named revision. Check remaining gate and delivery obligations. |
+| Completed | All applicable evidence, independent checks and required gates for this outcome are satisfied. |
+| Deferred | The user explicitly deferred this outcome. Keep the decision and any follow-up visible. |
+
+After each attempt compare new evidence with the last observation. If nothing changed, inspect the failing input or dependency before trying a different authorized approach. Retry only with a reason, such as a corrected input or a confirmed transient failure. Never repeat a write whose result is unknown until its effects are reconciled. If a gate fails twice for the same reason, escalate under the existing rule. Preserve pending work across sessions and continue unrelated work only when the workflow permits it.
+
+### Completion audit
+
+Check the documentation and retention obligations for this phase, including any approved exceptions. Before claiming the requested phase is complete, read its original scope and subsequent decisions. Match each requested deliverable and constraint to a row, actual artifact and appropriately scoped check on the current revision. Reconcile missing rows, failed or skipped checks, open findings, remaining agents, user approvals and applicable gates. Verify the required external result if the scope included an external action. A queued job, proposed command or approval alone proves no delivery. Return unsupported outcomes to their owners. Report phase completion separately from release or work item closure. For a hold or user stop, preserve incomplete states and give the next allowed action.
+
+### Resuming agents
+
+Check each listed agent through its live session or task handle when available. File changes and timestamps alone cannot establish liveness. If running, poll the same handle. A timeout leaves the state unresolved. If finished, failed or no longer present, reconcile its output, partial changes and outstanding checks before assigning unfinished work. If there is no way to establish whether a writer stopped, ask the user before assigning overlapping files. Log the disposition and preserve unrelated changes.
 
 ## Responsibilities
 
-1. **Intake.** Restate the request in one paragraph, choose the workflow and its track, create the work item folder and `status.md`.
-2. **Route.** Give each role the inputs and the output the workflow step names, with their template. Where the step differs from the role file's usual inputs or output, the step wins: say so in the handoff. Run roles that write the same file one after the other.
+1. **Intake.** For an existing item, acquire ownership under the status template before writing and retain its history. For a new item, restate the request in one paragraph, choose the workflow and its track, create the work item folder and `status.md`.
+2. **Route.** Use Assignment and return above. Give each role the inputs and the output the workflow step names, with their template. Where the step differs from the role file's usual inputs or output, the step wins: say so in the handoff. Run roles that write the same file one after the other.
 3. **Check.** When a role hands back, compare its output with that role's "Done when" list. If anything is missing, send it back and name the specific gap.
 4. **Loop back.** Send each Critical, High and Medium finding to the role that owns the code, then back to the reviewer who raised it to verify the fix.
 5. **Escalate** to the user in the cases listed below.
-6. **Close.** When the track's last gate passes, or the user stops the work, record the final state in `status.md`: what shipped, what was deferred, and which risks were accepted.
+6. **Close.** When the workflow reaches its closing step, or the user stops the work, record the final state in `status.md`: what shipped, what was deferred, and which risks were accepted.
 
 ## Escalate to the user when
 
 - requirements are missing, ambiguous or in conflict, and the answer changes what gets built;
 - scope grows beyond `brief.md`;
-- an action is irreversible or outward-facing: pushing, opening or commenting on a pull request, merging, tagging, creating a release, deleting a branch, rewriting git history, deploying, running migrations on a shared database, changing production configuration, rotating secrets, rolling back, deleting or repairing shared data, using production data, publishing, sending messages, or spending money ([request-approval](../skills/request-approval/SKILL.md));
+- an action is irreversible, outward-facing or listed in the [complete approval table](../skills/request-approval/SKILL.md#actions-that-need-approval). Include tracker changes, shared writer transfers, board and sprint changes, and CI settings. Apply the recorded approval scope and expiry rules.
 - a Critical finding is raised;
 - a production incident is declared, or a breach is suspected;
 - the same gate fails twice for the same reason.
@@ -234,7 +301,7 @@ Create it at intake from [work-item-status](../templates/orchestration/work-item
 
 ## Done when
 
-- The track's last role has handed back and its gate has passed, or the user stopped the work.
+- The workflow's required steps and applicable gates are complete, including any post-gate work. Every in-scope outcome has current evidence. Record a user stop or No-go as such and follow any required closeout steps.
 - `status.md` shows the final state, deferred items and accepted risks.
 
 ## Handoff

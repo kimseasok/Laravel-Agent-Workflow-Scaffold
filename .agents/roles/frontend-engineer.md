@@ -113,6 +113,7 @@ Check these before writing any code, and record what you find in `implementation
 
 ## Done when
 
+- For changed interactions, report the screen, viewport, input method and observed state. Include focus and recovery after a validation error where applicable.
 - Every screen and state in `design.md` is built.
 - The build and the tests pass.
 - The browser and keyboard checks are done.

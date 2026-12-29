@@ -7,7 +7,7 @@ roles: [orchestrator, product-manager, business-analyst, software-architect]
 
 # Product discovery
 
-Works out what to build, and why, before anyone designs or builds it. The result is a PRD the user approves, a findings note, and updated product context that later work items start from.
+Works out what to build, and why, before anyone designs or builds it. The user reviews the PRD and findings. Once approved, the PRD and capability map give later work a starting point. Projects that have completed setup also update their product context.
 
 **Use for.**
 
@@ -22,7 +22,10 @@ Works out what to build, and why, before anyone designs or builds it. The result
 ## Route
 
 ```text
-intake → gather what is known → PRD → capability map → feasibility → the user approves → context updated → records merged → next work items proposed
+intake → gather what is known → PRD → capability map → feasibility → user decision
+  revise → revisit the affected steps
+  stop → record the decision and stop
+  approve → preserve documents → update configured context → propose next work → review and merge
 ```
 
 ## Throughout
@@ -30,14 +33,15 @@ intake → gather what is known → PRD → capability map → feasibility → t
 - The orchestrator runs this workflow. It records every handoff, question, decision and approval in `status.md`, and checks each output against the role's "Done when" list and the template's "Checks before handoff".
 - Each role reads its core rule files always, and its area rule files only when the work touches their area ([rules README](../rules/README.md#which-rules-each-role-follows)).
 - Missing or conflicting information becomes a `Q-n`. Nobody fills the gap with a guess: no invented users, numbers or market facts.
-- Nothing in the application is changed. Outside the work item folder, only `.agents/context/` files change, and only after the user's approval.
-- The work item folder and the context updates are committed on the branch `docs/<work-item-id>`, and merge through a pull request when the work closes ([runtime README](../runtime/README.md#where-work-items-live)). Pushing, opening the pull request and merging each need the user's approval, or a standing approval recorded in `status.md`.
+- Leave application code and the user's source material unchanged. Use the selected work item store for drafts. After approval, preserve the approved documents at the agreed destination in step 7. Update only context files that have already been filled in.
+- Approved documents and context updates are committed on the branch `docs/<work-item-id>`, and merge through a pull request when the work closes ([runtime README](../runtime/README.md#where-work-items-live)). Pushing, opening the pull request and merging each need the user's approval, or a standing approval recorded in `status.md`.
 
 ## Steps
 
 ### 1. Intake (orchestrator)
 
 - Restate the idea in one paragraph, and the question discovery must answer.
+- For discovery before setup, apply the Git root, exclusion and approved empty initial commit checks in [initialization step 1](project-initialization.md#1-intake-orchestrator) without creating a Setup item. Enable [Git protection](../scripts/README.md#git-guardphp) before any non-empty commit. Include the reviewed root `.gitignore` in the first non-empty commit if it is still untracked. Keep unrelated changes out.
 - Create the branch `docs/<work-item-id>` (orchestrator.md, Branches), the work item folder and `status.md`, with track Spike.
 
 ### 2. Gather what is known (product-manager)
@@ -78,17 +82,18 @@ The architect does not make those decisions here.
 
 ### 7. Record and propose (orchestrator)
 
-- After the user's approval, product-manager and business-analyst update `.agents/context/project-overview.md`, `product-context.md` and `domain-glossary.md` (`documentation.8`). If the project isn't set up yet, those files are still templates: leave them, and project-initialization uses the approved `brief.md` and `findings.md` instead.
+- Confirm the destination with the user if the documentation index is still a template. Preserve the approved PRD and capability map there with stable references for initialization. Confirm interim recovery, retention and ownership in the selected store before closing a pre-setup item.
+- After the user's approval, product-manager and business-analyst update `.agents/context/project-overview.md`, `product-context.md` and `domain-glossary.md` (`documentation.8`). If the project isn't set up yet, those files are still templates: leave them, and project-initialization uses the durable PRD and capability map instead.
+- For a configured backlog propose [refinement](../prompts/refine-backlog.md) using stable links to the approved outcomes. Before setup retain the capability map for initialization. Never assume sprint commitments.
 - The orchestrator proposes the next work items, for example [project-initialization](project-initialization.md), [architecture-design](architecture-design.md) or one [feature-development](feature-development.md) item per capability. The user chooses which to start.
-- Commit the records, then push, open the pull request and merge it, each with the user's approval.
+- Commit approved documents and context updates. Obtain approval separately to push and open the pull request. Require the [Docs review](small-change.md) on this branch (`git.9`) before asking to merge.
 
 ## Done when
 
 - `brief.md` is approved by the user, or the user stopped the work.
 - `findings.md` lists capabilities, roles, terms, feasibility notes and the decisions still needed.
-- The context files are updated with what the user approved, where the project is set up.
-- The proposed next work items are listed in `status.md`.
-- The records are merged.
+- If the user stopped, `status.md` records that decision. No approval is implied.
+- If the user approved, `status.md` lists the proposed next work items. The approved documents and any updates to configured context are reviewed and merged. Context templates remain untouched until initialization.
 
 ## Related
 

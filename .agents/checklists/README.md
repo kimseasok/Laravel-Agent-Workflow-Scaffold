@@ -4,12 +4,14 @@ This folder holds the lists that roles work through to check work. Each one answ
 
 A checklist doesn't replace the rules. It covers what a reviewer must look at every time, while each rule file's "How to check" section covers the rest.
 
+GitLab projects check issue ownership and sprint membership during planning and trace criteria to the branch and current CI results at review. See [manage-gitlab](../skills/manage-gitlab/SKILL.md).
+
 ## Checklists at a glance
 
 | # | Checklist | Answers | Items | Used in |
 | --- | --- | --- | --- | --- |
-| 1 | [definition-of-ready](definition-of-ready.md) | Is the work item ready to build? Approved scope, testable requirements, complete design, and a task for every AC | 19 | G2 in feature-development; the start of any build |
-| 2 | [definition-of-done](definition-of-done.md) | Is the work item finished? Tested, accepted, reviewed, documented, released and recorded | 19 | Closing a work item on every track that ships code |
+| 1 | [definition-of-ready](definition-of-ready.md) | Is the work item ready to build? Approved scope, testable requirements, complete design, and a task for every AC | 21 | G2 in feature-development; the start of any build |
+| 2 | [definition-of-done](definition-of-done.md) | Is the work item finished? Tested, accepted, reviewed, documented, released and supported by evidence for each outcome | 21 | Closing a work item on every track that ships code |
 | 3 | [architecture-review](architecture-review.md) | Does the change keep the application's structure? Modules, layers, boundaries, ADRs, runtime, module interaction, admin panels | 25 | architecture-design; code review of structural changes and refactors |
 | 4 | [code-review](code-review.md) | The general review: tenant isolation first, then scope, correctness, Laravel specifics, design, async work and integrations, tests, git and conventions. Has a Small change profile | 37 | G4 on every track that changes code; step 3 of the code-review workflow |
 | 5 | [security-review](security-review.md) | Is it secure? Access control, injection, sessions, data, web protections, integrations, infrastructure, accounts and admin panels, tokens and invitations, email, hosts and proxies, production data copies, the supply chain | 51 | G4 when security-reviewer is engaged; step 4 of security-audit |
@@ -20,25 +22,28 @@ A checklist doesn't replace the rules. It covers what a reviewer must look at ev
 | 10 | [accessibility](accessibility.md) | Does the screen meet the recorded accessibility target? | 26 | Design review; frontend-engineer's own check; code review of UI; QA acceptance; qa-audit |
 | 11 | [test-coverage](test-coverage.md) | Do the tests prove the change, and can they be trusted? | 25 | test-engineer before G3; code review of tests; step 3 of qa-audit |
 | 12 | [performance-review](performance-review.md) | Does it stay fast as data and tenants grow? | 19 | Code review of queries, caching and hot paths; design review against budgets |
-| 13 | [documentation-review](documentation-review.md) | Did the docs change with the code, and are they true? | 16 | technical-writer before handing over; code review of doc changes; before G6 |
+| 13 | [documentation-review](documentation-review.md) | Can readers use the updated, accurate documentation? | 22 | technical-writer before handing over; code review of doc changes; before G6 |
 | 14 | [deployment-readiness](deployment-readiness.md) | Can the deploy start safely, and be rolled back? | 23 | Step 5 of release-management (hotfix step 9), before the release's deploys; step 4 of infra-change, for the plan |
 | 15 | [release-readiness](release-readiness.md) | Is the release ready to go to the user for a Go? | 19 | Step 5 of release-management; the readiness section of `release.md` before G6 |
 | 16 | [ai-review](ai-review.md) | Is an AI feature safe: tenant data in prompts and retrieval, injection, untrusted output, tool confirmations, limits, evals? | 22 | ai-engineer's own check; code and security review of AI features; any change to a prompt or model |
 | 17 | [integration-review](integration-review.md) | Are provider clients, webhooks and requests to user-supplied URLs safe and reliable? | 21 | integration-engineer's own check; code and security review of integrations |
 | 18 | [billing-review](billing-review.md) | Are subscriptions, payments and entitlements correct, idempotent and audited? | 20 | The building engineer's own check; code and security review of billing |
 | 19 | [observability-review](observability-review.md) | Will problems with this change be seen, traced to a tenant, and acted on? | 15 | Code review of logging, errors, jobs, tasks and calls; devops-engineer before release; incident follow-up |
+| 20 | [diagram-review](diagram-review.md) | Are the right diagrams present, validated and consistent with the implementation? | 12 | G1, G2 or equivalent design review and affected code review |
+| 21 | [project-planning](project-planning.md) | Can the team act on this plan and verify its results? | 7 | Planning, selection, review and reporting |
 
-Together they hold 452 numbered items, 5 of them retired, and cite every one of the 416 rules at least once.
+Together they hold 481 numbered items, 5 of them retired, and cite every one of the 440 rules at least once.
 
 ## When each checklist runs
 
 | Point in the work | Checklists |
 | --- | --- |
-| Design, up to G2 | definition-of-ready at G2. In design reviews: architecture-review, api-review on an API contract, performance-review against budgets, accessibility on `design.md` |
+| Design, up to G2 | diagram-review for scope, design and independent preview inspection. Run definition-of-ready at G2. In design reviews: architecture-review, api-review on an API contract, performance-review against budgets, accessibility on `design.md` |
 | G3 Build | test-coverage (test-engineer); frontend-review and accessibility (frontend-engineer's own check); ai-review, integration-review, billing-review and observability-review (the building engineer's own check, where the change touches that area) |
 | G4 Review | code-review, starting with item 37 (tenant isolation), plus an area checklist for each area the change touches (see below); security-review and tenant-isolation when security-reviewer is engaged. On the Small change track, code-review's [Small change profile](code-review.md#small-change-profile) instead of the whole list, with no area checklists |
-| G5 Acceptance | accessibility in QA acceptance; UI test cases also point to frontend-review |
+| G5 Acceptance | QA checks for verified Medium fixes or recorded user acceptance. Check accessibility in QA acceptance; UI test cases also point to frontend-review |
 | G6 Release | deployment-readiness and release-readiness; release-readiness item 13 needs documentation-review to pass |
+| Shared planning | project-planning for the current phase |
 | Close | definition-of-done |
 | Audits | security-audit: security-review and tenant-isolation. qa-audit: test-coverage, accessibility and tenant-isolation |
 
@@ -59,6 +64,7 @@ At G4, code-reviewer adds an area checklist for each area the change touches. Th
 | Subscriptions, payments, entitlements or billing webhooks | billing-review |
 | Logging, error handling, jobs, scheduled tasks or queues | observability-review |
 | A sensitive area | security-review, run by security-reviewer: code-reviewer tells the orchestrator |
+| Changed modeled behavior or diagrams | diagram-review |
 
 ## Which checklists each role uses
 
@@ -66,9 +72,9 @@ Taken from each checklist's `used_by` frontmatter.
 
 | Role | Checklists |
 | --- | --- |
-| [orchestrator](../roles/orchestrator.md) | definition-of-ready, definition-of-done |
+| [orchestrator](../roles/orchestrator.md) | definition-of-ready, definition-of-done, diagram-review, project-planning |
 | [software-architect](../roles/software-architect.md) | architecture-review, tenant-isolation, api-review, performance-review |
-| [engineering-planner](../roles/engineering-planner.md) | definition-of-ready |
+| [engineering-planner](../roles/engineering-planner.md) | definition-of-ready, project-planning |
 | [ui-ux-designer](../roles/ui-ux-designer.md) | frontend-review, accessibility |
 | [database-engineer](../roles/database-engineer.md) | architecture-review, database-migration, performance-review |
 | [backend-engineer](../roles/backend-engineer.md) | api-review, performance-review, billing-review, observability-review |
@@ -76,7 +82,7 @@ Taken from each checklist's `used_by` frontmatter.
 | [integration-engineer](../roles/integration-engineer.md) | integration-review, billing-review |
 | [ai-engineer](../roles/ai-engineer.md) | ai-review |
 | [test-engineer](../roles/test-engineer.md) | tenant-isolation, test-coverage |
-| [code-reviewer](../roles/code-reviewer.md) | architecture-review, code-review, tenant-isolation, api-review, database-migration, frontend-review, accessibility, test-coverage, performance-review, documentation-review, ai-review, integration-review, billing-review, observability-review |
+| [code-reviewer](../roles/code-reviewer.md) | architecture-review, code-review, tenant-isolation, api-review, database-migration, frontend-review, accessibility, test-coverage, performance-review, documentation-review, ai-review, integration-review, billing-review, observability-review, diagram-review, project-planning |
 | [security-reviewer](../roles/security-reviewer.md) | security-review, tenant-isolation, api-review, database-migration, ai-review, integration-review, billing-review |
 | [qa-engineer](../roles/qa-engineer.md) | tenant-isolation, frontend-review, accessibility, test-coverage |
 | [devops-engineer](../roles/devops-engineer.md) | architecture-review, database-migration, deployment-readiness, observability-review |
@@ -115,6 +121,7 @@ What a No becomes, and where the line goes:
 | definition-of-done | A gap, sent back to the role that owns it or brought to the user | `status.md` |
 | code-review | `CR-n` | `code-review.md`, with one more line for each area checklist used |
 | architecture-review | `CR-n` in code review, or a finding for the architect in design review | `code-review.md`, or the design's review notes |
+| diagram-review | Planning gap or `CR-n` in review | `status.md` or `code-review.md` |
 | api-review | `CR-n`, or `SEC-n` for security items | The review |
 | database-migration | `CR-n`, or `SEC-n` for personal or Restricted data | The review |
 | performance-review | `CR-n`. A cache key that could serve one tenant's data to another is at least High | The review |
@@ -122,6 +129,7 @@ What a No becomes, and where the line goes:
 | tenant-isolation | `CR-n`, `SEC-n` or `BUG-n`; any cross-tenant path is Critical | The review or report it was run for |
 | frontend-review, accessibility | `CR-n` in review, `BUG-n` in QA. An accessibility failure that blocks a task is High | The review or report, with the screens and browsers tested for accessibility |
 | test-coverage | `CR-n` in review, `BUG-n` or a test gap in an audit | `test-report.md`, the review or `audit-report.md` |
+| project-planning | Return gaps to the planning owner or record a review finding | Planning handoff, review or read-only report |
 | documentation-review | `CR-n` in review, or a gap sent back to technical-writer | `docs.md` or the review |
 | ai-review, integration-review, billing-review | `CR-n`, or `SEC-n` for security items. Tenant data reaching another tenant, secrets sent to a provider, an unconfirmed destructive AI tool, an SSRF path, or card data on our servers is Critical | The review, or `security-review.md` |
 | observability-review | `CR-n`. Secrets or Restricted data in logs are High | The review |
@@ -141,7 +149,7 @@ These are defaults the checklists set. They aren't written down in the rules or 
 
 ## Rule coverage
 
-Every one of the 416 rules is cited by at least one checklist item that isn't retired. A checklist item is the check made on every change; the rule file's "How to check" section says how to check the rule in more depth.
+Every one of the 440 rules is cited by at least one checklist item that isn't retired. A checklist item is the check made on every change; the rule file's "How to check" section says how to check the rule in more depth.
 
 When a rule is added, add an item for it to the checklist of its area in the same change, after the last item.
 

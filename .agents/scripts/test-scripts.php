@@ -207,6 +207,18 @@ test('skill sync removes only stale files recorded in its manifest', function ()
     expect($check['exit'] === 0, $check['output']);
 }, $tests, $failures);
 
+test('diagram arrows are separate from HTML comment validation', function () use ($installed): void {
+    $path = "$installed/.agents/README.md";
+    $original = read($path);
+    file_put_contents($path, "\n```mermaid\nflowchart TD\n    A --> B\n```\n", FILE_APPEND);
+    $valid = runPhp("$installed/.agents/scripts/check-agents.php", [], $installed);
+    file_put_contents($path, "\n<!-- Unclosed comment\n", FILE_APPEND);
+    $invalid = runPhp("$installed/.agents/scripts/check-agents.php", [], $installed);
+    file_put_contents($path, $original);
+    expect($valid['exit'] === 0, $valid['output']);
+    expect($invalid['exit'] === 1 && str_contains($invalid['output'], 'unbalanced HTML comment'), $invalid['output']);
+}, $tests, $failures);
+
 test('checker rejects unknown rule namespaces', function () use ($installed): void {
     $path = "$installed/.agents/README.md";
     $original = read($path);
