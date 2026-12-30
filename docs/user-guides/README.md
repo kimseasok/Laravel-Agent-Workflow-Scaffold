@@ -11,6 +11,8 @@ A merchant needs to prepare a product without accidentally showing it to shopper
 | I already know the product, its users and the first outcome | [04 · Set up the project](04-project-initialization.md) |
 | Someone started work and the session stopped | [12 · Recover the work item](12-resume-and-recovery.md) |
 
+Look for **Documentation impact** in the discovery or feature record. The [planning guide](07-planning-a-feature.md) shows how to follow pending work and the [implementation guide](08-implementing-a-feature.md) shows what to check before approval.
+
 ## Two ways into the same project
 
 This flowchart shows the current [product discovery process](../../.agents/workflows/product-discovery.md) for an unclear product. Take one starting path. Review the brief and findings together. You can request changes or stop at the decision point.

@@ -22,7 +22,7 @@ GitLab projects check issue ownership and sprint membership during planning and 
 | 10 | [accessibility](accessibility.md) | Does the screen meet the recorded accessibility target? | 26 | Design review; frontend-engineer's own check; code review of UI; QA acceptance; qa-audit |
 | 11 | [test-coverage](test-coverage.md) | Do the tests prove the change, and can they be trusted? | 25 | test-engineer before G3; code review of tests; step 3 of qa-audit |
 | 12 | [performance-review](performance-review.md) | Does it stay fast as data and tenants grow? | 19 | Code review of queries, caching and hot paths; design review against budgets |
-| 13 | [documentation-review](documentation-review.md) | Can readers use the updated, accurate documentation? | 22 | technical-writer before handing over; code review of doc changes; before G6 |
+| 13 | [documentation-review](documentation-review.md) | Can readers use the updated, accurate documentation? | 22 | technical-writer before handing over; all features, approved discovery and review of needed docs, before G6 |
 | 14 | [deployment-readiness](deployment-readiness.md) | Can the deploy start safely, and be rolled back? | 23 | Step 5 of release-management (hotfix step 9), before the release's deploys; step 4 of infra-change, for the plan |
 | 15 | [release-readiness](release-readiness.md) | Is the release ready to go to the user for a Go? | 19 | Step 5 of release-management; the readiness section of `release.md` before G6 |
 | 16 | [ai-review](ai-review.md) | Is an AI feature safe: tenant data in prompts and retrieval, injection, untrusted output, tool confirmations, limits, evals? | 22 | ai-engineer's own check; code and security review of AI features; any change to a prompt or model |
@@ -58,7 +58,7 @@ At G4, code-reviewer adds an area checklist for each area the change touches. Th
 | Queries, caching or hot paths | performance-review |
 | Tests | test-coverage |
 | Module structure, layers or dependencies, or a refactor | architecture-review |
-| Docs | documentation-review |
+| Docs changed or required, including all features and approved discovery | documentation-review |
 | A model call, prompt, retrieval or AI tool | ai-review |
 | A provider client, webhook, or request to a user-supplied URL | integration-review |
 | Subscriptions, payments, entitlements or billing webhooks | billing-review |

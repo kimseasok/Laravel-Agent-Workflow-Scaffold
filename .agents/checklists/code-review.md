@@ -118,7 +118,7 @@ Also work through each checklist whose area the change touches:
 | Queries, caching or hot paths | [performance-review.md](performance-review.md) |
 | Tests | [test-coverage.md](test-coverage.md) |
 | Module structure, layers or dependencies, or a refactor | [architecture-review.md](architecture-review.md) |
-| Docs | [documentation-review.md](documentation-review.md) |
+| Docs changed or required, including all features and approved discovery | [documentation-review.md](documentation-review.md) |
 | Changed diagrams or modeled behavior | [diagram-review.md](diagram-review.md) |
 | A model call, prompt, retrieval or AI tool | [ai-review.md](ai-review.md) |
 | A provider client, webhook, or request to a user-supplied URL | [integration-review.md](integration-review.md) |

@@ -18,7 +18,7 @@ The tables between the "generated" markers are built from each file's own frontm
 | [context/](context/README.md) | 12 | The project's facts and decisions, holding all 139 rule decisions |
 | [skills/](skills/README.md) | 19 | Procedures, one `SKILL.md` each |
 | [runtime/](runtime/README.md) | - | Work item folders, created as work starts. Not counted, so that the register doesn't change with every work item |
-| [scripts/](scripts/README.md) | 15 | Scripts that install, check and maintain `.agents/`, run with PHP: build-register.php, check-agents.php, check-writing.php, git-guard.php, gitlab-api.php, gitlab.php, install.php, lib.php, project-plan.php, render-diagrams.php, sync-skills.php, test-scripts.php, test-workflows.php, upgrade.php, validate-diagrams.php |
+| [scripts/](scripts/README.md) | 16 | Scripts that install, check and maintain `.agents/`, run with PHP: build-register.php, check-agents.php, check-docs.php, check-writing.php, git-guard.php, gitlab-api.php, gitlab.php, install.php, lib.php, project-plan.php, render-diagrams.php, sync-skills.php, test-scripts.php, test-workflows.php, upgrade.php, validate-diagrams.php |
 <!-- end generated: totals -->
 
 Each folder also has a `README.md`. At the top level, [README.md](README.md) is the entry point and this file is the register. Outside `.agents/`, [AGENTS.md](../AGENTS.md) at the repository root is what agents read first, and it points them here. [CLAUDE.md](../CLAUDE.md) only imports `AGENTS.md`, for Claude Code.
@@ -157,7 +157,7 @@ Each folder also has a `README.md`. At the top level, [README.md](README.md) is 
 | [definition-of-ready.md](checklists/definition-of-ready.md) | Whether a work item is ready to build | 21 | Gate G2 in feature-development; the start of any build |
 | [deployment-readiness.md](checklists/deployment-readiness.md) | Checks that a deploy can start safely | 23 | release-management, step 5 (hotfix, step 9), before the release's deploys; infra-change, step 4, for the plan |
 | [diagram-review.md](checklists/diagram-review.md) | Checks diagram selection, source validation, cross-view consistency and evidence from the implementation | 12 | Scope and design checkpoints, then independent review of changes affecting modeled behavior |
-| [documentation-review.md](checklists/documentation-review.md) | Checks that documentation changed with the code and is true | 22 | technical-writer before handing over; code review of doc changes; definition-of-done and release readiness |
+| [documentation-review.md](checklists/documentation-review.md) | Checks that documentation changed with the code and is true | 22 | technical-writer before handing over, discovery and feature review, review of documentation changes, definition-of-done and release readiness |
 | [frontend-review.md](checklists/frontend-review.md) | Checks UI changes | 23 | Code review of UI changes; frontend-engineer's own check before handing over |
 | [integration-review.md](checklists/integration-review.md) | Checks a change to an external integration | 21 | integration-engineer's own check before handover; code review of provider clients, webhooks and outbound calls; security review of webhooks, credentials and user-supplied URLs |
 | [observability-review.md](checklists/observability-review.md) | Checks that a change can be seen and supported in production | 15 | Code review of changes to logging, error handling, jobs, scheduled tasks, queues or external calls; devops-engineer's check of new runtime pieces before release; incident follow-up |

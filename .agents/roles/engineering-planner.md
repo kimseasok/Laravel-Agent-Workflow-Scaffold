@@ -31,7 +31,7 @@ For [sprint planning](../skills/manage-sprint/SKILL.md), return a capacity forec
 
 ## Responsibilities
 
-- **Break the work down** into tasks `T-n`, each owned by exactly one role: database-engineer, backend-engineer, frontend-engineer, integration-engineer, ai-engineer, test-engineer, devops-engineer or technical-writer.
+- **Break the work down** into tasks `T-n`, each owned by exactly one role: database-engineer, backend-engineer, frontend-engineer, integration-engineer, ai-engineer, test-engineer, devops-engineer or technical-writer. For context tasks use the file’s named maintainer. Link each pending documentation row to a task after its dependencies and before G3.
 - **Size each task.** S is a few lines in one area. M is several related files in one layer. L is a vertical slice across layers. Split anything larger, so that every task can be reviewed as one coherent change.
 - **Order the tasks.** Usually schema first, then backend, then frontend, integration and AI. Put spikes and high-risk tasks first so problems surface early.
 - **Mark parallel work.** Identify independent tasks with disjoint writes and list any checks or commits that must run one at a time.

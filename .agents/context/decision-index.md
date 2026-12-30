@@ -16,6 +16,7 @@ Use the durable ADR path from documentation-index.md for each entry. Retain the 
 
 - While `status` is `template`, the index is empty and nothing is decided.
 - [project-initialization](../workflows/project-initialization.md) lists any decisions already recorded in the repository, and the ADRs its own step 4 accepts. After that, every accepted ADR is added in the same change that accepts it (`documentation.4`). Set `status` to `draft` when it is filled in, and to `approved` when the user approves it.
+- Keep the durable link alongside the identifier. The identifier alone cannot retrieve the decision without the working record.
 - Refer to an ADR as `<work-item>/ADR-n`, unless [documentation-index.md](documentation-index.md) records a different place and numbering for ADRs.
 - Status is Accepted, Superseded by `<work-item>/ADR-n`, or Deprecated. Never edit an accepted ADR to reverse it; write a new one that supersedes it (`architecture.13`), and update both rows.
 - Update `last_updated` with each change.

@@ -33,6 +33,8 @@ Locate <work-item> under the Runtime policy in .agents/context/repository-map.md
 
 Before you build anything, check out the work item branch, and check the conditions of gate G2 yourself against the files, rather than trusting status.md. If G2 hasn't passed, stop and tell me what is missing.
 
+Recheck Documentation impact from G2. Compare each row with the implementation, update the actual sources and require an independent check-docs.php --feature review before G4. Follow .agents/skills/manage-documentation/SKILL.md.
+
 Then run feature-development from step 6 to the end of step 12.
 
 Run each step with the role the workflow names. Start each role as a separate agent, giving it its file from .agents/roles/, the work item folder and the inputs and output the step names (where the step names none, those its role file lists). If you can't start separate agents, take on one role at a time by reading its file, and record the current role in status.md.
@@ -69,7 +71,7 @@ Stop after the merge in step 12, or when you're waiting for me. When you stop, c
 
 - The code on the work item branch, with `implementation.md` filled in by each owner.
 - `test-plan.md` and `test-report.md`, with every acceptance criterion mapped to a test, and the full suite passing (G3).
-- The updated docs, `docs.md`, the changelog's unreleased section and draft release notes, written before the review so that it covers them.
+- The updated project docs and context, independently checked against the approved scope and committed changes. Expect `docs.md`, the changelog's unreleased section and draft release notes, written before the review so that it covers them.
 - Deployment notes in `implementation.md`: env vars, migrations, data fixes, manual steps and rollback concerns, or "None beyond the standard pipeline". [prepare-release](prepare-release.md) combines them into the release's `deployment.md` and `rollback-plan.md`.
 - `code-review.md` with an Approve verdict on the pushed head commit, with CI green on it (record-only commits after it don't count), and `security-review.md` with no open Critical or High finding. Each fix is verified by the reviewer who raised it (G4).
 - `qa-report.md` passing every acceptance criterion (G5).

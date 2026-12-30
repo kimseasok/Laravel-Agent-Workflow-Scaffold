@@ -14,7 +14,7 @@ Budgets, thresholds, time limits and obligations that the rules refer to but can
 
 - While `status` is `template`, nothing in this file is decided. Agents treat every entry as unknown, and raise a `Q-n` instead of choosing.
 - [project-initialization](../workflows/project-initialization.md) fills this file in. Most entries need the user's decision. Where the code already enforces a value, for example a session lifetime in `config/session.php`, cite the file. Set `status` to `draft` when it is filled in, and to `approved` when the user approves it.
-- Every value has a source: a file and line in the repository, a contract or regulation, an ADR (`<work-item>/ADR-n`), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- Every value has a source: a file and line in the repository, a contract or regulation, a durable ADR link from [decision-index.md](decision-index.md), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
 - A value nobody has decided is `Open: <work-item>/Q-n`. A constraint that doesn't apply is `N/A: <reason>`, for example "N/A: no AI features". Never guess a value. Legal and compliance values in particular come from the user, never from an agent's reading of the law.
 - Where a rule sets a default, the entry says so. The default holds until a different value is recorded here.
 - The Rules column names the rule files that depend on each entry, in `.agents/rules/`.

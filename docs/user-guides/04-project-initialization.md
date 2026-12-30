@@ -15,6 +15,8 @@ Once you approve, step 7 preserves the approved brief and capability map. If the
 | `docs/product/brief.md` | The accepted first outcome, exclusions and assumptions |
 | `docs/product/capabilities.md` | The map of capabilities, their order, constraints and decisions still needed |
 
+Look for **Documentation impact** in `status.md`. Before setup, the scope and capability rows should point to the approved documents. The overview, product and terms rows should explain what initialization will pick up. In a configured project, check the actual context updates or the reason each file still applies.
+
 Ask another reader to open the documents without your local working records. Keep `features.md` intact if you supplied it. The agent leaves unfilled context templates for initialization. Confirm how to recover the discovery records, then finish documentation review and the separately authorized push, pull request and merge. A GitLab pull request is called a merge request (MR).
 
 If there is no remote, report publication as pending and agree on hosting before continuing any step that needs it. Creating a remote requires your approval. A draft on your laptop cannot prove a merge.

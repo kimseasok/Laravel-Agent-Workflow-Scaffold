@@ -38,7 +38,7 @@ A work item is done when it is shipped, proven and recorded, not when the code i
 
 - [ ] **9.** Documentation changed in the same change as the code (`documentation.1`), and [documentation-review.md](documentation-review.md) passes, including current independent reader evidence for changed documents (`documentation.19`).
 - [ ] **10.** A user-facing change has a changelog entry (`documentation.7`).
-- [ ] **11.** `.agents/context/` files are updated where facts changed (`documentation.8`). Accepted ADRs are in `decision-index.md` (`documentation.4`).
+- [ ] **11.** `.agents/context/` files are updated where facts changed (`documentation.8`). Accepted ADRs are in `decision-index.md` (`documentation.4`). For features and approved discovery verify every impact row against the delivered documents, including any post-merge repairs.
 
 ### Release
 

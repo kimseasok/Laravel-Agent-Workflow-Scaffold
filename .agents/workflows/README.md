@@ -52,6 +52,8 @@ incident-management → hotfix (urgent) | bug-fix | database-change (data repair
 security-audit, qa-audit → remediation through hotfix | bug-fix | refactoring
 ```
 
+[Documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact) follows discovery through setup and features through delivery. Each work item retains its own record. Pass durable references between items.
+
 ## Choosing a workflow
 
 | If the request is | Use |

@@ -32,6 +32,11 @@ function read(string $path): string
         exit(2);
     }
 
+    return normalizedDocument($text);
+}
+
+function normalizedDocument(string $text): string
+{
     if (str_starts_with($text, "\xEF\xBB\xBF")) {
         $text = substr($text, 3);
     }
@@ -308,6 +313,30 @@ function storageProblems(string $root, bool $scaffold): array
     return $problems;
 }
 
+/** Concrete file paths in the Location column, relative to the project root. */
+function indexedFiles(string $line): array
+{
+    if (!preg_match('/^\s*\|[^|]*\|([^|]*)\|/', $line, $match)) {
+        return [];
+    }
+    $location = trim($match[1]);
+    if (preg_match('/^(?:<|N\/A\b|Open:|external:)/i', $location)) {
+        return [];
+    }
+    // Normal Markdown links already have their own path and anchor checks.
+    $location = preg_replace('/\[[^\]]*]\([^)]+\)/', '', $location);
+    preg_match_all('/`([^`]+)`/', $location, $spans);
+    $plain = preg_replace('/`[^`]+`/', '', $location);
+    $paths = array_merge($spans[1], preg_grep('/\s/', preg_split('/\s*[,;]\s*/', trim($plain)), PREG_GREP_INVERT));
+    $files = [];
+    foreach ($paths as $path) {
+        if (preg_match('~^(?!//)[^:<>*?`#]+?\.(?:mdx?|markdown|rst|txt|ya?ml|json|html?|pdf|puml|mmd|adoc)(?:#([^\s]+))?$~iD', $path)) {
+            $files[] = '/'.ltrim($path, '/');
+        }
+    }
+    return $files;
+}
+
 /** Validate local Markdown links and reference definitions without fetching external content. */
 function documentProblems(string $root, string $path): array
 {
@@ -315,6 +344,7 @@ function documentProblems(string $root, string $path): array
     $rel = relativePath($root, $path);
     $fence = null;
     $pending = '';
+    $indexLocations = false;
     foreach (explode("\n", read($path)) as $i => $line) {
         if ($fence !== null) {
             if (preg_match('/^\s*'.$fence[0].'{'.strlen($fence).',}\s*$/', $line)) {
@@ -326,6 +356,10 @@ function documentProblems(string $root, string $path): array
             $fence = $match[1];
             continue;
         }
+        if ($rel === '.agents/context/documentation-index.md' && str_starts_with($line, '## ')) {
+            $indexLocations = trim($line) === '## Where documents live';
+        }
+        $indexed = $indexLocations ? indexedFiles($line) : [];
         $line = preg_replace('/(`+).*?\1/', '', $line);
         $line = $pending.$line;
         $pending = '';
@@ -334,7 +368,7 @@ function documentProblems(string $root, string $path): array
             continue;
         }
         preg_match_all('~(?:\]\(\s*|^\s*\[[^\]]+\]:\s*)(<[^>]+>|(?:[^\s()]|\([^()]*\))+)~', $line, $links);
-        foreach ($links[1] as $link) {
+        foreach (array_merge($links[1], $indexed) as $link) {
             $target = trim($link, '<>');
             if (preg_match('~^(?:[a-z][a-z0-9+.-]*:|//)~i', $target) && !str_starts_with(strtolower($target), 'file:')) {
                 continue;

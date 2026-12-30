@@ -44,6 +44,7 @@ intake → PRD → specification ............................... G1 Scope (the u
 ### 1. Intake (orchestrator)
 
 - Restate the request in one paragraph, and confirm it is a Feature.
+- Check the documentation index and prior approved material, including discovery or backlog references. Start [Documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact) in `status.md` as soon as the record exists.
 - Create the branch `feat/<work-item-id>` (orchestrator.md, Branches), the work item folder and `status.md`.
 
 ### 2. PRD (product-manager)
@@ -60,6 +61,8 @@ Fill in `requirements.md` from `.agents/templates/product/feature-specification.
 - business rules (`business-rule.md`).
 
 Before asking the user, business-analyst applies [design-diagrams](../skills/design-diagrams/SKILL.md) to actors and business decisions in `requirements.md`. The orchestrator checks these views or justified exclusions with [diagram-review](../checklists/diagram-review.md) and logs the result.
+
+Show the user the proposed scope, requirements, affected guides and changes to product facts and terms. After G1, preserve approved scope and requirements at their agreed destinations. Record decisions without claiming unbuilt behavior is live.
 
 **Gate G1 Scope. The user approves.** `brief.md` and `requirements.md` are complete, and their open questions are answered.
 
@@ -85,6 +88,7 @@ If the UI changes, ui-ux-designer fills in `design.md` from `.agents/templates/d
 
 - Fill in `tasks.md` from `.agents/templates/engineering/implementation-plan.md`, with one `implementation-task.md` block per task.
 - Name the tasks that change the same files, so that their owners run one after the other.
+- Reconcile Documentation impact in `status.md` with requirements, design and decisions. Preserve accepted ADRs and approved design sources. Assign a task, owner and destination for each remaining update. Include guides, contracts, changelog, operations and affected context. A planning stop must identify exactly what remains pending.
 
 Map modeled paths to tasks and test expectations. The orchestrator runs [diagram-review](../checklists/diagram-review.md) on the design and records the evidence. Resolve missing, stale or unvalidated views before passing G2.
 
@@ -92,6 +96,7 @@ Map modeled paths to tasks and test expectations. The orchestrator runs [diagram
 
 - `architecture.md`, `tasks.md`, and `design.md` if the UI changes, are complete;
 - every AC maps to at least one task;
+- [check-docs.php](../scripts/README.md#check-docsphp) passes with `--plan` and the orchestrator has verified coverage and each pending task. No blocker or missing destination remains.
 - any required threat model is reviewed;
 - every ADR the user decides is decided, and the orchestrator has accepted the rest;
 - `.agents/checklists/definition-of-ready.md` passes.
@@ -104,6 +109,7 @@ Fill in `test-plan.md` from `.agents/templates/qa/test-plan.md`, with `test-case
 
 - Each owner takes their tasks from `tasks.md` in dependency order. Owners may work in parallel on independent tasks with disjoint files. Follow the plan for exclusive access to the Git index and for checks that share mutable test resources. If isolation is uncertain, run those operations one at a time.
 - Owners write tests for their own code, commit on the work item branch, and fill in their section of `implementation.md` from `.agents/templates/engineering/implementation-report.md`. An owner running as a separate agent alongside others returns their section, and the orchestrator adds it.
+- Once the relevant behavior is built, complete each planned documentation task before G3. The writer and context maintainers update the actual files and return evidence to the orchestrator for `status.md` and the task summary. Step 9 verifies the final result after tests.
 - A task that turns out larger than planned, or blocked, goes back to engineering-planner.
 
 ### 8. Automated tests (test-engineer)
@@ -121,11 +127,13 @@ Fill in `test-plan.md` from `.agents/templates/qa/test-plan.md`, with `test-case
 
 These are written on the work item branch before review, so that they are reviewed with the code and merge with it (`documentation.1`).
 
-- technical-writer updates the documentation the change affects, adds the change to the changelog's unreleased section, writes `docs.md` from `.agents/templates/release/docs-report.md`, and drafts the notes with `.agents/templates/release/release-notes.md`.
-- The role that changed a fact recorded in `.agents/context/`, such as a package, a module, a term or an accepted ADR, updates that file here, in the same change (`documentation.8`, [fill-context](../skills/fill-context/SKILL.md)). code-reviewer reviews it with the code.
+- technical-writer reconciles the documentation with the tested behavior, checks the unreleased changelog entry, writes `docs.md` from `.agents/templates/release/docs-report.md`, and drafts the notes with `.agents/templates/release/release-notes.md`.
+- The role that changed a fact recorded in `.agents/context/`, such as a package, a module, a term or an accepted ADR, checks the update and corrects any drift in the same change (`documentation.8`, [fill-context](../skills/fill-context/SKILL.md)). code-reviewer reviews it with the code.
 - devops-engineer, when `tasks.md` or `implementation.md` lists deploy-affecting items (new env vars, migrations, data fixes, queues or scheduled tasks, runtime or service changes): writes the Deployment notes section of `implementation.md` for the change. When nothing is listed, the owning engineer writes "None beyond the standard pipeline" there. release-management step 3 combines the notes of every work item in the release into its one `deployment.md` and `rollback-plan.md`.
 
 Before review, owners follow [manage-documentation](../skills/manage-documentation/SKILL.md) to publish approved knowledge at durable destinations, then update affected model sources and references alongside the implementation.
+
+Compare the actual change with the approved plan and Documentation impact in `status.md`. Add unexpected changes and resolve every pending row. Check user instructions, permissions, API and event contracts, dependencies, module READMEs, operations, the changelog and index locations. Return evidence for unchanged or inapplicable topics. Run [check-docs.php](../scripts/README.md#check-docsphp) with `--feature` on the committed range. Fix failures before review.
 
 ### 10. Review (code-reviewer ∥ security-reviewer)
 
@@ -138,6 +146,7 @@ Before review, owners follow [manage-documentation](../skills/manage-documentati
 
 **Gate G4 Review. The orchestrator checks:**
 
+- the independent reviewer repeated `--feature` for the reviewed range and verified every row, missing updates and exclusions against the code. Record proof in `code-review.md`. Missing or unresolved coverage blocks approval even when no documentation changed.
 - the `code-review.md` verdict is Approve, on the commit now at the head of the branch (record-only commits after it don't count, as `orchestrator.md`'s G4 says);
 - neither review has an open Critical or High finding;
 - every Medium finding is verified, or accepted by the user in `status.md`;
@@ -167,7 +176,7 @@ Follow [release-management](release-management.md). The release may carry other 
 ### 14. Close (orchestrator)
 
 - Record in `status.md` what shipped, what was deferred, and which risks the user accepted.
-- Check `.agents/checklists/definition-of-done.md`, and that the context files were updated in the work item's own pull request where facts changed (step 9, `documentation.8`). A missing update found now is its own Docs change, through [small-change](small-change.md). The close pull request changes only records and `current-release.md` ([runtime README](../runtime/README.md#where-work-items-live)).
+- Check `.agents/checklists/definition-of-done.md`, and that the context files were updated in the work item's own pull request where facts changed (step 9, `documentation.8`). If a missing update is found after merge, keep closure blocked until a linked Docs change through [small-change](small-change.md) repairs it and an independent reviewer verifies the result. The close pull request changes only records and `current-release.md` ([runtime README](../runtime/README.md#where-work-items-live)).
 
 ## Loops and stops
 

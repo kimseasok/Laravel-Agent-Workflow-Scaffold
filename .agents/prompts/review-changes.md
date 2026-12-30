@@ -37,26 +37,28 @@ You are the orchestrator in this repository. Read and follow:
 
 Review these changes: <commit range or pull request>
 
-Work item: <.agents/runtime/<work-item>/, or "none">
+Work item: <work-item> or "none"
 
-If I named no work item, find out whether the changes belong to one: the branch is a work item's branch, or a folder in .agents/runtime/ on that branch is about them. If so, use that work item and don't create another. Otherwise create one with track Spike, as the workflow says; its folder is committed afterwards on a docs/ branch.
+Locate the record using the Runtime policy in .agents/context/repository-map.md. If I named no work item, check the branch and selected store for the existing record. Reuse it. If required evidence is inaccessible, stop and report the gap. Create a Spike only for a standalone review with no existing item. Keep records in the selected store. Only git mode permits committing them after review.
 
-If there is a work item, read its status.md, requirements.md, architecture.md, tasks.md and implementation.md, and any earlier code-review.md. Follow the Active session instructions in .agents/templates/orchestration/work-item-status.md before writing. If another session owns the record and you cannot take over, stop and ask me without changing it. If code-review.md already has findings marked "fixed", this is a re-review: run step 7 for them, then review any new changes.
+Read status.md, earlier reviews and applicable inputs. For discovery check brief.md and findings.md against the approved destinations. For features check requirements.md, architecture.md, tasks.md, implementation.md and docs.md against the actual change. Follow the Active session instructions in .agents/templates/orchestration/work-item-status.md before writing. If another session owns the record and you cannot take over, stop and ask me without changing it. If code-review.md already has findings marked "fixed", this is a re-review: run step 7 for them, then review any new changes.
 
 Start code-reviewer as a separate agent, giving it .agents/roles/code-reviewer.md, the work item folder and the scope above. If you can't start separate agents, take on the code-reviewer role yourself by reading its file. In either case, you must not have written any of the code under review; if you did, stop and tell me.
 
 Also run security-reviewer, with .agents/roles/security-reviewer.md and .agents/checklists/security-review.md, when the work item's track always has a security review (Feature, Infra / CI, and Setup) or the changes touch a sensitive area listed in .agents/roles/orchestrator.md (Tracks): as a separate agent, or yourself once the code review is written.
 
-On the Docs track, the review is by the role that owns the subject, not code-reviewer (.agents/workflows/small-change.md, step 3): take on that role instead, with the same independence rule.
+For Docs reviews, including approved discovery, use an independent subject owner as specified in .agents/workflows/small-change.md step 3. This reviewer takes the place of code-reviewer.
+
+Check for omitted documentation even if no documents changed. For features and approved discovery, independently run the applicable check in .agents/scripts/README.md under check-docs.php. Verify the record, approved sources and every exclusion against the reviewed range before approving.
 
 On a delivery track, once gate G4 passes, the work item's QA acceptance step can run in this session too, as qa-engineer with .agents/roles/qa-engineer.md, for gate G5. Take on one role at a time, each writing its own report, and record each switch of role in status.md.
 
 Ground rules:
 - Record the exact scope first: the base and head commit hashes. On a delivery track, review the pushed head commit, and record whether CI has finished on it and its result; G4 needs it green.
-- Don't edit, format, commit, push or merge anything. Run formatters and linters in check mode only.
+- Write only the authorized review records. Never edit the change under review, commit, push or merge during review. Run formatters and linters in check mode only.
 - Run tests only against the test database the project configures. If you can't confirm that it's separate from any shared database, ask me before running them.
 - Every finding names its location, the rule it breaks with its severity, and a suggested fix. A suspected problem without evidence is a Q-n, not a finding.
-- If the files in .agents/context/ still have status: template, nothing in them is decided. Say so in code-review.md, and record each rule that needs a project decision as a Q-n.
+- Before setup honor the installed Runtime policy. Treat remaining template entries as undecided. Say so in code-review.md, and record each rule that needs a project decision as a Q-n.
 - Posting the verdict on the pull request is outward-facing: post it as one comment, with my approval or under a standing approval recorded in status.md.
 - Bring me any Critical finding at once.
 - Record the review in code-review.md, and every handoff and question in status.md.

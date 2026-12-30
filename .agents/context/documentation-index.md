@@ -14,9 +14,10 @@ Where to find each kind of document, and where a new one goes. technical-writer 
 
 - While `status` is `template`, nothing in this file is decided. Agents treat every entry as unknown, and raise a `Q-n` instead of choosing a location.
 - [project-initialization](../workflows/project-initialization.md) fills this file in, in step 3, from the documents already in the repository and from the user's decisions, and step 8 adds the documents it writes. Set `status` to `draft` when it is filled in, and to `approved` when the user approves it.
-- Every value has a source: a path in the repository, an ADR (`<work-item>/ADR-n`), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- Every value has a source: a path in the repository, a durable ADR link from [decision-index.md](decision-index.md), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
 - A value nobody has decided is `Open: <work-item>/Q-n`. A kind of document the project doesn't keep is `N/A: <reason>`. Never guess a location.
 - The Rules column names the rule files that depend on each entry, in `.agents/rules/`.
+- Use Markdown links for local documents, relative to this index. A plain or backticked file path in Location is relative to the repository root. Use safe references for restricted locations. Check directories, external access and custom entries independently.
 - When a document's location changes, update this file in the same change (`documentation.8`), and update `last_updated`.
 
 ## Decisions

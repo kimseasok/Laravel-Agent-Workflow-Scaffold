@@ -37,6 +37,8 @@ If any file in .agents/context/ still has status: template in its frontmatter, i
 
 Use .agents/skills/design-diagrams/SKILL.md for applicable scope and design views. Record exclusions and local validation results for the G1 and G2 checks. Map modeled paths to tasks without implementing them.
 
+Track Documentation impact in status.md using .agents/skills/manage-documentation/SKILL.md. At G1 show affected sources. At G2 run check-docs.php --plan with the record and hand off pending tasks, owners and destinations.
+
 Run feature-development from step 1 to gate G2, for this request:
 <what the feature should do, and for whom>
 
@@ -77,6 +79,7 @@ Stop when gate G2 passes, or when you're waiting for me. When you stop, tell me:
 - Applicable editable views in the scope and design files, with validation evidence and reasons for exclusions.
 - `tasks.md`, with every acceptance criterion covered by a task, and tasks that change the same files named.
 - The work item branch `feat/<work-item-id>`, created at intake, with the work item folder kept under the selected policy.
+- Documentation impact in `status.md` with the approved sources and an owner, destination and task for each pending update.
 - `status.md` showing G2 passed and [definition-of-ready](../checklists/definition-of-ready.md) passed.
 
 Then run [implement-feature](implement-feature.md) with the work item folder.

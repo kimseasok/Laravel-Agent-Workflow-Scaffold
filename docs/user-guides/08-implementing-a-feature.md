@@ -33,6 +33,8 @@ The prompt covers build, review, acceptance and merge. When the agent can run in
 
 The application code, tests and migrations belong in the Laravel project. [Working records](reference.md#where-files-live) follow the selected storage policy. Use the commands verified in the project's `AGENTS.md`. Framework and package choices determine the actual test commands.
 
+Open the guide named in **Documentation impact**. Can a merchant tell what happens to an old link after the card is hidden? Check the product rules, terminology and changelog too. The reviewer compares each row with the committed change and repeats the [documentation check](../../.agents/scripts/README.md#check-docsphp). If the guide still promises access through the old link, request a correction before G4, even if the command passed.
+
 ## Check a result yourself
 
 Trace **AC-3 → T-3, T-1 and T-2 → automated test → manual check TC-3**. An automated test could publish a synthetic card, save its URL, hide the card, and request the old URL as a shopper. It should also check that the merchant still sees the saved details.

@@ -15,6 +15,7 @@ Records what each engineer built, how it differs from the plan, and how to check
 
 **How to fill it in.**
 
+- Include documentation tasks in Task status. The orchestrator adds the results returned by the writer and context maintainers. Keep the full evidence in Documentation impact.
 - Each owner returns diagram coverage with their task IDs. The designated writer combines these entries in the single Diagram coverage section. For parallel reports the orchestrator assembles the returned text.
 - Copy the header and task table once, then add your role's section from the block below. Replace every `<placeholder>`.
 - Keep every field in your section. If a field does not apply, write "None" and say why.

@@ -47,6 +47,7 @@ intake → gather what is known → PRD → capability map → feasibility → u
 ### 2. Gather what is known (product-manager)
 
 - Read `.agents/context/project-overview.md`, `product-context.md` and `domain-glossary.md`, and any existing code, docs and earlier work items.
+- Ask the orchestrator to start [Documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact) in `status.md`. Identify the owners and durable destinations for scope, capabilities, product facts and terms. Keep drafts in the selected store.
 - List what is known, with its source, and what is not. Each unknown that matters becomes a `Q-n` for the user.
 
 ### 3. PRD (product-manager)
@@ -77,16 +78,17 @@ The architect does not make those decisions here.
 
 ### 6. The user's approval
 
-- The orchestrator presents `brief.md` and `findings.md`, with every open `Q-n`.
+- The orchestrator presents `brief.md` and `findings.md`, proposed document and context changes, and every open `Q-n`.
 - The user approves, asks for changes, or stops the work. Record the decision in `status.md`.
 
 ### 7. Record and propose (orchestrator)
 
 - Confirm the destination with the user if the documentation index is still a template. Preserve the approved PRD and capability map there with stable references for initialization. Confirm interim recovery, retention and ownership in the selected store before closing a pre-setup item.
-- After the user's approval, product-manager and business-analyst update `.agents/context/project-overview.md`, `product-context.md` and `domain-glossary.md` (`documentation.8`). If the project isn't set up yet, those files are still templates: leave them, and project-initialization uses the durable PRD and capability map instead.
+- After approval, product-manager and business-analyst reconcile each changed fact with `.agents/context/project-overview.md`, `product-context.md` and `domain-glossary.md` (`documentation.8`). Record sources and reasons for unchanged files. Before setup leave templates untouched and identify the durable inputs for initialization instead.
+- Update the documentation index for new locations after setup. Complete Documentation impact in `status.md`. Commit approved documents and context updates. Run [check-docs.php](../scripts/README.md#check-docsphp) in `--discovery` mode on the committed change before review. Require independent checks of each row, including template exclusions, in `code-review.md` before Docs approval.
 - For a configured backlog propose [refinement](../prompts/refine-backlog.md) using stable links to the approved outcomes. Before setup retain the capability map for initialization. Never assume sprint commitments.
 - The orchestrator proposes the next work items, for example [project-initialization](project-initialization.md), [architecture-design](architecture-design.md) or one [feature-development](feature-development.md) item per capability. The user chooses which to start.
-- Commit approved documents and context updates. Obtain approval separately to push and open the pull request. Require the [Docs review](small-change.md) on this branch (`git.9`) before asking to merge.
+- Obtain approval separately to push and open the pull request. Require the [Docs review](small-change.md) on this branch (`git.9`) before asking to merge.
 
 ## Done when
 

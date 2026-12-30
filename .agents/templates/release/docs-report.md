@@ -37,6 +37,11 @@ Shows that the documentation matches the code as shipped, for every audience the
 | Operators | Yes / No | <runbooks, env vars, queues, scheduled tasks> |
 | End users | Yes / No | <help pages; in-app copy comes from design.md> |
 
+## Documentation impact check
+
+- <topics compared against the actual change, including surprises and reasons for unchanged or excluded destinations. Return results to the orchestrator for status.md>
+- <revision range and check result when available, remaining blockers and owner>
+
 ## Changed documents
 | File | Audience | Change |
 | --- | --- | --- |
@@ -70,6 +75,7 @@ Shows that the documentation matches the code as shipped, for every audience the
 - Every affected audience's documents are updated, in the same change as the code.
 - Every documented command and example was run, with its result recorded.
 - The changelog entry is drafted, if users or API consumers will notice the change.
+- Required changes cannot be deferred to Known gaps. Confirm that the actual documents and the impact rows agree.
 - Every changed fact in `.agents/context/` is updated (`documentation.8`).
 - New alerts, scheduled tasks and queues have runbooks (`documentation.6`).
 

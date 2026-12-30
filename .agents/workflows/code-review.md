@@ -43,6 +43,7 @@ scope → checks → read the whole change → findings → verdict → fixes by
   - a diff `<base>..<head>`, with the head commit's full hash; or
   - for uncommitted changes, the base commit, `git status` and `git diff` at a stated time, including untracked files, but leaving out `.agents/runtime/`.
 - For changed project documentation, independently try the task or explain the decision using [write-documentation](../skills/write-documentation/SKILL.md). Record reader evidence in `code-review.md` before approval. Report confusing instructions or missing required evidence as at least Medium (`documentation.19`). Recheck changed passages on the new revision.
+- Look for missing changes even if the diff contains no documentation. For discovery and feature delivery independently rerun [check-docs.php](../scripts/README.md#check-docsphp) on the reviewed range. Compare the approved sources, tasks, committed changes and actual destinations with every impact row. Check custom locations, unchanged claims and exclusions. Record the range, result and gaps in `code-review.md`.
 - Verify durable documents and evidence independently of the working folder (`documentation.15` to `documentation.17`). Run `php .agents/scripts/check-agents.php` and inspect custom or restricted locations separately.
 - Read relevant model sources and exclusions separately as evidence, even when excluded from the code diff or stored outside Git. Record the source path, section and digest alongside the reviewed code revision. If a later records-only change alters the source, meaning or applicability, independently repeat the affected diagram checks before relying on them. Reopen affected decisions if behavior changes. This does not require full G4 on a records-only pull request.
 - On a delivery track, record whether CI has finished on the head commit, and its result. G4 needs it green on the commit that was reviewed.
@@ -72,7 +73,7 @@ Read every changed line, and the code around it. Check the change:
 | Queries, caching or hot paths | `.agents/checklists/performance-review.md` |
 | Tests | `.agents/checklists/test-coverage.md` |
 | Module structure, layers or dependencies, or a refactor | `.agents/checklists/architecture-review.md` |
-| Docs | `.agents/checklists/documentation-review.md` |
+| Docs changed or required, including all features and approved discovery | `.agents/checklists/documentation-review.md` |
 | Changed diagrams or modeled behavior | [diagram-review](../checklists/diagram-review.md), including implementation drift |
 | A model call, prompt, retrieval or AI tool | `.agents/checklists/ai-review.md` |
 | A provider client, webhook, or request to a user-supplied URL | `.agents/checklists/integration-review.md` |
@@ -95,7 +96,7 @@ If the change touches a sensitive area and security-reviewer isn't involved yet,
 
 ### 5. Verdict (code-reviewer)
 
-Require reader evidence for changed documentation before approval. Once required checks are complete, request changes while any Critical or High finding is open, or any Medium finding is open and not accepted by the user. Otherwise Approve. Low findings may stay open. The verdict names the commit it applies to; a new commit needs the re-review in step 7, unless it is a record-only commit (`orchestrator.md`, G4).
+Require complete documentation coverage and reader evidence for changed documentation before approval. A failed impact check, unresolved row or missing update prevents approval. Once required checks are complete, request changes while any Critical or High finding is open, or any Medium finding is open and not accepted by the user. Otherwise Approve. Low findings may stay open. The verdict names the commit it applies to; a new commit needs the re-review in step 7, unless it is a record-only commit (`orchestrator.md`, G4).
 
 ### 6. Fixes (owning engineers)
 

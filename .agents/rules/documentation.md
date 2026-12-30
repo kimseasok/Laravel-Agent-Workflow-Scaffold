@@ -54,8 +54,11 @@ What must be documented, where it lives, and how it is kept true.
 
   | When this changes | Update |
   | --- | --- |
+  | Approved scope, users or product behavior | `project-overview.md`, `product-context.md` |
+  | A shared UI pattern or design token | `design-system.md` |
+  | An architectural structure | `architecture-context.md` |
   | A package, version, driver or tool | `technology-stack.md` |
-  | A module or a module dependency | `domain-map.md` |
+  | A module or a module dependency | `domain-map.md`, `repository-map.md` and `decision-index.md` where affected |
   | A domain term | `domain-glossary.md` |
   | The directory structure | `repository-map.md` |
   | An architectural decision | `decision-index.md` |
@@ -73,7 +76,7 @@ What must be documented, where it lives, and how it is kept true.
 
 ### Discovery and preservation
 
-- **documentation.15** Before planning or changing a project, read the documentation index and affected existing sources. Identify the authoritative document, owner and intended readers. Resolve conflicting sources before relying on them. Record the paths checked, any gaps and planned updates or a reason no change is needed.
+- **documentation.15** Before planning or changing a project, read the documentation index and affected existing sources. Identify the authoritative document, owner and intended readers. Resolve conflicting sources before relying on them. Record the paths checked, any gaps and planned updates or a reason no change is needed. For product discovery and feature work the orchestrator MUST maintain the [documentation impact table](../skills/manage-documentation/SKILL.md#track-documentation-impact) from intake through handoff. Check it at G2 and against the committed change at review. Before approval an independent reviewer MUST verify coverage, updates and exclusions even when the diff contains no documentation. An omitted document, unresolved row or failed check blocks G4.
 - **documentation.16** Preserve approved product scope, requirements, decisions, contracts, design and diagram sources, operational guidance and release outcomes in the project's durable locations. Update the canonical source in place. Keep sensitive material in approved restricted storage. Permanent documentation and context MUST resolve without a work item folder, personal path or temporary preview. A work item ID can identify provenance but cannot be the only way to retrieve the information.
 - **documentation.17** Before closure on every track, an independent reviewer MUST verify the durable references, access and required audit evidence under the retention policy in `repository-map.md`. Record the checks and unresolved gaps. Block closure or cleanup on missing proof. Never auto-delete records or discard active, held or unpreserved evidence. Archiving and deletion are separate actions subject to user approval.
 

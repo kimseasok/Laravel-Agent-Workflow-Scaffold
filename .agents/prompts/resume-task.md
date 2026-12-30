@@ -48,6 +48,7 @@ Before you continue:
 4. Check the recorded state against the evidence, rather than trusting status.md:
    - compare Outcomes with the original request, amendments and current evidence. For older records, reconstruct missing rows from the request and decisions. Recheck any older Met state against the completion audit before converting it to Completed. Flag any uncertainty;
    - the branch and commits it names exist;
+   - for discovery and features reconcile Documentation impact with the approved sources, tasks and current diff. Recover missing rows from evidence. Recheck the last applicable phase using .agents/skills/manage-documentation/SKILL.md. Keep pending tasks and stop on unresolved gaps.
    - the files it says were written exist, and meet the "Done when" list of the role that wrote them;
    - the conditions of the last gate it says passed still hold, including the full test suite if G3 or a later gate passed;
    - findings and bugs marked "fixed" or "verified" have the evidence the workflow requires.

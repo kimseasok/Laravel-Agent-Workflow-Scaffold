@@ -2,7 +2,7 @@
 name: documentation-review
 description: Checks that documentation changed with the code and is true - setup README, module READMEs, ADR index, API docs, runbooks, changelog, agent context, event contracts, verified commands and examples, plain writing, one source of truth, and no secrets or personal data.
 used_by: [technical-writer, code-reviewer, release-manager]
-used_in: technical-writer before handing over; code review of doc changes; definition-of-done and release readiness
+used_in: technical-writer before handing over, discovery and feature review, review of documentation changes, definition-of-done and release readiness
 ---
 
 # Documentation review
@@ -12,7 +12,7 @@ Checks that every audience's documentation matches the code as shipped. technica
 **When to use.**
 
 - Any change to setup, env vars, commands, APIs, events, permissions or user-facing behaviour.
-- The Docs track.
+- The Docs track, approved discovery and every feature, including a change that omitted its documentation.
 
 **How to use.**
 
@@ -51,7 +51,7 @@ Checks that every audience's documentation matches the code as shipped. technica
 
 - [ ] **16.** No secrets, real credentials or real personal data, in text, screenshots or examples (`documentation.14`).
 
-- [ ] **17.** The recorded source inventory and scope cover affected readers, and conflicting claims were resolved (`documentation.15`).
+- [ ] **17.** The source inventory covers affected readers and conflicting claims were resolved (`documentation.15`). For discovery or a feature compare [Documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact) with scope, tasks and the actual diff. Verify each destination and reason, including missing changes. At review repeat the check on the reviewed commits. Missing proof, Pending or Blocked prevents approval.
 - [ ] **18.** Approved knowledge, diagram sources, safe evidence references and indexes resolve without working records or temporary previews (`documentation.16`).
 - [ ] **19.** Before closure an independent reviewer verified access, recovery, retention and holds. Record outstanding obligations at intermediate stops (`documentation.17`).
 

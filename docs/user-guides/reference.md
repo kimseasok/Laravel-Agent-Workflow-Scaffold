@@ -61,9 +61,9 @@ A gate is a checkpoint where work pauses until the evidence supports the next st
 | Feature gate | Who checks or decides | What to look for |
 | --- | --- | --- |
 | G1 · Scope | You | Agreed boundaries, requirements and resolved questions |
-| G2 · Design | Orchestrator | Reviewed design, diagrams and a task for every criterion |
+| G2 · Design | Orchestrator | Reviewed design, diagrams, a task for each criterion and owners for pending documentation |
 | G3 · Build | Orchestrator | Completed tasks, passing full suite and a test for each criterion |
-| G4 · Review | Orchestrator | Independent reviews, resolved findings and passing continuous integration (CI) on the reviewed revision |
+| G4 · Review | Orchestrator | Independent reviews of code and documentation impact, resolved findings and passing continuous integration (CI) on the reviewed revision |
 | G5 · Acceptance | Orchestrator | Independent quality assurance (QA) evidence for every criterion |
 | G6 · Release | You | A recorded Go decision with the specific actions it authorizes |
 

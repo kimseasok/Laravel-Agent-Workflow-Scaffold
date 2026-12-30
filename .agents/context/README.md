@@ -78,19 +78,21 @@ Read the files for your role, not all of them. Read another file when a rule you
 
 When a fact changes, the same change updates its file (`documentation.8`), and [definition-of-done](../checklists/definition-of-done.md) checks it at close.
 
-| When this changes | Update | Usually done in |
-| --- | --- | --- |
-| Product scope, users or plans | `project-overview.md`, `product-context.md` | product-discovery, step 7 |
-| A package, version, driver or tool | `technology-stack.md` | The work item that changes it; architecture-design, step 7 |
-| A structural decision | `architecture-context.md`, `decision-index.md` | architecture-design, step 7 |
-| A module, or a dependency between modules | `domain-map.md`, `repository-map.md`, `decision-index.md` | module-development, step 7; architecture-design, step 7 |
-| A domain term | `domain-glossary.md` | product-discovery, step 7; module-development, step 7 |
-| The directory structure | `repository-map.md` | The work item that changes it |
-| Personal data stored | `known-constraints.md`, Personal data inventory | database-change |
-| A constraint, budget or obligation | `known-constraints.md` | The work item that learns of it, with your decision |
-| A document's location | `documentation-index.md` | technical-writer, in the work item that moves it |
-| A layout, shared component, UI pattern, token group or voice guideline | `design-system.md` | The work item that adds it: ui-ux-designer lists it in `design.md`, and frontend-engineer records it once built |
-| A release | `current-release.md` | release-management, step 9 |
+| When this changes | Update | Impact topic | Usually done in |
+| --- | --- | --- | --- |
+| Product scope, users or plans | `project-overview.md`, `product-context.md` | `overview`, `product` | product-discovery, step 7 |
+| A package, version, driver or tool | `technology-stack.md` | `stack` | The work item that changes it; architecture-design, step 7 |
+| A structural decision | `architecture-context.md`, `decision-index.md` | `architecture`, `decisions` | architecture-design, step 7 |
+| A module, or a dependency between modules | `domain-map.md`, `repository-map.md`, `decision-index.md` | `domain`, `layout`, `decisions` | module-development, step 7; architecture-design, step 7 |
+| A domain term | `domain-glossary.md` | `terms` | product-discovery, step 7; module-development, step 7 |
+| The directory structure | `repository-map.md` | `layout` | The work item that changes it |
+| Personal data stored | `known-constraints.md`, Personal data inventory | `constraints` | database-change |
+| A constraint, budget or obligation | `known-constraints.md` | `constraints` | The work item that learns of it, with your decision |
+| A document's location | `documentation-index.md` | `index` | technical-writer, in the work item that moves it |
+| A layout, shared component, UI pattern, token group or voice guideline | `design-system.md` | `ui` | The work item that adds it: ui-ux-designer lists it in `design.md`, and frontend-engineer records it once built |
+| A release | `current-release.md` | `release` | release-management, step 9 |
+
+Use these topic names in [Documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact). Recheck scope, product rules and terminology during feature planning and review, even when discovery already settled them. Only edit affected facts. Give the source and update `last_updated` for each changed file.
 
 ## Reusing the templates
 

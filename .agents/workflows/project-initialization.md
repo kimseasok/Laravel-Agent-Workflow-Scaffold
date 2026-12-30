@@ -77,6 +77,7 @@ intake → survey → context draft → the user's decisions, in two rounds ....
 ### 3. Context draft (software-architect, product-manager, technical-writer)
 
 - **Reads:** the survey, the user's answers, and the durable approved PRD and capability map if [product-discovery](product-discovery.md) was done.
+- Reconcile the approved scope, actors, capabilities and terms with `project-overview.md`, `product-context.md` and `domain-glossary.md`. Cite durable sources. Record how setup resolved the discovery handoff in the setup record. Confirm coverage and index locations at setup review.
 - **Writes:** every file in `.agents/context/`, following [fill-context](../skills/fill-context/SKILL.md). Each file is a template (`status: template`): fill it in place, keeping its sections and columns, and set its `status` to `draft`.
 
 Each file is drafted by the role below. Where its usual maintainer (`maintained_by`) isn't part of this workflow, another role drafts it, and its maintainer takes it over afterwards.

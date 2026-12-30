@@ -97,6 +97,8 @@ to pick up any stopped session:        resume-task
 
 Every prompt ends by naming the prompt to run next.
 
+Discovery, planning, implementation and resumption share [Documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact). Inspect the durable destinations and pending tasks at each stop. Independent reviewers check for missing changes before approval.
+
 ## Choosing a prompt
 
 | If you want to | Use |

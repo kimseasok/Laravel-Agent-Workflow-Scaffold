@@ -14,7 +14,7 @@ The words this product uses, and what each one means. Names in code follow these
 
 - While `status` is `template`, nothing in this file is decided. Agents treat every entry as unknown, and raise a `Q-n` instead of choosing a term.
 - [project-initialization](../workflows/project-initialization.md) fills this file in from the code and the approved PRD. [product-discovery](../workflows/product-discovery.md) and [module-development](../workflows/module-development.md) add terms. Set `status` to `draft` when it is filled in, and to `approved` when the user approves it.
-- Every entry has a source: a file in the repository, a work item (`<work-item>/requirements.md`), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- Every entry has a source: a file in the repository, the canonical approved requirements and section, or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
 - A term nobody has defined is `Open: <work-item>/Q-n`. Never guess a meaning.
 - When a term changes, update this file in the same change (`documentation.8`), and update `last_updated`.
 

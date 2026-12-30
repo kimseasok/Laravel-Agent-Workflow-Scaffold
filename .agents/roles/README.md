@@ -66,7 +66,7 @@ Code, migrations, tests and documentation go into the Laravel project itself, no
 
 ## Shared conventions
 
-Every author applies [write-documentation](../skills/write-documentation/SKILL.md) to changed project documents. A different reader tests the result before approval.
+Every author applies [write-documentation](../skills/write-documentation/SKILL.md) to changed project documents. A different reader tests the result before approval. For discovery and features owners report [documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact) to the orchestrator at each handoff. The independent reviewer checks for omitted updates too.
 
 These are defined once, in [orchestrator.md](orchestrator.md); every role uses them.
 

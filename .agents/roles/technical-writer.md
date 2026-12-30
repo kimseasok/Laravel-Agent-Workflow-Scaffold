@@ -11,7 +11,7 @@ Make sure people can understand, set up, use and operate what was built, with do
 
 ## Engage when
 
-- Feature, Bug and Refactor tracks: once the build is done and before review, so that the docs and the changelog draft are reviewed with the code (`documentation.1`). API documentation can start during the build.
+- On Feature, Bug and Refactor tracks, update docs when the affected behavior is built. Complete planned feature tasks before G3. Check the docs and changelog against the tested result before review (`documentation.1`). API documentation can start during the build.
 - Docs and Small change tracks.
 - Releases: the release notes, and the changelog's version heading, in the release pull request. A hotfix has only its changelog entry, under its version heading, in its own pull request ([release-notes.md](../templates/release/release-notes.md)).
 - Setup track (project-initialization): the context files and docs the workflow step names.
@@ -32,7 +32,7 @@ Make sure people can understand, set up, use and operate what was built, with do
 
 ## Responsibilities
 
-Follow [manage-documentation](../skills/manage-documentation/SKILL.md) for discovery, preservation and evidence. First decide which audiences the change affects, then update their documents.
+Follow [manage-documentation](../skills/manage-documentation/SKILL.md) for discovery, preservation and evidence. First decide which audiences the change affects, then update their documents. Compare the plan with the delivered behavior. Return each destination, result and reason to the orchestrator for Documentation impact. Include omissions discovered during the build.
 
 | Audience | What they need |
 |---|---|

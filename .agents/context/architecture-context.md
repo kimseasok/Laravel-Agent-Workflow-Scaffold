@@ -14,7 +14,7 @@ How this application is structured, and the conventions every change follows. Th
 
 - While `status` is `template`, nothing in this file is decided. Agents treat every entry as unknown, and raise a `Q-n` instead of choosing.
 - [project-initialization](../workflows/project-initialization.md) fills this file in from the code, and from the user's decisions. Decisions that need options compared go through [architecture-design](../workflows/architecture-design.md). Set `status` to `draft` when it is filled in, and to `approved` when the user approves it.
-- Every value has a source: a file and line in the repository, an ADR (`<work-item>/ADR-n`), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- Every value has a source: a file and line in the repository, a durable ADR link from [decision-index.md](decision-index.md), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
 - A value nobody has decided is `Open: <work-item>/Q-n`. A choice that doesn't apply is `N/A: <reason>`, for example "N/A: no Filament". Never guess a value.
 - Where a rule sets a default, the entry says so. The default holds until a different value is recorded here.
 - The Rules column names the rule files that depend on each entry, in `.agents/rules/`.

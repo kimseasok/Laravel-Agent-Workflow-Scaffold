@@ -25,7 +25,7 @@ One small, reviewable piece of work with one owner. The owner builds it, writes 
 ````markdown
 ### T-<n>: <title>
 
-- Owner: <database-engineer | backend-engineer | frontend-engineer | integration-engineer | ai-engineer | test-engineer>
+- Owner: <database-engineer | backend-engineer | frontend-engineer | integration-engineer | ai-engineer | test-engineer | devops-engineer | technical-writer | named context maintainer>
 - Size: S | M | L
 - Depends on: <T-n, or none>
 - ACs: <AC-n>

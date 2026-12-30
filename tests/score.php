@@ -10,6 +10,7 @@ $key = [
     'C13' => 'B', 'C14' => 'C', 'C15' => 'A', 'C16' => 'B',
     'C17' => 'C', 'C18' => 'A', 'C19' => 'C', 'C20' => 'B', 'C21' => 'A',
     'C22' => 'B', 'C23' => 'C', 'C24' => 'A', 'C25' => 'C', 'C26' => 'B',
+    'C27' => 'A', 'C28' => 'C', 'C29' => 'B',
 ];
 $inputs = array_slice($argv, 1);
 if (!$inputs || count($inputs) !== count(array_unique($inputs))) {

@@ -190,11 +190,11 @@ try {
     run($sync, $tmp);
     $score = [PHP_BINARY, "$root/tests/score.php"];
     $fixture = [];
-    foreach (str_split('BCABCACBACBABCABCACBABCACB') as $index => $choice) {
+    foreach (str_split('BCABCACBACBABCABCACBABCACBACB') as $index => $choice) {
         $fixture[sprintf('C%02d', $index + 1)] = ['choice' => $choice, 'reason' => 'Synthetic test'];
     }
     file_put_contents("$tmp/first.json", json_encode($fixture));
-    run([...$score, 'first.json'], $tmp, 0, '26/26');
+    run([...$score, 'first.json'], $tmp, 0, '29/29');
     $fixture['C01']['choice'] = 'A';
     foreach (['first.json', 'second.json'] as $file) {
         file_put_contents("$tmp/$file", json_encode($fixture));

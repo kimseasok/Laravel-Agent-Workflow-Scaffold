@@ -52,6 +52,10 @@ Breaks the technical design into small tasks, each with one owner, so the build 
 ## Diagram coverage
 <Map applicable view sections and important paths to AC or decision, task owner, task ID and expected test or manual check. If none apply, cite the exclusion.>
 
+## Documentation tasks
+
+- <impact topic and destination → task ID, owner and completion check for each pending change. For a finished update, cite the durable source>
+
 ## Deploy-affecting items
 | Item | Task | Notes for devops-engineer and release-manager |
 | --- | --- | --- |

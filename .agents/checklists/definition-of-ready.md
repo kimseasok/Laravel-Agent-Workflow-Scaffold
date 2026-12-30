@@ -49,7 +49,7 @@ Work starts only when the builders will not have to guess. The orchestrator runs
 - [ ] **19.** The branch name follows `git.1`.
 - [ ] **20.** Applicable scope and design views passed [diagram-review](diagram-review.md), or their exclusions have specific reasons. Planned checks cover modeled behavior (`visual-modeling.6`).
 
-- [ ] **21.** The team checked relevant project sources, identified the owner and destination for each planned documentation change and resolved blocking conflicts (`documentation.15`).
+- [ ] **21.** The team checked relevant project sources, identified the owner and destination for each planned documentation change and resolved blocking conflicts (`documentation.15`). For features verify the [impact table](../skills/manage-documentation/SKILL.md#track-documentation-impact), `--plan` result and task for each pending destination.
 
 ## Related
 

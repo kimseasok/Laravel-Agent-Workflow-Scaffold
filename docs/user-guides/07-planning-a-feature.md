@@ -63,4 +63,6 @@ At **G2**, the orchestrating agent checks the technical design in `architecture.
 
 Each task should name its dependencies and completion checks. Trace AC-3 from the hide control (T-3) through the state change (T-1) to both public reads (T-2). If the plan covers only the list, send it back for the old-link check. An invisible button alone cannot establish AC-4.
 
+Check **Documentation impact** in `status.md` alongside the plan. For example, if hiding a card changes the merchant guide, expect a row naming the guide, the writer and the task that will update it. A pending update can pass G2 when it has a destination, owner and task. An unanswered question about where the guide belongs blocks that handoff.
+
 **Stop here for planning only.** The handoff should show the ID, last verified gate, unresolved questions and next prompt. If G2 is pending, [resume the plan](12-resume-and-recovery.md). Once G2 passes and you want the work built, [start implementation](08-implementing-a-feature.md).

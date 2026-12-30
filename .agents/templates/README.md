@@ -12,7 +12,7 @@ Use the optional GitLab issue and merge request assets alongside the work item s
 
 | Template | Produces | Filled in by | Use when |
 | --- | --- | --- | --- |
-| [work-item-status](orchestration/work-item-status.md) | `status.md` | orchestrator, alone. Other roles return their entries in their reports | Every work item, from intake. The header (Scope, Step, Next, Waiting for user, Active session), question and assumption statuses, outcome states, evidence and gates are updated in place; Decisions, Checklist results, Timeline and Log are append-only |
+| [work-item-status](orchestration/work-item-status.md) | `status.md` | orchestrator, alone. Other roles return their entries in their reports | Every work item, from intake. The header (Scope, Step, Next, Waiting for user, Active session), question and assumption statuses, outcome states, Documentation impact, evidence and gates are updated in place; Decisions, Checklist results, Timeline and Log are append-only |
 | [spike-findings](orchestration/spike-findings.md) | `findings.md` | business-analyst, software-architect: the role leading the Spike | Product discovery, and any Spike with no other output document |
 
 ### Product

@@ -14,7 +14,7 @@ The application's modules and how they relate. A class, table, route or resource
 
 - While `status` is `template`, nothing in this file is decided. Agents treat every entry as unknown, and raise a `Q-n` instead of choosing.
 - [project-initialization](../workflows/project-initialization.md) fills this file in from the code, and from the user's decisions. Set `status` to `draft` when it is filled in, and to `approved` when the user approves it.
-- Every entry has a source: a file in the repository, an ADR (`<work-item>/ADR-n`), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- Every entry has a source: a file in the repository, a durable ADR link from [decision-index.md](decision-index.md), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
 - A value nobody has decided is `Open: <work-item>/Q-n`. Never guess.
 - Adding, splitting, merging or renaming a module, or adding a dependency between modules, needs an ADR (`domain-boundaries.13`). Update this file in the same change (`documentation.8`), and update `last_updated`.
 
@@ -33,7 +33,7 @@ Every dependency between modules is listed here, and they form no cycle (`domain
 
 | From module | Depends on | What it uses | ADR | Source |
 | --- | --- | --- | --- | --- |
-| <module> | <module> | <public actions, queries or events> | <`<work-item>/ADR-n`> | <source> |
+| <module> | <module> | <public actions, queries or events> | <ADR ID and durable link> | <source> |
 
 ## Events between modules
 
@@ -41,7 +41,7 @@ Each event that another module consumes is a contract, documented with [event-co
 
 | Event | Published by | Consumed by | Contract | Source |
 | --- | --- | --- | --- | --- |
-| <EventName> | <module> | <modules> | <`<work-item>/event-contract-<EventName>.md`> | <source> |
+| <EventName> | <module> | <modules> | <durable link to the approved event contract> | <source> |
 
 ## Models: central or tenant-owned
 

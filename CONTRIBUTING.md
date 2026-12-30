@@ -54,6 +54,7 @@ php .agents/scripts/test-workflows.php
 php .agents/scripts/check-agents.php
 php .agents/scripts/build-register.php --check
 php tests/scaffold.php
+php tests/documentation.php
 php tests/planning.php
 php tests/gitlab.php
 php tests/guides.php

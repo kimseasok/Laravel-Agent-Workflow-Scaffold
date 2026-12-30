@@ -18,7 +18,7 @@ Records what code-reviewer read, ran and found, and the verdict that gate G4 dep
 - Copy the block below into the file named in **Save as**, and replace every `<placeholder>`.
 - Keep every heading. If a section does not apply, write "None" and say why.
 - Follow [code-review](../../workflows/code-review.md) for the steps, and [record-finding](../../skills/record-finding/SKILL.md) for each finding.
-- Record what was reviewed exactly, so that someone else can check the same thing: a commit range ending in the head commit's full hash, or for uncommitted work the base commit and the time. Leave `.agents/runtime/` out of the scope.
+- Record the full base and head hashes. For uncommitted changes record the base commit and review time. Exclude working records from the code diff. Read the applicable review evidence separately in the selected store.
 - On a delivery track, record CI's result on the head commit. G4 needs an Approve on the commit at the head of the branch, with CI green on it: a new commit needs a re-review, unless it is a record-only commit (`orchestrator.md`, G4).
 - Record each check with the exact command and its result. A check that wasn't run says why.
 - A finding takes its severity from the rule it breaks. Use the full block from [audit-finding](audit-finding.md) when a row isn't enough.
@@ -33,8 +33,8 @@ Records what code-reviewer read, ran and found, and the verdict that gate G4 dep
 - Work item: <YYYYMMDD-slug>
 - Reviewed: <base>..<head commit, full hash> | uncommitted changes on <base commit> at <time>, including untracked files, leaving out .agents/runtime/
 - CI on the head commit: <passed | failed | not finished | no CI>, <run ID or link>
-- Inputs read: <requirements.md, architecture.md, tasks.md, implementation.md, or "none: review requested on its own">
-- Checklist profile: <full | Small change profile>
+- Inputs read: <applicable sources and records, including brief.md and findings.md for discovery or requirements.md, architecture.md, tasks.md, implementation.md and docs.md for features>
+- Checklist profile: <full | Small change profile | Docs review>
 - Verdict: <Approve | Changes requested>, on <head commit, full hash>
 
 ## Checks run
@@ -48,6 +48,11 @@ Records what code-reviewer read, ran and found, and the verdict that gate G4 dep
 ## Checklists
 - code-review: <a> yes, <b> N/A (items and reasons), <c> no (finding IDs)
 - <area checklist>: <result line>
+
+## Documentation impact review
+
+- <reviewed base and head, independent reviewer, check result and evidence for affected or missing sources, including custom paths and unchanged or excluded topics>
+- <evidence of fixes and rechecks, or blockers. Missing required coverage prevents approval>
 
 ## Independent reader check
 | Document and revision | Reviewer and audience | Task or question | Observed outcome and failure path or limits | Findings and retest |

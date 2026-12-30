@@ -32,6 +32,8 @@ You are the orchestrator in this repository. Read and follow:
 - for each role you take on yourself, its core rule files always, and its area rule files only when the work touches their area, as .agents/rules/README.md lists them under "Which rules each role follows". A role you start as a separate agent reads its own.
 - the files .agents/context/README.md lists for each role you take on yourself, if they are filled in
 
+Track Documentation impact using .agents/skills/manage-documentation/SKILL.md. After approval preserve the PRD and capability map, update configured context or hand untouched templates to initialization. Require the --discovery check and independent Docs review.
+
 Run product-discovery from step 1, for this idea:
 <the idea, in a few sentences>
 
@@ -75,7 +77,7 @@ When you stop, tell me: the work item folder, the step reached, the questions wa
 - `brief.md`: the PRD, with the problem, users, goals, metrics and risks.
 - A capability map from business-analyst, and a feasibility note from software-architect.
 - `findings.md`: what discovery found, and what it couldn't settle.
-- After your approval, in a project that is set up: updated `project-overview.md`, `product-context.md` and `domain-glossary.md` in `.agents/context/`. In a project that isn't, these stay templates, and [initialize-project](initialize-project.md) drafts them from the PRD.
+- After approval, Documentation impact in `status.md` shows which facts changed in `project-overview.md`, `product-context.md` and `domain-glossary.md` and why others remain accurate. Before setup, these stay templates for [initialize-project](initialize-project.md).
 - The approved PRD and context updates, merged through a pull request on `docs/<work-item-id>`.
 - A list of proposed next work items. Each one is started with [initialize-project](initialize-project.md), [design-architecture](design-architecture.md), [implement-module](implement-module.md) or [plan-feature](plan-feature.md).
 

@@ -16,7 +16,7 @@ This file records where each thing is defined and how it is used. The values the
 
 - While `status` is `template`, nothing in this file is decided. Agents treat every entry as unknown, and raise a `Q-n` instead of choosing.
 - [project-initialization](../workflows/project-initialization.md) fills this file in. For an existing app, read each entry from the code and cite the file: the CSS framework's configuration, the layouts, the component folders. Brand and voice usually come from the user or from brand guidelines. Set `status` to `draft` when it is filled in, and to `approved` when the user approves it.
-- Every value has a source: a file in the repository, a design source named by its location (a design file, brand guidelines or a component catalogue), an ADR (`<work-item>/ADR-n`), or the user's decision (`User, <YYYY-MM-DD>, <work-item>`).
+- Cite a repository file, a durable ADR link from [decision-index.md](decision-index.md), the user's decision (`User, <YYYY-MM-DD>, <work-item>`) or a design source. Give the location of the design file, brand guidelines or component catalogue.
 - A value nobody has decided is `Open: <work-item>/Q-n`. An entry that doesn't apply is `N/A: <reason>`, for example "N/A: no Filament panels". Never guess a value.
 - Other context files hold the related decisions; don't repeat them here:
   - the CSS framework and version, and the component library: [technology-stack.md](technology-stack.md);

@@ -28,7 +28,7 @@ Each file covers one concern, such as tenancy, billing or deployment. Every rule
 | 18 | [testing](testing.md) | Tracing tests to acceptance criteria, required kinds of test, determinism, architecture tests, coverage, flaky tests | 17 |
 | 19 | [observability](observability.md) | Structured logs with context, error reporting, health checks, metrics, monitoring scheduled tasks, alerts | 15 |
 | 20 | [performance](performance.md) | Budgets, query discipline, pagination, tenant-safe caching, keeping slow work off the request, Octane | 17 |
-| 21 | [documentation](documentation.md) | What gets documented and where, ADRs, API specs, runbooks, changelog, retention, writing and comprehension | 19 |
+| 21 | [documentation](documentation.md) | What gets documented and where, impact checks, ADRs, API specs, runbooks, changelog, retention, writing and comprehension | 19 |
 | 22 | [git](git.md) | Branches, commits, pull requests, Git protection and prohibited files, which git actions need the user's approval | 12 |
 | 23 | [deployment](deployment.md) | Promotion between environments, deploy steps, safe migrations, restarts, backups, rollback, post-deploy checks | 18 |
 | 24 | [visual-modeling](visual-modeling.md) | Diagram triggers, notation, evidence, exemptions and implementation review | 7 |

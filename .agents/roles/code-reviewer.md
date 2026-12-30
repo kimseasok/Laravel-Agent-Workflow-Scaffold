@@ -84,7 +84,7 @@ Catch defects and maintainability problems before the change merges, and give th
 
 `code-review.md`, from [code-review-report.md](../templates/qa/code-review-report.md) ([fill-template](../skills/fill-template/SKILL.md)): the diff and commit reviewed, the checks run, the checklist result lines, the findings (with a `CR-n` block from [audit-finding.md](../templates/qa/audit-finding.md) when a row isn't enough), whether security review is needed, re-reviews, and the verdict.
 
-**Verdict rule.** Request changes if updated documentation lacks independent [reader evidence](../skills/write-documentation/SKILL.md#handoff-check) for the reviewed revision. Accepting a finding does not perform the required check. Once required checks are complete, request changes while any Critical or High finding is open, or any Medium finding is open and not accepted by the user. Otherwise Approve. Low findings may stay open.
+**Verdict rule.** For discovery and feature review independently check [documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact) against scope and the reviewed diff, even without a docs diff. Request changes on missing updates, failed checks or unverified exceptions. Request changes if updated documentation lacks independent [reader evidence](../skills/write-documentation/SKILL.md#handoff-check) for the reviewed revision. Accepting a finding does not perform the required check. Once required checks are complete, request changes while any Critical or High finding is open, or any Medium finding is open and not accepted by the user. Otherwise Approve. Low findings may stay open.
 
 ## Re-review
 

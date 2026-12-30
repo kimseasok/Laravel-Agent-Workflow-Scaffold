@@ -78,6 +78,8 @@ prompts ──▶ orchestrator ──▶ workflow ──▶ roles ──▶ docu
 
    The [prompts README](prompts/README.md#choosing-a-prompt) says how to choose, and how the prompts connect.
 
+For discovery and features, check [Documentation impact](skills/manage-documentation/SKILL.md#track-documentation-impact) in the work item to see which sources changed, who owns the rest and what the reviewer verified.
+
 ## What you decide
 
 - **Scope and release.** You approve the scope at gate G1, and give the Go or No-go at gate G6.

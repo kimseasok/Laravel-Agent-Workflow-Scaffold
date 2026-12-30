@@ -14,7 +14,13 @@
     "artifacts": [
       ["feature-development", 2, "brief.md", "templates/product/prd.md"],
       ["feature-development", 3, "requirements.md", "templates/product/feature-specification.md"],
+      ["feature-development", 5, "tasks.md", "templates/engineering/implementation-plan.md"],
+      ["feature-development", 5, "--plan", null],
       ["feature-development", 7, "implementation.md", "templates/engineering/implementation-report.md"],
+      ["feature-development", 9, "docs.md", "templates/release/docs-report.md"],
+      ["feature-development", 9, ".agents/context/", null],
+      ["feature-development", 9, "--feature", null],
+      ["feature-development", 10, "code-review.md", "templates/qa/code-review-report.md"],
       ["release-management", 5, "release.md", "templates/release/go-no-go-report.md"]
     ]
   },
@@ -51,13 +57,17 @@
   },
   {
     "name": "project initialization",
-    "prompts": ["initialize-project", "resume-task"],
-    "workflows": ["project-initialization"],
+    "prompts": ["discover-product", "initialize-project", "resume-task"],
+    "workflows": ["product-discovery", "project-initialization"],
     "gates": [
       ["project-initialization", 4, "G1"],
       ["project-initialization", 9, "G4"]
     ],
     "artifacts": [
+      ["product-discovery", 3, "brief.md", "templates/product/prd.md"],
+      ["product-discovery", 4, "findings.md", "templates/orchestration/spike-findings.md"],
+      ["product-discovery", 7, ".agents/context/project-overview.md", null],
+      ["product-discovery", 7, "--discovery", null],
       ["project-initialization", 1, "status.md", "templates/orchestration/work-item-status.md"]
     ]
   },

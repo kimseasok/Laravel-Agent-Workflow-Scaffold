@@ -229,6 +229,46 @@ test('checker rejects unknown rule namespaces', function () use ($installed): vo
     expect(str_contains($result['output'], "unknown rule namespace 'securty'"), $result['output']);
 }, $tests, $failures);
 
+test('index checks concrete file locations and ignores placeholders', function () use ($installed): void {
+    $index = "$installed/.agents/context/documentation-index.md";
+    $original = read($index);
+    $location = "$installed/Release notes.md";
+    file_put_contents($location, "# Notes\n");
+    file_put_contents($index, $original."\n| Notes | `Release notes.md` | writer | fixture |\n| Archive | N/A: no archive.md | writer | fixture |\n");
+    $valid = runPhp("$installed/.agents/scripts/check-agents.php", [], $installed);
+    unlink($location);
+    file_put_contents($index, "| Guide | `AGENTS.md`, docs/guide.md | writer | fixture |\n", FILE_APPEND);
+    $invalid = runPhp("$installed/.agents/scripts/check-agents.php", [], $installed);
+    $setup = runPhp("$installed/.agents/scripts/check-agents.php", ['--setup'], $installed);
+    file_put_contents($index, $original);
+    expect($valid['exit'] === 0, $valid['output']);
+    foreach ([$invalid, $setup] as $result) {
+        expect($result['exit'] === 1 && str_contains($result['output'], 'broken link /Release notes.md')
+            && str_contains($result['output'], 'broken link /docs/guide.md'), $result['output']);
+    }
+}, $tests, $failures);
+
+test('planning check reports missing assessments and malformed records', function () use ($installed): void {
+    $script = "$installed/.agents/scripts/check-docs.php";
+    $list = runPhp($script, ['--plan', '--list'], $installed);
+    $empty = runPhp($script, ['--plan', '--record=AGENTS.md'], $installed);
+    $missing = runPhp($script, ['--feature', '--record=AGENTS.md'], $installed);
+    expect($list['exit'] === 0 && str_contains($list['output'], 'Preview only'), $list['output']);
+    expect($empty['exit'] === 1 && str_contains($empty['output'], 'Missing topic guide'), $empty['output']);
+    expect($missing['exit'] === 2 && str_contains($missing['output'], '--base'), $missing['output']);
+}, $tests, $failures);
+
+test('removing feature documentation cannot pass either workflow check', function () use ($installed): void {
+    $path = "$installed/.agents/workflows/feature-development.md";
+    $original = read($path);
+    file_put_contents($path, preg_replace('/^### 9\..*?(?=^### 10\.)/ms', "### 9. Deployment\n\nPrepare deployment notes.\n\n", $original));
+    $structure = runPhp("$installed/.agents/scripts/check-agents.php", [], $installed);
+    $scenario = runPhp("$installed/.agents/scripts/test-workflows.php", [], $installed);
+    file_put_contents($path, $original);
+    expect($structure['exit'] === 1 && str_contains($structure['output'], 'step 9 missing documentation impact'), $structure['output']);
+    expect($scenario['exit'] === 1 && str_contains($scenario['output'], 'step 9 does not reference output docs.md'), $scenario['output']);
+}, $tests, $failures);
+
 test('workflow contracts catch broken handoffs, gates and outputs', function () use ($installed): void {
     $prompt = "$installed/.agents/prompts/plan-feature.md";
     $workflow = "$installed/.agents/workflows/feature-development.md";

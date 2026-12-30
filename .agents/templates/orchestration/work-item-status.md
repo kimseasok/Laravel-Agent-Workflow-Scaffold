@@ -11,13 +11,13 @@ The record of a work item: what was asked, where it stands, what is waiting for 
 
 **When to use.** Every work item, on every track. The orchestrator creates it at intake, before any other file.
 
-**Save as.** `status.md` in the work item folder, `.agents/runtime/<YYYYMMDD>-<slug>/`. A release that carries several work items gets its own folder and its own `status.md` ([orchestrator.md](../../roles/orchestrator.md), Work item folder, Releases).
+**Save as.** `status.md` in the work item’s [selected store](../../runtime/README.md#where-work-items-live). The local path is `.agents/runtime/<YYYYMMDD>-<slug>/`. A release that carries several work items gets its own folder and its own `status.md` ([orchestrator.md](../../roles/orchestrator.md), Work item folder, Releases).
 
 **How to fill it in.**
 
 - Copy the block below into the file named in **Save as**, and replace every `<placeholder>`.
 - Keep every heading. A section with nothing in it yet says "None yet". The sections marked "Incident only" and "Release only" are deleted on other tracks.
-- **Updated in place:** the header fields, the Status of each question and assumption, the Outcomes table and the Gates table. Log changes to scope or previously reported results. Keep them current, so that the header alone says where the work stands, what happens next and what is waiting for the user.
+- **Updated in place:** the header fields, the Status of each question and assumption, the Outcomes, Documentation impact and Gates tables. Log changes to scope or previously reported results. Keep them current, so that the header alone says where the work stands, what happens next and what is waiting for the user.
 - **Append-only:** Decisions, approvals and accepted risks; Checklist results; Timeline; Log. Write entries as they happen, newest last. Never rewrite or delete one: correct it with a new entry that says what changed.
 - **Only the orchestrator writes this file.** Roles that run as separate agents return their questions and results, and the orchestrator records them (`AGENTS.md`, Working as a role agent).
 - **Active session:** only one session may own the record. If another session started less than a day ago, stop and ask the user. For older entries, confirm the previous writer stopped before taking over. If uncertain, ask. Set this field on acquisition. Only the owner may update the record and clear its own entry on exit. For a [GitLab transfer](../../skills/manage-gitlab/SKILL.md#share-ownership-and-resume), keep the shared writer slot until the cleared record is available to the recipient.
@@ -75,6 +75,12 @@ The record of a work item: what was asked, where it stands, what is waiting for 
 - Existing sources checked, conflicts, planned changes and owners: <paths and outcome>
 - Approved knowledge and required evidence: <source → durable destination or justified exclusion, access and restore checks, reviewer, date and pending follow-up>
 
+## Documentation impact
+
+| Topic | Destination | Owner | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| <topic> | <durable path, external ID or -> | <role> | <state> | <source and result, reason or task> |
+
 ## Checklist results
 - <date> <checklist>: <a> yes, <b> N/A (items and reasons), <c> no (finding IDs)
 
@@ -98,6 +104,8 @@ The orchestrator checks these before each handoff, and when resuming:
 
 - Every header field is up to date: Scope, Step, Current role, Next, Waiting for user, Active session, Agents running and Last gate passed.
 - Each requested outcome has an owner and a check. Use [Progress and recovery](../../roles/orchestrator.md#progress-and-recovery) for state changes. Run the [completion audit](../../roles/orchestrator.md#completion-audit) before declaring success. Deferred requires a recorded user decision. For unfinished outcomes, name the next action and any blocker.
+- For discovery and features follow [Track documentation impact](../../skills/manage-documentation/SKILL.md#track-documentation-impact). Keep one table and log changes to its rows. Record check results and revisions in the Log. Other tracks may use the table or keep their existing documentation record.
+
 - Every question raised by any role is listed, with its status.
 - Every approval of an irreversible or outward-facing action is recorded with the user's words.
 - Every gate result was checked against the files, not taken from a role's report.

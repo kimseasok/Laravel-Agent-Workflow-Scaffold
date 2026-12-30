@@ -31,7 +31,7 @@ If this skill and these files disagree, the files win.
    - **Source:** one of these:
      - a file in the repository (`path`, or `path:line`);
      - a command and what it showed (`php artisan route:list`, `git branch -r`), when no file holds the fact;
-     - a work item document (`<work-item>/architecture-design.md`) or an ADR (`<work-item>/ADR-n`);
+     - a durable link to the approved design, requirements, contract or ADR. Add the work item ID for provenance only;
      - a contract or regulation;
      - the rule whose default applies (`architecture.4`);
      - the user's decision (`User, <YYYY-MM-DD>, <work-item>`).

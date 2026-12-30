@@ -14,6 +14,12 @@ Run `php tests/guides.php` from the scaffold. It matches the shell commands in t
 
 Keep the command list explicit when editing a guide. Never execute arbitrary Markdown. Ask independent readers to follow each entry path and explain where the work lives, who decides the next step and when to stop. The tests cannot establish those judgments, the behavior of a real application or a successful deployment.
 
+## Documentation impact
+
+Run `php tests/documentation.php`. It installs into a disposable Git project and exercises discovery with and without tracked templates, configured discovery, G2 and feature review. It checks incomplete plans, stale committed guides, missing context, module READMEs, changed paths and justified exclusions. The application files are synthetic. The suite cannot judge the meaning of a change or prove reader access.
+
+Use cases C27 through C29 in the decision exercise to check what an agent does with deferred context, pending work and a misleading report.
+
 ## Project planning
 
 Run `php tests/planning.php` from the scaffold. It installs a disposable copy, loads the JSON examples directly from both planning templates and exercises the installed commands. The suite changes only the planning settings in a synthetic overview. It does not simulate approval of the other context files.

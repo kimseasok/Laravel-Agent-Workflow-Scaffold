@@ -18,6 +18,7 @@ Scripts write only the outputs described here. Diagram tools use temporary direc
 | [test-workflows.php](test-workflows.php) | Validates the golden prompt, workflow, gate and artifact routes in `fixtures/workflow-scenarios.json` | Nothing |
 | [validate-diagrams.php](validate-diagrams.php) | Check actual Markdown and standalone diagrams using local renderers and Chrome | Temporary files only |
 | [render-diagrams.php](render-diagrams.php) | Run the same checks and produce a gallery | A new folder containing index.html, SVG and PNG previews |
+| [check-docs.php](check-docs.php) | Check discovery, planning and feature documentation against the selected record and Git revisions | Nothing |
 | [check-writing.php](check-writing.php) | Flag English prose that merits a closer look | Nothing |
 | [git-guard.php](git-guard.php) | Check the index before commits, enable a local hook or merge Laravel ignore rules | Read only by default. Explicit options write a new local pre-commit hook or append missing ignore rules |
 | [project-plan.php](project-plan.php) | Check a repository plan or print the roadmap, backlog and sprint report | Nothing |
@@ -34,13 +35,14 @@ Each script exits with 0 when everything is in order. Checks and tests use 1 for
 | To add `.agents/` to a project, from the scaffold | `php .agents/scripts/install.php <repository> --dry-run`, then without `--dry-run` |
 | To create a missing project directory and install there | `php .agents/scripts/install.php ../my-project --create --dry-run`, then without `--dry-run` |
 | To upgrade a manifest-based installation, from a newer scaffold | `php .agents/scripts/upgrade.php <repository> --dry-run`, resolve conflicts, then run without `--dry-run` |
+| Before feature G2 and at discovery or feature review | [Check the documentation impact table](#check-docsphp) with the selected work item record |
 | After initialize-project, to see what is left | `php .agents/scripts/check-agents.php --setup` |
 | After changing a skill in `.agents/skills/` | `php .agents/scripts/sync-skills.php` |
 | After adding, renaming or removing any file in `.agents/` | `php .agents/scripts/build-register.php`, then `php .agents/scripts/check-agents.php` |
 | In this scaffold's CI | `php .agents/scripts/test-scripts.php`, `php .agents/scripts/test-workflows.php`, `php .agents/scripts/check-agents.php` and `php .agents/scripts/build-register.php --check` |
 | In installed project CI, to stop drift | `php .agents/scripts/check-agents.php`, `php .agents/scripts/build-register.php --check` and `php .agents/scripts/sync-skills.php --check` with its configured `--target` |
 
-In the scaffold checkout, run `php tests/scaffold.php`, `php tests/planning.php`, `php tests/gitlab.php` and `php tests/guides.php` after the consistency and register checks. They use temporary installed projects.
+In the scaffold checkout, run `php tests/scaffold.php`, `php tests/documentation.php`, `php tests/planning.php`, `php tests/gitlab.php` and `php tests/guides.php` after the consistency and register checks. They use temporary installed projects.
 
 ## Diagram tools
 
@@ -75,6 +77,7 @@ The file `.agents/SCAFFOLD` marks the scaffold itself. The scripts and `AGENTS.m
 - In a scaffold Git checkout, `git ls-files` checks the index. Any tracked path under `.agents/runtime/` except `README.md` fails the check, even if ignored. Archives without `.git` skip this check. Installed projects check the Runtime policy row, tracked paths and Git ignore probes. Common application extensions and misplaced project directories in runtime fail even when ignored. This is a placement heuristic. Reviewers classify actual content.
 - The checker inspects links, images and reference definitions in `docs/`, context and the root README when included. It flags missing paths, unresolved heading anchors and dependencies on working records or previews. Check custom locations, generated anchors, HTML, access permissions and remote links separately. A local file can exist without being committed. Verify delivery independently.
 - `--setup` in the scaffold itself says that there is nothing to set up, and exits with 1. In a project with no Laravel app yet, it reports the rest, and lists creating the app as something to do.
+- Both standard and setup checks inspect file paths in the Location column of `documentation-index.md`. Use relative Markdown links or root-relative paths in backticks. Check descriptions, directories, custom formats and remote references manually.
 - `--setup` counts, for each context file, the table rows with an `Open:` entry and the `<placeholders>` left. It lists a file to fill in while placeholders are left, a file to get approved while it is a draft, and the open entries to answer.
 - `--setup` checks the skill copies in `.claude/skills/` only when `.claude/` exists. Give `--skills-target=<folder>` to check another tool's skills folder.
 - Paths with backslashes, from Windows, and files that start with a byte-order mark are handled.
@@ -94,6 +97,32 @@ The second command prints a Markdown snapshot to standard output. The third comp
 `check-agents.php` includes structural checks for configured repository plans. The consistency check allows a draft to precede plan creation during setup. The standalone command and `--setup` require a configured repository plan to exist. Templates, on-demand projects without plans and external trackers have no local plan to check. The standalone command reports unavailable sources with a nonzero exit. Use plain relative paths under `docs/` with no hidden components or symlinks. In a Git repository the configured plan must be eligible for tracking. Confirm the actual file is in the reviewed revision. The repository plan checker never accesses a remote tracker, creates a plan, proves that approvals are genuine or runs delivery steps.
 
 See the [project plan](../templates/product/project-plan.md) and [sprint backlog](../templates/engineering/sprint-backlog.md) for the data format. Check dates, IDs, routes, dependencies, estimates, allocations, review outcomes and delivery references before publishing. Diagnostics report the first invalid condition.
+
+## check-docs.php
+
+Run from the project root with PHP 8.1 or later. Use the [impact table](../skills/manage-documentation/SKILL.md#track-documentation-impact) in the selected store. Set `record` to its readable status file. For an authorized stream use `--record=-` and pipe only the table with its heading or the whole record. Keep private records out of CI logs and merge requests.
+
+- At G2 run `php .agents/scripts/check-docs.php --plan --record="$record"`. This checks the table and existing local destinations without reading Git. Scope, requirements and design each need at least one preserved source. Pending work needs an owner, destination and task ID such as `T-3` in Evidence.
+- For approval use the full commit IDs of the merge base with the actual target and the reviewed source head. Verify the target independently. For example, with the target ref in `target`, run `head=$(git rev-parse HEAD)` and `base=$(git merge-base "$target" "$head")`. Stop on errors or missing history.
+- For approved discovery run `php .agents/scripts/check-docs.php --discovery --base="$base" --head="$head" --record="$record"`. Before setup, keep templates intact and hand their inputs to initialization. A first discovery commit can contain just the approved documents and ignore rules while the scaffold is still untracked.
+- For feature review run `php .agents/scripts/check-docs.php --feature --base="$base" --head="$head" --record="$record"`. Use a base earlier than the reviewed head. Omitting `--head` uses the checkout’s HEAD. The check compares regular files at both commits. A local edit, rename away, symlink or mode change alone cannot prove an update.
+- Substitute `--list` for `--record=…` to preview topics without reading the record. This cannot pass a gate. Exit 1 means missing or inconsistent evidence. Exit 2 means invalid inputs or unavailable history. Stop on either and repeat after correction.
+
+Discovery requires `scope` and `capabilities`. Planning and feature review require `scope`, `requirements`, `design`, `guide` and `changelog`. All three assess `overview`, `product` and `terms`. Use the [context table](../context/README.md#keeping-them-current) for the file each topic names. Every changed context file needs a row. Also assess the documentation index when locations change.
+
+| Feature changes detected | Additional topics |
+| --- | --- |
+| `app/Modules/<name>/` or `Modules/<name>/` | `module` for each surviving module README and `domain`. Adding or losing a README also prompts `layout` and `decisions` |
+| Composer or package manifest or common lockfile | `stack` |
+| Routes, HTTP controllers, requests or resources | `api` |
+| Policies, permissions or authorization provider | `permissions` |
+| Config, bootstrap, console commands or sample environment | `setup` |
+| Jobs, console, deployment or infrastructure | `operations` |
+| Events, listeners or database migrations | `events` or `data` |
+| Views, client assets or Filament | `ui` |
+| ADR under a conventional decisions directory | `decisions` |
+
+These are prompts for review. Paths cannot establish behavior, approval, accurate content or external access. Inspect custom layouts and every planned destination independently. For example, an unchanged route contract needs a reason even for a formatting change. An actual new public endpoint needs updated API documentation. Run `check-agents.php` too. It checks links and concrete file locations in the documentation index. Neither check replaces the other or the independent reader.
 
 ## check-writing.php
 
@@ -210,7 +239,7 @@ Run `php .agents/scripts/check-agents.php` before staging and in CI. In a Git ch
 ## test-workflows.php
 
 - It validates the dependency-free golden scenarios in `fixtures/workflow-scenarios.json`.
-- Each scenario checks prompt handoffs against `next`, gates against their ordered workflow steps, and step outputs against the named templates where applicable. The root `VALIDATION.md` covers real agent behaviour.
+- Each scenario checks prompt handoffs against `next`, gates against their ordered workflow steps, and step outputs against the named templates where applicable. The discovery and feature scenarios also check documentation steps and phase options. The root `VALIDATION.md` covers real agent behaviour.
 
 ## build-register.php
 

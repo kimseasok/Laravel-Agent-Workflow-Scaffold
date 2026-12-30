@@ -25,7 +25,7 @@ A skill adds no rules. Each one names the files it is based on under "Source of 
 | 9 | [request-approval](request-approval/SKILL.md) | The next step is irreversible or reaches outside the repository | [AGENTS.md](../../AGENTS.md#ground-rules), `git.10`, `deployment.1`, [orchestrator.md](../roles/orchestrator.md) |
 | 10 | [design-ui](design-ui/SKILL.md) | A Feature work item changes the UI, or a bug fix changes what users see or do | [ui-ux-designer.md](../roles/ui-ux-designer.md), the [ui-design](../templates/design/ui-design.md) template, [design-system](../context/design-system.md) |
 | 11 | [design-diagrams](design-diagrams/SKILL.md) | Selecting, rendering and inspecting diagrams and delivering SVG and PNG previews | [visual-modeling](../rules/visual-modeling.md), [diagram-review](../checklists/diagram-review.md) |
-| 12 | [manage-documentation](manage-documentation/SKILL.md) | Discover and preserve project knowledge | [documentation](../rules/documentation.md) |
+| 12 | [manage-documentation](manage-documentation/SKILL.md) | Track documentation impact from discovery through review and preserve project knowledge | [documentation](../rules/documentation.md) |
 | 13 | [write-documentation](write-documentation/SKILL.md) | Write for a specific audience and check comprehension | [documentation](../rules/documentation.md), [documentation review](../checklists/documentation-review.md) |
 | 14 | [manage-project](manage-project/SKILL.md) | Coordinate a shared roadmap, milestones, risks, planning ownership and cross-item handoffs | [project planning](../rules/project-planning.md) |
 | 15 | [manage-backlog](manage-backlog/SKILL.md) | Capture, deduplicate, order and refine product backlog items | [project planning](../rules/project-planning.md) |

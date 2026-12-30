@@ -79,6 +79,7 @@ function routingProblems(string $agents): array
         $steps[$workflow] = 0;
         $gateSteps[$workflow] = [];
         $last = 0;
+        $stepText = [];
         foreach (explode("\n", $body) as $line) {
             if (preg_match('/^### (\d+)\. /', $line, $heading)) {
                 $steps[$workflow]++;
@@ -86,6 +87,7 @@ function routingProblems(string $agents): array
                     $problems[] = "$rel: workflow steps must be consecutive from 1";
                 }
             }
+            $stepText[$steps[$workflow]] = ($stepText[$steps[$workflow]] ?? '').$line."\n";
             if (!preg_match('/^\*\*Gate (G\d+)(?: ([A-Z][a-z]+))?/', $line, $marker)) {
                 continue;
             }
@@ -97,6 +99,20 @@ function routingProblems(string $agents): array
             $last = (int) substr($id, 1);
             $gateSteps[$workflow][$id] = $steps[$workflow];
         }
+        $impactChecks = match ($workflow) {
+            'product-discovery' => [7 => ['`--discovery`', '`domain-glossary.md`', '`product-context.md`']],
+            'feature-development' => [5 => ['`--plan`'], 9 => ['`docs.md`', '`.agents/context/`', '`--feature`'], 10 => ['`--feature`']],
+            'small-change' => [3 => ['`--discovery`']],
+            default => [],
+        };
+        foreach ($impactChecks as $number => $checks) {
+            foreach ($checks as $check) {
+                if (!str_contains($stepText[$number] ?? '', $check)) {
+                    $problems[] = "$rel: step $number missing documentation impact check $check";
+                }
+            }
+        }
+
         if (!$steps[$workflow]) {
             $problems[] = "$rel: no numbered workflow steps";
         }
@@ -529,6 +545,9 @@ function setupReport(?string $skillsTarget): int
     foreach (glob("$agents/context/*.md") as $path) {
         if (basename($path) === 'README.md') {
             continue;
+        }
+        if (basename($path) === 'documentation-index.md') {
+            $todo = array_merge($todo, documentProblems($root, $path));
         }
         $text = read($path);
         $status = frontmatter($text)['status'] ?? '?';
