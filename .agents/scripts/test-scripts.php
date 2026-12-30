@@ -63,6 +63,12 @@ test('upgrader previews and applies only unchanged scaffold files', function () 
     file_put_contents($sourceReadme, "\nUpgrade fixture.\n", FILE_APPEND);
     $obsolete = '.agents/obsolete-fixture.txt';
     file_put_contents("$newScaffold/$obsolete", "temporary fixture\n");
+    // Upgrade must preserve project-owned context even without the new guidance heading.
+    $designContext = "$installed/.agents/context/design-system.md";
+    $currentDesign = read($designContext);
+    $earlierDesign = preg_replace('/^## Visual design agreement.*?(?=^## Brand)/ms', '', $currentDesign);
+    expect($earlierDesign !== $currentDesign, 'Expected the new design guidance in the template.');
+    file_put_contents($designContext, $earlierDesign);
     $targetContext = "$installed/.agents/context/product-context.md";
     file_put_contents($targetContext, "\nFilled project context fixture.\n", FILE_APPEND);
     file_put_contents("$newScaffold/.agents/context/product-context.md", "\nNew template fixture.\n", FILE_APPEND);
@@ -77,6 +83,8 @@ test('upgrader previews and applies only unchanged scaffold files', function () 
     expect($apply['exit'] === 0, $apply['output']);
     expect(read("$installed/.agents/README.md") === read($sourceReadme), 'Upgrade did not apply the safe README update.');
     expect(read($targetContext) === $contextBefore, 'Upgrade changed project-owned context.');
+    expect(read($designContext) === $earlierDesign, 'Upgrade rewrote earlier design decisions.');
+    file_put_contents($designContext, $currentDesign);
 
     $targetApi = "$installed/.agents/rules/api.md";
     file_put_contents($targetApi, "\nLocal project edit.\n", FILE_APPEND);
@@ -246,6 +254,109 @@ test('index checks concrete file locations and ignores placeholders', function (
         expect($result['exit'] === 1 && str_contains($result['output'], 'broken link /Release notes.md')
             && str_contains($result['output'], 'broken link /docs/guide.md'), $result['output']);
     }
+}, $tests, $failures);
+
+test('UI readiness requires an explicit choice and cannot bypass Figma approval', function () use ($installed, $temporaryRoot): void {
+    $context = "$installed/.agents/context/design-system.md";
+    $original = read($context);
+    $design = "$temporaryRoot/design.md";
+    $sample = "## Screen inventory\n| Screen | Route name and path | New or changed | Area | Flows |\n"
+        ."| --- | --- | --- | --- | --- |\n| Form | create /new | New | Tenant | Add |\n"
+        ."\n## Visual handoff\n- Mode: specification-only\n";
+    file_put_contents($design, $sample);
+    $args = ['--plan', "--design=$design"];
+    $script = "$installed/.agents/scripts/check-ui.php";
+    $missing = runPhp($script, $args, $installed);
+    $configured = str_replace(['status: template', 'UI design mode | <value> | <source>'],
+        ['status: approved', 'UI design mode | specification-only | User decision'], $original);
+    try {
+        file_put_contents($context, $configured);
+        $pass = runPhp($script, $args, $installed);
+        file_put_contents($context, $configured."\n| UI design mode | figma-reference | User | `frontend` | <!-- conflict -->\n");
+        $conflict = runPhp($script, $args, $installed);
+        expect($conflict['exit'] === 1 && str_contains($conflict['output'], 'Confirm one UI design mode'), $conflict['output']);
+        file_put_contents($context, str_replace('specification-only', 'figma-required', $configured));
+        $mismatch = runPhp($script, $args, $installed);
+        $approval = runPhp($script, [...$args, '--current=v1'], $installed);
+    } finally {
+        file_put_contents($context, $original);
+    }
+    expect($missing['exit'] === 1 && str_contains($missing['output'], 'Confirm one UI design mode'), $missing['output']);
+    expect($pass['exit'] === 0 && str_contains($pass['output'], 'Specification only'), $pass['output']);
+    expect($mismatch['exit'] !== 0 && $approval['exit'] === 2 && str_contains($approval['output'], '--status'), $approval['output']);
+}, $tests, $failures);
+
+test('UI design approval binds the latest decision to the work item and review', function () use ($installed, $temporaryRoot): void {
+    $context = "$installed/.agents/context/design-system.md";
+    $original = read($context);
+    $design = "$temporaryRoot/ui-fix.md";
+    $status = "$temporaryRoot/ui-status.md";
+    $script = "$installed/.agents/scripts/check-ui.php";
+    $plan = ['--plan', "--design=$design", "--status=$status", '--current=v7'];
+    $item = '- Work item: 20261230-message';
+    try {
+        file_put_contents($context, str_replace(['status: template', 'UI design mode | <value> | <source>'],
+            ['status: approved', 'UI design mode | figma-reference | User decision'], $original));
+        file_put_contents($design, "$item\n- Status: Ready for fix\n\n## Screen inventory\n"
+            ."| Screen | Route name and path | New or changed | Area | Flows |\n| --- | --- | --- | --- | --- |\n"
+            ."| Form | create /new | Changed | Tenant | Add |\n\n## Visual handoff\n- Mode: figma-reference\n"
+            ."- File: external:form\n- Revision: v7\n- Designer: author\n- Prototype start: single-screen\n"
+            ."| Screen | Criterion | Width | State | Frame |\n| --- | --- | --- | --- | --- |\n"
+            ."| Form | BUG-1 | 390 | Validation | 12:34 |\n");
+        $result = runPhp($script, ['--fingerprint', "--design=$design"], $installed);
+        expect($result['exit'] === 0, $result['output']);
+        $hash = trim($result['output']);
+        $record = "$item\n\n## Decisions, approvals and accepted risks\n"
+            ."- UX review: UX-1 | 2026-12-30 | Pass | external:form | v7 | $hash | peer | validation checked\n"
+            ."- UI decision: DEC-1 | 2026-12-30 | Approved | external:form | v7 | $hash | UX-1 | decision-7\n"
+            ."\n## UI approval\n- Design digest: $hash\n- UX reviewer: peer\n- UX result: Pass\n"
+            ."- UX evidence: UX-1\n- User decision: Approved\n- Approval evidence: DEC-1\n";
+        file_put_contents($status, $record);
+        $valid = runPhp($script, $plan, $installed);
+        expect($valid['exit'] === 0, $valid['output']);
+        foreach (['v7' => 'v6', $item => "$item-other", 'Approved |' => 'Withdrawn |',
+            '- User decision: Approved' => "- User decision: Approved\n- User decision: Rejected <!-- later -->"] as $from => $to) {
+            file_put_contents($status, str_replace($from, $to, $record));
+            $invalid = runPhp($script, $plan, $installed);
+            expect($invalid['exit'] === 1, "Accepted inconsistent UI record: $from");
+        }
+    } finally {
+        file_put_contents($context, $original);
+    }
+}, $tests, $failures);
+
+test('visible changes keep independent UX review, single-screen QA and written fix routing', function () use ($installed): void {
+    foreach ([
+        ['feature-development', '#independent-ux-review', 'step 4'],
+        ['bug-fix', '#independent-ux-review', 'step 4'],
+        ['hotfix', '#independent-ux-review', 'step 5'],
+        ['feature-development', 'single screen', 'step 11'],
+        ['small-change', '`specification-only`', 'step 1'],
+    ] as [$workflow, $needle, $step]) {
+        $path = "$installed/.agents/workflows/$workflow.md";
+        $original = read($path);
+        try {
+            file_put_contents($path, str_replace($needle, '', $original));
+            $check = runPhp("$installed/.agents/scripts/check-agents.php", [], $installed);
+            expect($check['exit'] === 1 && str_contains($check['output'], "$step missing"), $check['output']);
+        } finally {
+            file_put_contents($path, $original);
+        }
+    }
+}, $tests, $failures);
+
+test('feature review cannot lose its UI evidence check', function () use ($installed): void {
+    $path = "$installed/.agents/workflows/feature-development.md";
+    $original = read($path);
+    try {
+        file_put_contents($path, str_replace('`--review`', 'a visual check', $original));
+        $routing = runPhp("$installed/.agents/scripts/check-agents.php", [], $installed);
+        $scenario = runPhp("$installed/.agents/scripts/test-workflows.php", [], $installed);
+    } finally {
+        file_put_contents($path, $original);
+    }
+    expect($routing['exit'] === 1 && str_contains($routing['output'], 'step 10 missing'), $routing['output']);
+    expect($scenario['exit'] === 1 && str_contains($scenario['output'], 'step 10 does not reference output --review'), $scenario['output']);
 }, $tests, $failures);
 
 test('planning check reports missing assessments and malformed records', function () use ($installed): void {

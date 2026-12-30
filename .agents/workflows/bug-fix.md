@@ -16,7 +16,7 @@ Fixes a defect with proof: a regression test that fails before the fix and passe
 - An urgent fix to production that can't wait for the next release: [hotfix](hotfix.md), started with the ship-hotfix prompt.
 - An outage, or a suspected breach, happening now: [incident-management](incident-management.md), started with the handle-incident prompt.
 - A change to what was intended: [change-request](change-request.md), started with the request-change prompt.
-- A typo-sized fix that meets its eligibility list: [small-change](small-change.md), started with the make-small-change prompt.
+- A small non-UI fix that meets its eligibility list: [small-change](small-change.md), started with the make-small-change prompt.
 
 ## Route
 
@@ -67,6 +67,8 @@ If no AC, business rule or document says what should happen, business-analyst wr
 
 Record the intended behaviour, the severity and the triage result in `status.md`.
 
+For visible fixes follow [design-ui](../skills/design-ui/SKILL.md#visual-approval) for affected screens. Use confirmed behavior and a regression criterion. Before fixing require `--plan` and, in both Figma modes, [independent UX review](../roles/orchestrator.md#independent-ux-review) and explicit user design approval. Record `UX-n` and `DEC-n` in `status.md` for Figma work. Recheck access and revision at implementation. A missing mode blocks planned UI work. Continue urgent incident handling under its own workflow.
+
 ### 5. Regression test (test-engineer)
 
 Write a test that fails on the current code because of the bug (`testing.2`). Record it, and its failing output, in `test-report.md`.
@@ -87,6 +89,7 @@ Write a test that fails on the current code because of the bug (`testing.2`). Re
 ### 8. Review (code-reviewer ∥ security-reviewer, if triage says so)
 
 - Push the branch and open a pull request (`git.8`), with the user's approval or under a standing approval. Wait for CI on the pushed commit.
+- For visible fixes require [check-ui.php](../scripts/README.md#check-uiphp) with `--review`. In Figma modes independently compare each frame on this head. Evidence gaps or mismatches block G4.
 - Review that commit, docs included, with [code-review](code-review.md). Write `code-review.md` from [.agents/templates/qa/code-review-report.md](../templates/qa/code-review-report.md). Findings loop back to the owner, and the reviewer verifies each fix.
 
 **Gate G4. The orchestrator checks,** as `orchestrator.md` defines G4: `code-review.md` is Approve on the head commit (record-only commits after it don't count, as `orchestrator.md`'s G4 says); no open Critical or High finding, in `security-review.md` too if triage asked for it; every Medium verified or accepted by the user; CI green on that commit.

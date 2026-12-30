@@ -1,7 +1,7 @@
 ---
 name: frontend
-description: How the customer-facing UI is built - one recorded stack, shared components, complete states, accessibility, frontend security, forms, localisation and frontend performance.
-applies_to: [ui-ux-designer, frontend-engineer, backend-engineer, test-engineer, code-reviewer, security-reviewer, qa-engineer]
+description: How UI design is approved and implemented - Figma and written specifications, one recorded stack, shared components, complete states, accessibility, frontend security, forms, localisation and frontend performance.
+applies_to: [orchestrator, engineering-planner, ui-ux-designer, frontend-engineer, backend-engineer, test-engineer, code-reviewer, security-reviewer, qa-engineer]
 ---
 
 # Frontend
@@ -25,6 +25,7 @@ How the customer-facing interface is built. The Filament panels follow `filament
 | The customer-facing stack: Blade, Livewire (version), or Inertia with Vue or React. (Filament panels use Livewire. Check the installed stack separately for the customer-facing interface.) | `.agents/context/technology-stack.md` |
 | CSS framework and version; component library or design system, and where it lives | `.agents/context/technology-stack.md` |
 | The design system's content: brand, design tokens, layouts and breakpoints, shared components, UI patterns, and voice and tone for copy | `.agents/context/design-system.md` |
+| UI design mode for customer and admin screens | `.agents/context/design-system.md` |
 | Supported browsers and devices | `.agents/context/known-constraints.md` |
 | Accessibility target (the default is WCAG 2.2 AA) | `.agents/context/known-constraints.md` |
 | Whether the UI is localised, and which locales | `.agents/context/product-context.md` |
@@ -77,6 +78,13 @@ How the customer-facing interface is built. The Filament panels follow `filament
 - **frontend.15** Data for a page MUST be loaded by its controller or component with eager loading (`database.14`), never queried inside Blade views or loops.
 - **frontend.16** Images MUST be sized and compressed, and lazy-loaded below the fold. Heavy pages SHOULD split code. Assets are built by Vite with hashed file names, so they can be cached for a long time.
 - **frontend.17** In Livewire, keep public properties small, use computed properties for derived data, and add `.live` to `wire:model` only where an immediate update is needed. Debounce it when you do.
+
+### Design approval and delivery
+
+- **frontend.18** Before building a feature UI or changing what users see or do in a bug fix, follow the [UI handoff](../skills/design-ui/SKILL.md#visual-approval). Confirm the recorded mode, including for Filament. Keep the [written specification](../templates/design/ui-design.md) in all modes.
+  - `figma-required` requires editable Figma designs. Create or revise them only with permission. `figma-reference` uses supplied designs read-only. Both require a working prototype for multi-screen journeys, independent UX review and the user's explicit approval of the reviewed revision before G2 or the fix. Missing access, unverified evidence or a changed design blocks dependent work. Never silently switch modes.
+  - `specification-only` uses the written specification and applicable local diagrams. No Figma call or visual approval is required unless the user requests it.
+  - For both Figma modes recheck the approved source before building and at review. An independent reviewer MUST compare the rendered UI with the approved frames at the specified sizes and states on the reviewed commit. Missing evidence or a mismatch blocks G4. Repeat affected checks after changes.
 
 ## How to check
 

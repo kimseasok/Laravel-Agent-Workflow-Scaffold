@@ -17,7 +17,7 @@ Build the user interface from `design.md` on the project's existing frontend sta
 ## Inputs
 
 - Your tasks in `tasks.md`
-- `design.md`
+- `design.md` and any [approved Figma frames](../skills/design-ui/SKILL.md#build-and-compare). Recheck the current revision and approval before editing. Record component mappings, frame IDs and evidence of rendered states in `implementation.md`.
 - `.agents/context/design-system.md`: layouts, shared components, tokens and UI patterns
 - `requirements.md`
 - `architecture.md`

@@ -1,4 +1,4 @@
-[Tutorial home](README.md)  /  Chapter 10  /  [Troubleshooting](troubleshooting.md)
+[Tutorial home](README.md)  /  Chapter 11  /  [Troubleshooting](troubleshooting.md)
 
 # Work as a GitLab team
 
@@ -72,4 +72,4 @@ For changes, [review the sync procedure](../../.agents/scripts/README.md#reconci
 
 Before merging, confirm the branch, target, current commit, required jobs, independent approvals and issues GitLab would close. The [trace helper](../../.agents/scripts/README.md#check-the-handoff-and-merge-request) checks only part of that evidence.
 
-**Continue** · [Finish installation](01-getting-started.md#verify-the-copy) · [Plan the issue](07-planning-a-feature.md) · [Transfer it](12-resume-and-recovery.md) · [Prepare a release](11-release-and-deployment.md)
+**Continue** · [Finish installation](01-getting-started.md#verify-the-copy) · [Plan the issue](07-planning-a-feature.md) · [Transfer it](13-resume-and-recovery.md) · [Prepare a release](12-release-and-deployment.md)

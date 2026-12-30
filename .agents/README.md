@@ -29,7 +29,7 @@ prompts ──▶ orchestrator ──▶ workflow ──▶ roles ──▶ docu
 | [prompts/](prompts/README.md) | 27 prompts that start or resume work, one or more for every workflow |
 | [roles/](roles/README.md) | 18 roles: what each does, reads, writes and hands over |
 | [workflows/](workflows/README.md) | 19 step-by-step routes, from a request to production |
-| [rules/](rules/README.md) | 440 numbered rules in 26 files, cited by ID, such as `tenancy.9` |
+| [rules/](rules/README.md) | 441 numbered rules in 26 files, cited by ID, such as `tenancy.9` |
 | [templates/](templates/README.md) | 35 templates for work items and optional shared project planning |
 | [checklists/](checklists/README.md) | 21 checklists, with 481 items, for gates, reviews, audits and releases. Together they cite every rule |
 | [context/](context/README.md) | 12 templates for this project's facts and decisions |
@@ -61,7 +61,7 @@ prompts ──▶ orchestrator ──▶ workflow ──▶ roles ──▶ docu
    | Plan across items | [plan-project](prompts/plan-project.md), [refine-backlog](prompts/refine-backlog.md), then [project management](workflows/project-management.md) for the chosen mode |
    | Read project status | [project-status](prompts/project-status.md) |
    | Add or change a feature | [plan-feature](prompts/plan-feature.md), then [implement-feature](prompts/implement-feature.md) |
-   | Make a small change: copy, a label, a known small fix, or docs | [make-small-change](prompts/make-small-change.md) |
+   | Make an eligible non-UI change or update documentation | [make-small-change](prompts/make-small-change.md) |
    | Add a module | [implement-module](prompts/implement-module.md) |
    | Fix a bug | [fix-bug](prompts/fix-bug.md) |
    | Fix production now | [ship-hotfix](prompts/ship-hotfix.md) |
@@ -79,6 +79,8 @@ prompts ──▶ orchestrator ──▶ workflow ──▶ roles ──▶ docu
    The [prompts README](prompts/README.md#choosing-a-prompt) says how to choose, and how the prompts connect.
 
 For discovery and features, check [Documentation impact](skills/manage-documentation/SKILL.md#track-documentation-impact) in the work item to see which sources changed, who owns the rest and what the reviewer verified.
+
+For UI work select [the design mode](context/design-system.md#sources) during setup. Both Figma modes require your visual approval before implementation and an independent comparison before G4.
 
 ## What you decide
 

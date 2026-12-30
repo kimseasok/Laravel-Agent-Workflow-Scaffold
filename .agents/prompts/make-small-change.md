@@ -13,7 +13,7 @@ Ships a small change without a feature's planning, and without skipping the test
 
 **Use when.**
 
-- A copy, label or message change, or a small fix whose cause you already know.
+- A small non-UI fix whose cause you already know.
 - A small refactor inside one class.
 - A documentation change, at any size.
 
@@ -21,6 +21,7 @@ The change must meet every item of the eligibility list in [small-change](../wor
 
 **Not for.**
 
+- Visible application changes, including labels and validation messages. Use [fix-bug](fix-bug.md) for corrections and [plan-feature](plan-feature.md) for new UI.
 - A bug that hasn't been reproduced, or whose cause isn't known: [fix-bug](fix-bug.md).
 - New behaviour, or a change to shipped behaviour beyond a small one: [plan-feature](plan-feature.md) or [request-change](request-change.md).
 - CI, environments, servers or production configuration: [change-infrastructure](change-infrastructure.md).
@@ -47,7 +48,7 @@ Run small-change from step 1 for this change:
 - How to tell it's done: <one to three lines, or "propose it">
 - Documentation only: <yes | no>
 
-At step 1, check the eligibility list against the request, item by item, and record the result in status.md. If any item fails, stop and tell me which workflow fits and why. Check the list again against the diff before the review. If an item stops holding at any point, stop, tell me, and move the work item to the workflow that fits, as small-change.md says.
+Exclude visible application changes in every UI mode, including specification-only. Route these fixes to fix-bug and new UI to plan-feature. At step 1, check the eligibility list against the request, item by item, and record the result in status.md. If any item fails, stop and tell me which workflow fits and why. Check the list again against the diff before the review. If an item stops holding at any point, stop, tell me, and move the work item to the workflow that fits, as small-change.md says.
 
 Take on the owner's role yourself by reading its file, and record the current role in status.md.
 

@@ -9,7 +9,7 @@
 Read **Delivery planning** in the installed project's [project overview](../../.agents/context/project-overview.md#delivery-planning). Use its mode and one approved source. Changing either is a decision to discuss with the team.
 
 - **Repository plan.** The product backlog lives in the ordered `items` list of a tracked file such as `docs/project/plan.json`. Each sprint uses a `sprints` entry and refers to the same items by ID. JSON lets the checker catch missing links and capacity errors. Read the Markdown report below.
-- **External tracker.** Use its native records. [GitLab](10-gitlab-collaboration.md) can hold both the issues and sprint membership. Do not maintain a second editable plan in Git.
+- **External tracker.** Use its native records. [GitLab](11-gitlab-collaboration.md) can hold both the issues and sprint membership. Do not maintain a second editable plan in Git.
 
 **Kanban** teams pull the next ready item within a work limit. **Sprint** teams agree a goal and a time window. **Hybrid** teams reserve capacity for interruptions and count both lanes. Blocked work still occupies a slot.
 

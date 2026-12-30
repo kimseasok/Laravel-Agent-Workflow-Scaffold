@@ -2,7 +2,7 @@
 
 # Plan one feature before writing code
 
-You have agreed to plan product visibility. The example assumes Catalog has a home in the project and merchant identity is available. [Resolve a missing module](05-architecture-and-design.md) first. For a [GitLab issue](10-gitlab-collaboration.md), include its qualified reference and confirm the writer before intake.
+You have agreed to plan product visibility. The example assumes Catalog has a home in the project and merchant identity is available. [Resolve a missing module](05-architecture-and-design.md) first. For a [GitLab issue](11-gitlab-collaboration.md), include its qualified reference and confirm the writer before intake.
 
 ## Give the agent one outcome
 
@@ -39,6 +39,8 @@ Here is an illustrative agreement for a synthetic “Blue notebook” card.
 
 Inspect the actor permissions and business decisions, including denial paths. Ask the agent to resolve unclear conditions before G1. If the scope changes after approval, use [request-change](../../.agents/prompts/request-change.md).
 
+After G1, check the proposed screen states. In either Figma mode, follow [chapter 08 to review the prototype](08-figma-before-development.md) on this work item. The agent needs your design approval before G2. In `specification-only` mode or for work without UI changes, skip chapter 08 and continue below.
+
 ## What can change state?
 
 This **proposed state diagram** illustrates AC-1 through AC-4. Draft is the initial saved state. Only authorized merchants for the owning store can publish or hide. Denied actions leave the current state unchanged. There is no deletion or terminal state in this slice.
@@ -65,4 +67,6 @@ Each task should name its dependencies and completion checks. Trace AC-3 from th
 
 Check **Documentation impact** in `status.md` alongside the plan. For example, if hiding a card changes the merchant guide, expect a row naming the guide, the writer and the task that will update it. A pending update can pass G2 when it has a destination, owner and task. An unanswered question about where the guide belongs blocks that handoff.
 
-**Stop here for planning only.** The handoff should show the ID, last verified gate, unresolved questions and next prompt. If G2 is pending, [resume the plan](12-resume-and-recovery.md). Once G2 passes and you want the work built, [start implementation](08-implementing-a-feature.md).
+**Stop here for planning only.** The handoff should show the ID, last verified gate, unresolved questions and next prompt. If G2 is pending, [resume the plan](13-resume-and-recovery.md).
+
+**Next** · Once G2 passes and you want the work built, [start implementation in chapter 09](09-implementing-a-feature.md).

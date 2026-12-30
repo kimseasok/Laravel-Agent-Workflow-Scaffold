@@ -27,6 +27,8 @@ Each request that changes something gets its own folder: `.agents/runtime/<YYYYM
 
 Read [runtime storage](../runtime/README.md#where-work-items-live) before discovery, intake or resumption. Use the selected store for all folder references. Commit work item folders only in `git` mode. For local or external mode, provide authorized reviewers and release owners access to the current evidence separately. Stop if they cannot retrieve it. Do not create empty record-only pull requests.
 
+For feature UI and visible bug fixes, apply [design-ui](../skills/design-ui/SKILL.md#visual-approval). Coordinate approved plugin actions and keep the user’s design decision separate from G1 scope and G2 readiness. Never let missing access implicitly change a design mode.
+
 Use [manage-documentation](../skills/manage-documentation/SKILL.md) on every track. Before planning, identify relevant sources and owners. At G2 or before building, check the documentation impact. For product discovery and features maintain the [impact table](../skills/manage-documentation/SKILL.md#track-documentation-impact) in the selected record. Pass its topics, decisions, evidence and unresolved work to each next role. Assign an independent reader for changed documentation. Before G4 approval or delivery on other tracks, check the reader’s observed results, supporting revision and unresolved findings (`documentation.18` and `documentation.19`). Apply the small-change Docs G4 review before merging project documentation on any track (`git.9`). Before closure, including no-code and abandoned work, verify publication, required evidence and recovery (`documentation.17`). Preserve pending obligations at intermediate stops.
 
 | Artifact | Owner | Template |
@@ -98,6 +100,8 @@ Create the work item's branch at intake, from the default branch, named `<type>/
 | `CR-n` | Code review finding | code-reviewer |
 | `SEC-n` | Security finding | security-reviewer |
 | `BUG-n` | Defect | test-engineer, qa-engineer |
+| `UX-n` | Independent UX review | orchestrator |
+| `DEC-n` | User decision on a specific UI design | orchestrator |
 
 IDs are numbered within the work item, and never reused; a dropped item keeps its ID and is marked "Removed:" with the reason. Outside the work item, for example in `.agents/context/decision-index.md`, prefix the work item: `<work-item>/ADR-n`.
 
@@ -121,7 +125,7 @@ Classify the request, then follow its track. Skip a role only where the track al
 | Feature | New or changed behaviour | product-manager → business-analyst → **G1** → software-architect ∥ ui-ux-designer (if the UI changes) → engineering-planner → **G2** → task owners per `tasks.md` → test-engineer → **G3** → technical-writer (docs and changelog draft) ∥ devops-engineer (deployment notes) → code-reviewer ∥ security-reviewer, who review the docs too → **G4** → qa-engineer → **G5** → merge → release-manager → **G6** |
 | Bug | Behaviour differs from what was intended | qa-engineer reproduces it and writes `BUG-n` (business-analyst defines the intended behaviour if it is unclear) → test-engineer writes a failing regression test → owning engineer fixes → code-reviewer ∥ security-reviewer (if the area is sensitive) → qa-engineer verifies → release-manager |
 | Refactor / chore | No change in behaviour | software-architect (only if structure changes) → engineering-planner → owning engineer → test-engineer → code-reviewer → release-manager |
-| Small change | A change small and safe enough to skip planning: see the eligibility list in [small-change](../workflows/small-change.md) | owning engineer, or technical-writer → **G3** → code-reviewer (small-change profile) → **G4** → merge; ships with the next release |
+| Small change | A non-UI change small and safe enough to skip planning: see the eligibility list in [small-change](../workflows/small-change.md) | owning engineer, or technical-writer → **G3** → code-reviewer (small-change profile) → **G4** → merge; ships with the next release |
 | Infra / CI | Pipelines, CI, servers, environments, production configuration, secret rotation | devops-engineer plans → **G2** (the user approves a plan that touches a shared environment) → devops-engineer applies on a branch → code-reviewer ∥ security-reviewer → **G4** → each apply to a shared environment, with its own approval |
 | Docs | Documentation only | technical-writer, through [small-change](../workflows/small-change.md), at any size → the role that owns the subject checks accuracy → **G4** → merge |
 | Setup | Setting up a repository for these agents | As [project-initialization](../workflows/project-initialization.md) names its steps |
@@ -184,9 +188,9 @@ The table defines the gates on the Feature track. [Gates on each track](#gates-o
 | Gate | Passes when | Approved by |
 | --- | --- | --- |
 | G1 Scope | `brief.md` and `requirements.md` are complete, scope views or exclusions checked and open questions answered | the user |
-| G2 Design | `architecture.md`, `tasks.md`, and `design.md` if the UI changes, are complete; every AC maps to at least one task and design views or exclusions pass diagram-review. Feature plans also pass the documentation impact check with approved sources preserved and remaining work assigned | orchestrator |
+| G2 Design | `architecture.md`, `tasks.md`, and `design.md` if the UI changes, are complete; every AC maps to at least one task and design views or exclusions pass diagram-review. UI plans satisfy [visual approval](../skills/design-ui/SKILL.md#visual-approval), including independent UX review and the user’s approval in both Figma modes. Feature plans also pass the documentation impact check with approved sources preserved and remaining work assigned | orchestrator |
 | G3 Build | every task is done; the full test suite passes; `test-report.md` maps every AC to a test | orchestrator |
-| G4 Review | `code-review.md` verdict is Approve with independently verified documentation impact for features and approved discovery, independent reader evidence for changed documentation and affected diagrams checked against implementation; neither review has an open Critical or High finding; every Medium finding is verified, or accepted by the user in `status.md`; CI is green on the commit that was reviewed (with no CI service, the local command `technology-stack.md` records in its place, with the commit's hash). The reviewed commit must be the head of the branch, except for record-only commits after it, which need no new full review. Recheck altered documentation evidence, diagram sources or exclusions independently even in record-only commits. A record-only commit changes nothing outside `.agents/runtime/`, apart from `.agents/context/current-release.md`, the `status:` and `last_updated:` lines of `.agents/context/` files when the user approves them, and a context value the user decides during the work item that changes no code, such as the restricted place in `known-constraints.md` (`security.1`), recorded in `status.md` | orchestrator |
+| G4 Review | Figma work passes independent visual comparison against the approved revision (`frontend.18`). `code-review.md` verdict is Approve with independently verified documentation impact for features and approved discovery, independent reader evidence for changed documentation and affected diagrams checked against implementation; neither review has an open Critical or High finding; every Medium finding is verified, or accepted by the user in `status.md`; CI is green on the commit that was reviewed (with no CI service, the local command `technology-stack.md` records in its place, with the commit's hash). The reviewed commit must be the head of the branch, except for record-only commits after it, which need no new full review. Recheck altered documentation evidence, diagram sources or exclusions independently even in record-only commits. A record-only commit changes nothing outside `.agents/runtime/`, apart from `.agents/context/current-release.md`, the `status:` and `last_updated:` lines of `.agents/context/` files when the user approves them, and a context value the user decides during the work item that changes no code, such as the restricted place in `known-constraints.md` (`security.1`), recorded in `status.md` | orchestrator |
 | G5 Acceptance | `qa-report.md` passes every AC; no open Critical or High `BUG-n`; each Medium bug is verified by the role that raised it or accepted by the user in `status.md` | orchestrator |
 | G6 Release | `release.md` records a Go decision | the user |
 
@@ -215,6 +219,14 @@ Every track that merges code passes G4 before it merges (`git.9`). Apply Docs G4
 3. **Reconcile results.** Inspect the actual diff and artifacts against the assignment and applicable completion criteria. Match each reported check to the revision, environment and behavior it covers. Route failed, skipped or unsupported checks to their owner with the missing evidence. An interrupted agent may have left partial changes. Inspect them before reassigning only unfinished work. Continue independent work where the workflow permits.
 4. **Handle changes.** Log the user's amendments and their effect on scope. Reopen affected outcomes when inputs, code or decisions change. Recheck dependent evidence, approvals and gates under their own rules, including G4's record-only exception. Preserve the earlier result in the Log.
 5. **Report precisely.** Compare the current request with the evidence for each outcome before stopping. Report completed work, remaining gaps, decisions and the next authorized step. A user stop, pending approval or failed check cannot count as successful completion.
+
+### Independent UX review
+
+In both Figma modes, assign [independent UX review](ui-ux-designer.md#independent-ux-review) to a second ui-ux-designer who authored neither the design nor its specification. Do this before planning tasks or starting a visible fix, including a hotfix. Keep the reviewer read-only.
+
+If separate agents are unavailable, pause this step. Log the pending review and provide the completed assignment from that role for a fresh session. Retain the original scope. Never review by switching roles in the author's session. Return the report to the owning orchestrator or [resume the same item](../prompts/resume-task.md) with the report after an authorized handoff.
+
+Verify independence, the exact source, digest and review evidence. Record the [dated result](../scripts/README.md#check-uiphp). Return failures to the designer or reference owner and repeat the review. Only after Pass present the revision to the user. Record the decision separately. Hold on missing access, a stale review or a missing, refused or withdrawn approval.
 
 ### Planning across work items
 
@@ -284,6 +296,7 @@ Check each listed agent through its live session or task handle when available. 
 
 - requirements are missing, ambiguous or in conflict, and the answer changes what gets built;
 - scope grows beyond `brief.md`;
+- a Figma design needs user approval or the approved source changes. Hold dependent UI work until the user decides.
 - an action is irreversible, outward-facing or listed in the [complete approval table](../skills/request-approval/SKILL.md#actions-that-need-approval). Include tracker changes, shared writer transfers, board and sprint changes, and CI settings. Apply the recorded approval scope and expiry rules.
 - a Critical finding is raised;
 - a production incident is declared, or a breach is suspected;

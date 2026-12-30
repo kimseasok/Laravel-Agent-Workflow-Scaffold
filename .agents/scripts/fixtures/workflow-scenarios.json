@@ -14,6 +14,11 @@
     "artifacts": [
       ["feature-development", 2, "brief.md", "templates/product/prd.md"],
       ["feature-development", 3, "requirements.md", "templates/product/feature-specification.md"],
+      ["feature-development", 4, "UX-n", null],
+      ["feature-development", 4, "DEC-n", null],
+      ["feature-development", 4, "design.md", "templates/design/ui-design.md"],
+      ["feature-development", 7, "--plan", null],
+      ["feature-development", 10, "--review", null],
       ["feature-development", 5, "tasks.md", "templates/engineering/implementation-plan.md"],
       ["feature-development", 5, "--plan", null],
       ["feature-development", 7, "implementation.md", "templates/engineering/implementation-report.md"],
@@ -35,6 +40,10 @@
       ["release-management", 5, "G6"]
     ],
     "artifacts": [
+      ["bug-fix", 4, "UX-n", null],
+      ["bug-fix", 4, "DEC-n", null],
+      ["bug-fix", 4, "--plan", null],
+      ["bug-fix", 8, "--review", null],
       ["bug-fix", 7, "test-report.md", "templates/qa/test-execution-report.md"],
       ["bug-fix", 8, "code-review.md", "templates/qa/code-review-report.md"],
       ["release-management", 5, "release.md", "templates/release/go-no-go-report.md"]
@@ -52,6 +61,8 @@
     ],
     "artifacts": [
       ["incident-management", 9, "incident-report.md", "templates/operations/incident-report.md"],
+      ["hotfix", 5, "UX-n", null],
+      ["hotfix", 5, "DEC-n", null],
       ["hotfix", 9, "release.md", "templates/release/go-no-go-report.md"]
     ]
   },

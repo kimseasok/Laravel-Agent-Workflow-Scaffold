@@ -36,6 +36,7 @@ For [sprint planning](../skills/manage-sprint/SKILL.md), return a capacity forec
 - **Order the tasks.** Usually schema first, then backend, then frontend, integration and AI. Put spikes and high-risk tasks first so problems surface early.
 - **Mark parallel work.** Identify independent tasks with disjoint writes and list any checks or commits that must run one at a time.
 - **Specify each task.** List the ACs it delivers, the files or areas it is expected to touch, the tests the owner writes with it, and its own done criteria. Engineers write tests for their own code. Add a test-engineer task for AC coverage, edge cases and the full suite run.
+- **Trace the UI.** For visual changes check the mode and [design approval](../skills/design-ui/SKILL.md#visual-approval). In Figma modes map approved frames, applicable prototype paths and expected comparison widths to tasks and acceptance criteria. Return gaps before G2.
 - **Plan the tenancy work.** A task that adds or changes a tenant-owned resource lists its cross-tenant tests (`tenancy.20`). A task that adds a job, listener, notification or scheduled task for tenant data says how it carries and restores the tenant (`tenancy.12`, `tenancy.15`).
 - **Check coverage.** Build an AC-to-task table. Any AC without a task is a gap: fix the plan or raise a question.
 - **Flag deploy-affecting work:** new env vars, new packages or PHP extensions, migrations on large tables, backfills, queues, scheduled tasks, new services. These involve devops-engineer and release-manager.

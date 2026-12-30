@@ -33,6 +33,7 @@ jobs:
         run: |
           php tests/scaffold.php
           php tests/documentation.php
+          php tests/ui.php
           php tests/planning.php
           php tests/gitlab.php
           php tests/guides.php

@@ -1,6 +1,6 @@
 # Skills
 
-This folder holds the procedures that roles share: how to survey the project, keep a work item's record, apply the rules, fill in a template, run a checklist, record a finding, verify a claim, fill in the context files, and ask for approval. The design-diagrams skill coordinates visual models across roles. The design-ui skill covers screen design. Each one is a folder with a `SKILL.md`, in the format agent tools use for skills: a `name`, a `description` that says when to use it, then the steps.
+Skills describe procedures such as surveying the project, applying rules, checking evidence and requesting approval. The design-diagrams skill coordinates visual models. The design-ui skill coordinates written specifications, Figma approval and visual review. Each folder contains a `SKILL.md` with a name, a description of when to use it and the steps.
 
 A skill adds no rules. Each one names the files it is based on under "Source of truth", and those files win if they disagree.
 
@@ -49,7 +49,7 @@ A skill adds no rules. Each one names the files it is based on under "Source of 
 | verify-claim | The verifiers in [independent-verification](../workflows/independent-verification.md), step 2: code-reviewer, security-reviewer, qa-engineer and test-engineer. Also the orchestrator, when resuming work |
 | fill-context | The maintainers named in each context file: product-manager, business-analyst, software-architect, devops-engineer, technical-writer, release-manager, ui-ux-designer and frontend-engineer |
 | request-approval | Every role. Mostly the orchestrator, release-manager and devops-engineer |
-| design-ui | ui-ux-designer |
+| design-ui | ui-ux-designer (author or separate [reviewer](../roles/ui-ux-designer.md#independent-ux-review)), orchestrator, frontend-engineer, code-reviewer and qa-engineer |
 | design-diagrams | orchestrator, business-analyst, software-architect, database-engineer, devops-engineer, ui-ux-designer, engineering-planner, test-engineer, technical-writer, code-reviewer |
 | manage-project | Orchestrator and product manager |
 | manage-backlog | Product manager and business analyst |
@@ -73,7 +73,7 @@ A skill adds no rules. Each one names the files it is based on under "Source of 
 | verify-claim | code-review step 7; independent-verification; before a gate; resume-task |
 | fill-context | project-initialization steps 3, 4 and 10; product-discovery step 7; architecture-design step 7; module-development step 7; release-management step 9; database-change, for the personal data inventory |
 | request-approval | Before every push, pull request, merge, tag, deploy, shared-database migration, data deletion, message or payment. For example: feature-development steps 10 and 12, and release-management steps 1, 4 and 6 to 9 |
-| design-ui | feature-development step 4; bug-fix, when triage (step 4) finds the fix changes what users see or do |
+| design-ui | Design, approval, implementation and visual comparison on features and UI fixes |
 | design-diagrams | Feature scope, design and plan, module and infrastructure design, changed models at review |
 | manage-project | All planning steps and delivery handoffs |
 | manage-backlog | Refinement and delivery feedback |
@@ -113,7 +113,7 @@ These conventions are part of the scaffold, and hold until a project records oth
 | The approval list adds posting pull request comments and using production data. After a refusal, the agent doesn't look for another way to do the same thing | [request-approval](request-approval/SKILL.md) |
 | An open question is also marked in the document itself, as "Open: Q-n" | [fill-template](fill-template/SKILL.md) |
 | The skills are edited only in `.agents/skills/`. sync-skills copies them to a tool's folder on request, and never changes a skill folder there that it didn't create | This README, Loading the skills; [sync-skills.php](../scripts/sync-skills.php) |
-| design-ui is one role's procedure rather than a shared one, and it adds a step the role file doesn't have: agreeing routes and data with software-architect | [design-ui](design-ui/SKILL.md) |
+| design-ui keeps text wireframes in every mode and adds independent checks for Figma designs | [design-ui](design-ui/SKILL.md) |
 
 ## Changing or adding a skill
 

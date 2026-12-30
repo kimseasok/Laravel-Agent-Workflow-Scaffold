@@ -91,6 +91,7 @@ Records exactly what was run against which build, and what happened. The orchest
 <Neighbouring features checked, and the result.>
 
 ### Accessibility and browsers
+- <approved design revision and frames if applicable, tested sizes, prototype paths or single-screen state checks, observed behavior and defects>
 <Keyboard, screen reader and browser checks done, and the result.>
 
 ### Exploratory notes

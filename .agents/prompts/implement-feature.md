@@ -33,6 +33,8 @@ Locate <work-item> under the Runtime policy in .agents/context/repository-map.md
 
 Before you build anything, check out the work item branch, and check the conditions of gate G2 yourself against the files, rather than trusting status.md. If G2 hasn't passed, stop and tell me what is missing.
 
+For UI work follow .agents/skills/design-ui/SKILL.md and repeat check-ui.php --plan before building. In Figma modes reopen the authorized source and compare the revision with the approval. Stop on drift, access failure or missing evidence. Require independent rendered comparisons and check-ui.php --review before G4.
+
 Recheck Documentation impact from G2. Compare each row with the implementation, update the actual sources and require an independent check-docs.php --feature review before G4. Follow .agents/skills/manage-documentation/SKILL.md.
 
 Then run feature-development from step 6 to the end of step 12.
@@ -60,6 +62,8 @@ Stop after the merge in step 12, or when you're waiting for me. When you stop, c
 | `<work-item>` | The work item folder name, `<YYYYMMDD>-<slug>`, as plan-feature reported it |
 
 ## Where you'll be asked
+
+- If a design changed, stop for review and renewed approval before building.
 
 - **Step 10:** before the branch is pushed and the pull request is opened. You can grant a standing approval to push to this branch and update its pull request, so that fixes don't need a new approval each time.
 - **Step 10:** before the review verdict is posted on the pull request, unless a standing approval covers it. The git host's own approval comes from whoever `repository-map.md` names.

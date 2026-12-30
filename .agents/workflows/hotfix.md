@@ -2,7 +2,7 @@
 name: hotfix
 description: Ships an urgent fix to production ahead of the regular release - branch from the released commit, reproduce, failing regression test, smallest fix, records and full review, merge into the hotfix base, one staging check, the user's Go, deploy, then merge the fix back to the default branch.
 track: Bug (expedited)
-roles: [orchestrator, qa-engineer, business-analyst, test-engineer, database-engineer, backend-engineer, frontend-engineer, integration-engineer, ai-engineer, code-reviewer, security-reviewer, technical-writer, devops-engineer, release-manager]
+roles: [orchestrator, qa-engineer, business-analyst, ui-ux-designer, test-engineer, database-engineer, backend-engineer, frontend-engineer, integration-engineer, ai-engineer, code-reviewer, security-reviewer, technical-writer, devops-engineer, release-manager]
 ---
 
 # Hotfix
@@ -39,7 +39,7 @@ intake (the user confirms urgency) → base and branch from the released commit 
 | May be shortened | May not be skipped |
 | --- | --- |
 | No PRD or specification; business-analyst only if the intended behaviour is unclear | Reproducing the bug, or the user's approval to fix without reproducing it |
-| No design, unless the fix needs one | A regression test that fails before the fix (`testing.2`) |
+| Limit design to affected screens on visible fixes | A regression test that fails before the fix (`testing.2`) |
 | Docs limited to the changelog entry | Code review, and security review for sensitive areas |
 | One staging run for both the fix check and the regression check | A staging check, a deployment plan and a rollback plan |
 | | The user's Go (`deployment.1`) |
@@ -69,6 +69,7 @@ Write a test that fails on the released commit because of the bug (`testing.2`).
 
 ### 5. Fix (owning engineer)
 
+- If the fix changes what users see or do, ui-ux-designer follows [design-ui](../skills/design-ui/SKILL.md#visual-approval) for the affected screens and `BUG-n`. Require `--plan` before implementing a UI change. In Figma modes obtain [independent UX review](../roles/orchestrator.md#independent-ux-review) and explicit user approval first. Record `UX-n` and `DEC-n` in `status.md` for Figma work. If setup or access is missing, alert the user. Keep incident containment and authorized non-UI mitigation available while the UI decision is unresolved.
 - Make the smallest change that fixes the cause: no refactoring, and no unrelated changes.
 - A new dependency needs an ADR and security review, so avoid one unless there is no alternative. A patch release of an existing dependency, to fix a vulnerability, doesn't count as new.
 - Fill in the owning engineer's section of `implementation.md`.
@@ -87,7 +88,7 @@ The regression test passes, and so does the full suite on the hotfix branch. Rec
 - With the user's approval, or under a standing approval, push the branch and open a pull request against `hotfix/<version>-base` (`git.8`).
 - Review with [code-review](code-review.md). The verdict rules are the same as for any change.
 
-**Gate G4 Review.** As on every track ([orchestrator.md › Gates](../roles/orchestrator.md#gates)), with CI green on the reviewed commit.
+**Gate G4 Review.** For visible fixes require `--review` and independent visual evidence under `frontend.18`. As on every track ([orchestrator.md › Gates](../roles/orchestrator.md#gates)), with CI green on the reviewed commit.
 
 ### 8. Merge into the base, and check on staging (qa-engineer)
 

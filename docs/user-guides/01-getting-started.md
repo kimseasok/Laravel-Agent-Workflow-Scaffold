@@ -26,7 +26,7 @@ If either command is unavailable, resolve that prerequisite first. Ask before in
 
 | Add this flag | When to use it |
 | --- | --- |
-| [`--gitlab`](10-gitlab-collaboration.md) | You want GitLab issue and merge request templates and a validation job |
+| [`--gitlab`](11-gitlab-collaboration.md) | You want GitLab issue and merge request templates and a validation job |
 | `--runtime=git` | The team reviews and commits safe work records. The default `local` keeps them ignored. |
 | `--runtime=external` | The team has an approved separate store and can confirm access before intake |
 | `--no-skills` | Skip generated Claude Code skill copies. The source skills stay in `.agents/skills/`. |

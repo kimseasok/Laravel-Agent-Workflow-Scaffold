@@ -18,6 +18,7 @@ Scripts write only the outputs described here. Diagram tools use temporary direc
 | [test-workflows.php](test-workflows.php) | Validates the golden prompt, workflow, gate and artifact routes in `fixtures/workflow-scenarios.json` | Nothing |
 | [validate-diagrams.php](validate-diagrams.php) | Check actual Markdown and standalone diagrams using local renderers and Chrome | Temporary files only |
 | [render-diagrams.php](render-diagrams.php) | Run the same checks and produce a gallery | A new folder containing index.html, SVG and PNG previews |
+| [check-ui.php](check-ui.php) | Check UI mode, approved design fingerprint, frame coverage and visual review evidence | Nothing |
 | [check-docs.php](check-docs.php) | Check discovery, planning and feature documentation against the selected record and Git revisions | Nothing |
 | [check-writing.php](check-writing.php) | Flag English prose that merits a closer look | Nothing |
 | [git-guard.php](git-guard.php) | Check the index before commits, enable a local hook or merge Laravel ignore rules | Read only by default. Explicit options write a new local pre-commit hook or append missing ignore rules |
@@ -35,6 +36,7 @@ Each script exits with 0 when everything is in order. Checks and tests use 1 for
 | To add `.agents/` to a project, from the scaffold | `php .agents/scripts/install.php <repository> --dry-run`, then without `--dry-run` |
 | To create a missing project directory and install there | `php .agents/scripts/install.php ../my-project --create --dry-run`, then without `--dry-run` |
 | To upgrade a manifest-based installation, from a newer scaffold | `php .agents/scripts/upgrade.php <repository> --dry-run`, resolve conflicts, then run without `--dry-run` |
+| Before G2, UI implementation and G4 | [Check the design and visual review](#check-uiphp) with the selected work item files |
 | Before feature G2 and at discovery or feature review | [Check the documentation impact table](#check-docsphp) with the selected work item record |
 | After initialize-project, to see what is left | `php .agents/scripts/check-agents.php --setup` |
 | After changing a skill in `.agents/skills/` | `php .agents/scripts/sync-skills.php` |
@@ -42,7 +44,7 @@ Each script exits with 0 when everything is in order. Checks and tests use 1 for
 | In this scaffold's CI | `php .agents/scripts/test-scripts.php`, `php .agents/scripts/test-workflows.php`, `php .agents/scripts/check-agents.php` and `php .agents/scripts/build-register.php --check` |
 | In installed project CI, to stop drift | `php .agents/scripts/check-agents.php`, `php .agents/scripts/build-register.php --check` and `php .agents/scripts/sync-skills.php --check` with its configured `--target` |
 
-In the scaffold checkout, run `php tests/scaffold.php`, `php tests/documentation.php`, `php tests/planning.php`, `php tests/gitlab.php` and `php tests/guides.php` after the consistency and register checks. They use temporary installed projects.
+In the scaffold checkout, run `php tests/scaffold.php`, `php tests/documentation.php`, `php tests/ui.php`, `php tests/planning.php`, `php tests/gitlab.php` and `php tests/guides.php` after the consistency and register checks. They use temporary installed projects.
 
 ## Diagram tools
 
@@ -97,6 +99,35 @@ The second command prints a Markdown snapshot to standard output. The third comp
 `check-agents.php` includes structural checks for configured repository plans. The consistency check allows a draft to precede plan creation during setup. The standalone command and `--setup` require a configured repository plan to exist. Templates, on-demand projects without plans and external trackers have no local plan to check. The standalone command reports unavailable sources with a nonzero exit. Use plain relative paths under `docs/` with no hidden components or symlinks. In a Git repository the configured plan must be eligible for tracking. Confirm the actual file is in the reviewed revision. The repository plan checker never accesses a remote tracker, creates a plan, proves that approvals are genuine or runs delivery steps.
 
 See the [project plan](../templates/product/project-plan.md) and [sprint backlog](../templates/engineering/sprint-backlog.md) for the data format. Check dates, IDs, routes, dependencies, estimates, allocations, review outcomes and delivery references before publishing. Diagnostics report the first invalid condition.
+
+## check-ui.php
+
+Run this local check for feature UI and visible fixes in addition to the documentation checks. Follow [design-ui](../skills/design-ui/SKILL.md#visual-approval). Set `design`, `status` and `report` to authorized readable paths for `design.md`, `status.md` and `code-review.md`. One path may be `-` for a private stream. Do not publish runtime files to run these checks.
+
+Use the same `Work item` header in each Figma record. Place HTML comments on separate lines. A comment mixed with visible record text blocks the check. Close all comments and code fences.
+
+1. Confirm the project mode and source in `design-system.md`. Use plain cells and field names from the templates. In `specification-only` mode run `php .agents/scripts/check-ui.php --plan --design="$design"` and repeat with `--review` before G4. These check mode and inventory. Review written requirements and behavior separately.
+2. In both Figma modes mark the design `Ready for G2` or `Ready for fix` and run `php .agents/scripts/check-ui.php --fingerprint --design="$design"`. This checks frame coverage and prints the SHA-256 digest of the specification. It normalizes line endings and ignores the template's changing Status value. Freeze the reviewed copy. Follow the [decision log format](#ui-decision-log) below. Computing a digest grants no approval.
+3. Reopen the correct file through the plugin. Set `current` to the independently observed current version or reproducible snapshot ID, never copied from the plan. Before G2 and again before building run `php .agents/scripts/check-ui.php --plan --design="$design" --status="$status" --current="$current"`.
+4. Set `head` to the verified full source commit ID. After independent visual comparison run `php .agents/scripts/check-ui.php --review --design="$design" --status="$status" --current="$current" --report="$report" --head="$head"`. Repeat after changes.
+
+Use a single safe file alias such as `external:merchant-ui` for the reviewed frame set. Keep its exact location in the authorized design documentation. Version IDs and aliases use letters, digits, periods, underscores or hyphens. Use numeric node IDs like `12:34` and one primary criterion per frame. Preserve other mappings in the screen notes. Give aliases for distinct people or sessions, not just roles.
+
+Exit 1 signals a gap or inconsistent record. Exit 2 signals invalid arguments or unavailable inputs. Stop on either. A zero exit checks recorded evidence only. It cannot open Figma, authenticate users, inspect a browser, establish independence or grant approval. Verify those facts at each checkpoint.
+
+### UI decision log
+
+In `status.md` append one line under **Decisions, approvals and accepted risks** for each independent review, then each actual user decision. Follow the [status template](../templates/orchestration/work-item-status.md). This example abbreviates the digest. Substitute the full 64-character value on both lines.
+
+```text
+- UX review: UX-1 | 2026-12-29 | Pass | external:merchant-ui | v42 | <digest> | reader-a | private-review-2
+- UI decision: DEC-1 | 2026-12-30 | Approved | external:merchant-ui | v42 | <digest> | UX-1 | user-confirmation-3
+```
+
+- Use a new ID for each entry and chronological dates. Keep eight plain fields per line. Use safe evidence references without pipes. Preserve the actual decision and reviewer observations at the referenced locations.
+- Under **UI approval** record the current digest, reviewer alias, UX result and user decision. Set UX evidence to the latest review ID and Approval evidence to the latest decision ID. These must refer to the same reviewed design and match the last entries in the log.
+- Record a refusal as `Rejected` and a withdrawal as `Withdrawn`. Append a new review for a change or recheck. Reset the user decision and approval evidence to `Pending` until the user decides again. Never copy an old decision to a new revision. Verify the actual evidence independently, including later messages or withdrawals.
+- Without a prototype, one screen may use `single-screen`. Test the approved states directly. Every multi-screen journey requires a mapped start and a working prototype.
 
 ## check-docs.php
 
@@ -239,7 +270,7 @@ Run `php .agents/scripts/check-agents.php` before staging and in CI. In a Git ch
 ## test-workflows.php
 
 - It validates the dependency-free golden scenarios in `fixtures/workflow-scenarios.json`.
-- Each scenario checks prompt handoffs against `next`, gates against their ordered workflow steps, and step outputs against the named templates where applicable. The discovery and feature scenarios also check documentation steps and phase options. The root `VALIDATION.md` covers real agent behaviour.
+- Each scenario checks prompt handoffs against `next`, gates against their ordered workflow steps, and step outputs against the named templates where applicable. The discovery and feature scenarios also check documentation steps and phase options. Feature and bug routes check UI design and review references. The root `VALIDATION.md` covers real agent behaviour.
 
 ## build-register.php
 

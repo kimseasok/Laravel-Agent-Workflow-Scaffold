@@ -101,14 +101,23 @@ function routingProblems(string $agents): array
         }
         $impactChecks = match ($workflow) {
             'product-discovery' => [7 => ['`--discovery`', '`domain-glossary.md`', '`product-context.md`']],
-            'feature-development' => [5 => ['`--plan`'], 9 => ['`docs.md`', '`.agents/context/`', '`--feature`'], 10 => ['`--feature`']],
-            'small-change' => [3 => ['`--discovery`']],
+            'feature-development' => [
+                4 => ['design-ui/SKILL.md#visual-approval', '`design.md`', '#independent-ux-review'],
+                5 => ['check-ui.php', '`--plan`'], 7 => ['`--plan`'],
+                9 => ['`docs.md`', '`.agents/context/`', '`--feature`'],
+                10 => ['`--feature`', '`--review`'],
+                11 => ['single screen', 'multi-screen'],
+            ],
+            'bug-fix' => [4 => ['`--plan`', '#independent-ux-review'], 8 => ['`--review`']],
+            'hotfix' => [5 => ['`--plan`', '#independent-ux-review'], 7 => ['`--review`']],
+            'code-review' => [3 => ['`--review`']],
+            'small-change' => [1 => ['`specification-only`', 'bug-fix.md', '`design.md`'], 3 => ['`--discovery`']],
             default => [],
         };
         foreach ($impactChecks as $number => $checks) {
             foreach ($checks as $check) {
                 if (!str_contains($stepText[$number] ?? '', $check)) {
-                    $problems[] = "$rel: step $number missing documentation impact check $check";
+                    $problems[] = "$rel: step $number missing documentation impact or UI check $check";
                 }
             }
         }
@@ -551,6 +560,9 @@ function setupReport(?string $skillsTarget): int
         }
         $text = read($path);
         $status = frontmatter($text)['status'] ?? '?';
+        if (basename($path) === 'design-system.md' && $status !== 'template' && uiDesignMode($text) === null) {
+            $todo[] = 'Confirm one UI design mode and source in design-system.md before UI planning.';
+        }
         [$open, $blank] = contextCounts($text);
         printf("  %-26s %-9s %3d rows open, %3d placeholders left\n", basename($path), $status, $open, $blank);
         $name = basename($path);

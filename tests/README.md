@@ -10,9 +10,15 @@ Git protection tests attempt real commits in a temporary Git repository with syn
 
 ## Tutorial examples
 
-Run `php tests/guides.php` from the scaffold. It matches the shell commands in the [README](../README.md) and [tutorial](../docs/user-guides/README.md) against fixed test cases. It checks the prompt index, tries three disposable installations and checks that setup is still pending. It also stages synthetic discovery documents in a temporary Git repository and runs the sample forecast and GitLab commands offline.
+Run `php tests/guides.php` from the scaffold. It checks that tutorial chapters have consecutive numbers and matching headers and index links. Only `README.md`, `reference.md` and `troubleshooting.md` are unnumbered.
+
+The test matches the shell commands in the [README](../README.md) and [tutorial](../docs/user-guides/README.md) against fixed test cases. It checks the prompt index, tries three disposable installations and checks that setup is still pending. It also stages synthetic discovery documents in a temporary Git repository and runs the sample forecast and GitLab commands offline.
 
 Keep the command list explicit when editing a guide. Never execute arbitrary Markdown. Ask independent readers to follow each entry path and explain where the work lives, who decides the next step and when to stop. The tests cannot establish those judgments, the behavior of a real application or a successful deployment.
+
+## Figma and written UI designs
+
+Run `php tests/ui.php` for the [tutorial example](../docs/user-guides/08-figma-before-development.md). A disposable installation checks project modes, single screens and multi-screen prototypes. It exercises conflicting records, mixed comments, work item IDs, dated approvals, changed revisions, independent reviewers and visual comparisons. Include C30 through C39 in the independent exercise. The tests run offline and cannot verify a real design, identity or browser rendering. Follow [the validation protocol](../VALIDATION.md#manual-end-to-end-protocol) on an authorized project for those checks.
 
 ## Documentation impact
 
@@ -48,7 +54,7 @@ For a separate decision check, ask a fresh reviewer to select owners, outputs, c
 
 | Case | Expected result |
 | --- | --- |
-| One field label changes on a CRUD screen. No other changes. | Record the reason for no diagrams. Keep the small-change eligibility check. |
+| One field label changes on a CRUD screen. No other changes. | Record the reason for no diagrams. Visible edits fail small-change eligibility. Route a correction to bug-fix or new UI to feature planning. |
 | New checkout module with buyer and clerk permissions, branching inventory and payment handling, queues, new order and attempt models and tables, lifecycle changes, three screens and unchanged infrastructure | Eight views. Exclude deployment because topology stays the same. Separate module scope and architecture from the later UI feature. |
 | Strict UML requested without a compatible local tool | Report unverified syntax and hold the affected checkpoint. Ask before installing anything. |
 | The implementation permits a transition the approved model forbids | Record a review finding with the revision, check the rule and negative test, and independently verify the correction. |

@@ -35,7 +35,7 @@ Where to find each kind of document, and where a new one goes. technical-writer 
 | Setup and local development | <for example `README.md`> | technical-writer | <source> |
 | Shared roadmap, product backlog and sprint history | <plan path, reference to the external planning agreement or N/A with reason> | product-manager | <source> |
 | Approved product scope and requirements | <canonical product and requirements paths> | product-manager, business-analyst | <source> |
-| Architecture, business flows and diagram sources | <durable design paths and preview delivery channel> | software-architect, owning role | <source> |
+| Architecture, business flows and diagram sources | <durable design paths, approved UI references and preview delivery channel> | software-architect, owning role | <source> |
 | Release history and required audit evidence | <durable release record and restricted evidence references> | release-manager | <source> |
 | Developer documentation | <for example `docs/`> | technical-writer, with the owning role | <source> |
 | Module public APIs | <each module's README; locations are in repository-map.md> | software-architect, with the module's engineers | <source> |

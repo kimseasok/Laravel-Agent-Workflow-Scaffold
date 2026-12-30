@@ -18,6 +18,7 @@ Records what code-reviewer read, ran and found, and the verdict that gate G4 dep
 - Copy the block below into the file named in **Save as**, and replace every `<placeholder>`.
 - Keep every heading. If a section does not apply, write "None" and say why.
 - Follow [code-review](../../workflows/code-review.md) for the steps, and [record-finding](../../skills/record-finding/SKILL.md) for each finding.
+- For Figma work follow [visual comparison](../../skills/design-ui/SKILL.md#build-and-compare). Use `base..head` with full hashes in Reviewed. Include one comparison per approved frame. Otherwise give a reason the comparison does not apply.
 - Record the full base and head hashes. For uncommitted changes record the base commit and review time. Exclude working records from the code diff. Read the applicable review evidence separately in the selected store.
 - On a delivery track, record CI's result on the head commit. G4 needs an Approve on the commit at the head of the branch, with CI green on it: a new commit needs a re-review, unless it is a record-only commit (`orchestrator.md`, G4).
 - Record each check with the exact command and its result. A check that wasn't run says why.
@@ -58,6 +59,16 @@ Records what code-reviewer read, ran and found, and the verdict that gate G4 dep
 | Document and revision | Reviewer and audience | Task or question | Observed outcome and failure path or limits | Findings and retest |
 | --- | --- | --- | --- | --- |
 | <path and revision> | <independent reviewer and reader profile> | <what to do or decide> | <observed result, any guess or blocked check> | <finding, disposition, revised evidence> |
+
+## Visual comparison
+
+- Design digest: <approved design digest>
+- Visual reviewer: <independent reviewer alias>
+- UI implementers: <comma-separated aliases>
+
+| Frame | Result | Evidence |
+| --- | --- | --- |
+| <mapped node ID> | <Pass, Failed or Blocked> | <safe paired references and observed result> |
 
 ## Diagram coverage
 <For affected behavior, record the view, reviewed revision, implementation and test references, mismatches and finding IDs. Check exemptions against the diff. If none apply, cite the exclusion.>

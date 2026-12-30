@@ -66,6 +66,8 @@ The record of a work item: what was asked, where it stands, what is waiting for 
 
 ## Decisions, approvals and accepted risks
 - <date> <decision, approval of an action and its target, standing approval with its scope and end, or accepted finding ID>. By <who>. Reason or words: <why, or the user's words>
+- UX review: <UX-n> | <YYYY-MM-DD> | <Pass, Failed or Blocked> | <file alias> | <revision> | <digest> | <reviewer alias> | <safe review reference>
+- UI decision: <DEC-n> | <YYYY-MM-DD> | <Approved, Rejected or Withdrawn> | <file alias> | <revision> | <digest> | <UX-n> | <user words or safe decision reference>
 
 ## Skipped roles
 - <role>: <reason, allowed by the track>
@@ -74,6 +76,15 @@ The record of a work item: what was asked, where it stands, what is waiting for 
 - Policy and branch, owner, authorized recovery location and retention or unresolved question: <safe references>
 - Existing sources checked, conflicts, planned changes and owners: <paths and outcome>
 - Approved knowledge and required evidence: <source → durable destination or justified exclusion, access and restore checks, reviewer, date and pending follow-up>
+
+## UI approval
+
+- Design digest: <output of check-ui.php --fingerprint>
+- UX reviewer: <safe independent reviewer alias>
+- UX result: <Pass, Failed, Blocked or Pending>
+- UX evidence: <latest UX-n>
+- User decision: <Approved, Rejected, Withdrawn or Pending>
+- Approval evidence: <latest DEC-n or Pending>
 
 ## Documentation impact
 
@@ -104,6 +115,7 @@ The orchestrator checks these before each handoff, and when resuming:
 
 - Every header field is up to date: Scope, Step, Current role, Next, Waiting for user, Active session, Agents running and Last gate passed.
 - Each requested outcome has an owner and a check. Use [Progress and recovery](../../roles/orchestrator.md#progress-and-recovery) for state changes. Run the [completion audit](../../roles/orchestrator.md#completion-audit) before declaring success. Deferred requires a recorded user decision. For unfinished outcomes, name the next action and any blocker.
+- In Figma modes append [dated UX reviews and UI decisions](../../scripts/README.md#check-uiphp) under Decisions. Update UI approval in place. A new review resets the decision to Pending. Never edit earlier entries. Omit unused example lines. Reopen on changes as [design-ui](../../skills/design-ui/SKILL.md#visual-approval) requires. For other items use “Not applicable” with the reason.
 - For discovery and features follow [Track documentation impact](../../skills/manage-documentation/SKILL.md#track-documentation-impact). Keep one table and log changes to its rows. Record check results and revisions in the Log. Other tracks may use the table or keep their existing documentation record.
 
 - Every question raised by any role is listed, with its status.

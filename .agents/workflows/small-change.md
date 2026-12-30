@@ -11,8 +11,7 @@ Keeps a small change from paying for a feature's process, without skipping the c
 
 **Use for.**
 
-- A copy, label or message change.
-- A small fix whose cause is already known and that meets the eligibility list below, such as a wrong validation message or a missing translation.
+- A small non-UI fix whose cause is known and that meets the eligibility list below, such as an incorrect internal log message.
 - A small refactor inside one class, with no change in behaviour.
 - A documentation change, at any size.
 
@@ -28,6 +27,7 @@ Keeps a small change from paying for a feature's process, without skipping the c
 A change is a small change only if every item holds. The orchestrator checks the list at intake against the request, and again against the diff before review.
 
 - No migration, schema change or data fix.
+- No visible application UI change in any mode. This includes labels, validation messages and translations. Keep documentation edits on the Docs track.
 - No new or changed route, permission, policy, gate, middleware, job, event, listener, scheduled task, model or relationship.
 - No new dependency, and no dependency update beyond a patch release.
 - No change to an API or event contract, an env var or configuration.
@@ -62,6 +62,7 @@ For an eligible change with no [diagram trigger](../rules/visual-modeling.md#rul
 ### 1. Intake and eligibility (orchestrator)
 
 - Restate the request. Write it in `status.md` with an acceptance criterion of one to three lines, as `AC-1`, that says how anyone can tell the change is done.
+- For a visible application fix, even in `specification-only` mode, use [bug fix](bug-fix.md). For new UI use [feature development](feature-development.md) or [change request](change-request.md) for changed scope. Preserve `design.md` and the applicable checks. Hold UI work on an unresolved mode.
 - Check the eligibility list against the request, and record the result in `status.md`, item by item. If any item fails, use the workflow that fits instead.
 - Choose the track: Docs if only documentation changes, otherwise Small change.
 - Choose the owner: the engineer who owns the code (backend-engineer or frontend-engineer), or technical-writer for documentation.
@@ -75,12 +76,12 @@ For an eligible change with no [diagram trigger](../rules/visual-modeling.md#rul
 - Run the full suite, the formatting check and static analysis, where they are recorded in `AGENTS.md`. Report the results, which the orchestrator records in `status.md`.
 - Check the eligibility list against the diff. If an item no longer holds, tell the orchestrator: the work item moves to another workflow.
 
-**Gate G3 (not on Docs). The orchestrator checks:** a test covers the change, or `status.md` records why none applies, such as a copy change with no logic; the full suite passes.
+**Gate G3 (not on Docs). The orchestrator checks:** a test covers the change, or `status.md` records why none applies, such as a comment correction; the full suite passes.
 
 ### 3. Review (code-reviewer, as a separate agent; on Docs, the role that owns the subject)
 
 - Push the branch and open a pull request (`git.8`), with the user's approval or under a standing approval. Wait for CI on the pushed commit.
-- Small change: code-reviewer reviews that commit with [code-review](code-review.md), using the small-change profile of `.agents/checklists/code-review.md`, and writes `code-review.md`. It confirms the eligibility list against the diff. The change's own tests, copy or UI text and docs don't count against it. If the change touches a sensitive area, or needs any other area checklist from the code-review workflow's table, it isn't a small change: the reviewer tells the orchestrator.
+- Small change: code-reviewer reviews that commit with [code-review](code-review.md), using the small-change profile of `.agents/checklists/code-review.md`, and writes `code-review.md`. It confirms the eligibility list against the diff. The change's own tests and documentation do not disqualify it. Return visible UI changes to the orchestrator. If the change touches a sensitive area, or needs any other area checklist from the code-review workflow's table, it isn't a small change: the reviewer tells the orchestrator.
 - Docs: the role that owns the subject checks that the documentation is accurate, for example devops-engineer for deployment docs, or the owning engineer for a module's docs, and writes `code-review.md`. Commands and examples are run, not read.
 
 For changed documentation on either track, a reviewer who did not write it runs the [reader checks](../checklists/documentation-review.md#reader-checks) and records observations in `code-review.md`. Include them when a Spike or Incident uses this Docs review. For product discovery, independently repeat [check-docs.php](../scripts/README.md#check-docsphp) with `--discovery`. Compare the approved PRD and capability map with the actual documents, context and any initialization handoff. Missing coverage, invalid exclusions or failed checks block G4.

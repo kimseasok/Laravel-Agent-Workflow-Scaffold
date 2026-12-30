@@ -59,7 +59,8 @@ Records what each engineer built, how it differs from the plan, and how to check
 ## Frontend (T-n, ...)
 - Stack found: <Blade / Livewire vN / Inertia + Vue|React; bundler; CSS framework>
 - Files changed:
-- Screens and states built: <per screen in design.md>
+- Screens and states built: <per screen in design.md, approved frame IDs and revision when applicable>
+- Visual implementation: <token and component mapping, viewport, role, state, render evidence and limitations>
 - Decisions and deviations from design.md:
 - Tests added:
 - How to verify: <URLs, users / roles to log in as>

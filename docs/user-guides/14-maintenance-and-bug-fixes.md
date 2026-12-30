@@ -1,4 +1,4 @@
-[Tutorial home](README.md)  /  Chapter 13  /  [Troubleshooting](troubleshooting.md)
+[Tutorial home](README.md)  /  Chapter 14  /  [Troubleshooting](troubleshooting.md)
 
 # Maintain a feature after release
 
@@ -42,6 +42,7 @@ Expect a failing regression test before the fix, then a passing test and full su
 | --- | --- |
 | Add scheduling as a separate outcome | [Refine the backlog](../../.agents/prompts/refine-backlog.md) or [plan a feature](07-planning-a-feature.md) |
 | Change the approved meaning of “Hide” | [Request a change](../../.agents/prompts/request-change.md) and reassess affected gates |
+| Fix a wrong validation message or missing translation | [Fix a bug](../../.agents/prompts/fix-bug.md) with a written design in every mode. Include [visual review](08-figma-before-development.md) in Figma modes. |
 | Correct an instruction in the merchant guide | [Make a small change](../../.agents/prompts/make-small-change.md) with documentation only and an independent reader |
 | Reorganize logic without changing behavior | [Refactor code](../../.agents/prompts/refactor-code.md) and compare against the baseline |
 

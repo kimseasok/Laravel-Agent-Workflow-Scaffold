@@ -1,4 +1,4 @@
-[Tutorial home](README.md)  /  Chapter 11  /  [Troubleshooting](troubleshooting.md)
+[Tutorial home](README.md)  /  Chapter 12  /  [Troubleshooting](troubleshooting.md)
 
 # Decide whether to release
 
@@ -53,8 +53,8 @@ A Go records your words, date and exact action list. Confirm approval for any un
 
 ## Confirm what actually shipped
 
-Deploy the same approved build through staging and then production within the authorized scope. Check health, key journeys, queues, scheduler, error rate and latency. Compare the result with the recorded triggers. A triggered rollback needs specific approval or a recorded advance approval. Follow the [incident process](13-maintenance-and-bug-fixes.md#when-production-is-affected).
+Deploy the same approved build through staging and then production within the authorized scope. Check health, key journeys, queues, scheduler, error rate and latency. Compare the result with the recorded triggers. A triggered rollback needs specific approval or a recorded advance approval. Follow the [incident process](14-maintenance-and-bug-fixes.md#when-production-is-affected).
 
 Check the deployment log, post-release results, `current-release.md` and the reviewed close pull request. Confirm that a second reader can access the durable evidence before closure. Report a hold or rollback explicitly. A tag or a Go alone cannot establish what is live.
 
-**Next** · [Maintain the feature](13-maintenance-and-bug-fixes.md) · [Resume an interrupted release](12-resume-and-recovery.md)
+**Next** · [Maintain the feature](14-maintenance-and-bug-fixes.md) · [Resume an interrupted release](13-resume-and-recovery.md)

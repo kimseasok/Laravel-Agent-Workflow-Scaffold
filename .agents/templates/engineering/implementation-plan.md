@@ -18,6 +18,7 @@ Breaks the technical design into small tasks, each with one owner, so the build 
 - Copy the block below into the file named in **Save as**, and replace every `<placeholder>`.
 - Keep every heading. If a section does not apply, write "None" and say why.
 - Don't guess. "Touches" lists files and areas you found in the code, not ones you expect to exist.
+- For UI tasks give the screen, state and, in Figma modes, approved revision, frame IDs, viewport widths and expected visual checks.
 - Write each task with [implementation-task.md](implementation-task.md).
 - Sizes: S is a few lines in one area. M is several related files in one layer. L is a vertical slice across layers. Split anything larger.
 - Put risky tasks first, so problems show up early.

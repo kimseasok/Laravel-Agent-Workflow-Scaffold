@@ -18,7 +18,7 @@ Changes something the user already approved, without losing track of what was ag
 
 - Behaviour that differs from what was intended: [bug-fix](bug-fix.md), with the fix-bug prompt.
 - A new capability: [feature-development](feature-development.md), with the plan-feature prompt.
-- A change to shipped behaviour small enough for [small-change](small-change.md), such as a label or a message: use the make-small-change prompt.
+- An eligible non-UI edit under [small-change](small-change.md): use the make-small-change prompt.
 
 ## Route
 

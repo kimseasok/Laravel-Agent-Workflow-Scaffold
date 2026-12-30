@@ -2,7 +2,7 @@
 
 Plan, build and review a Laravel application with an AI coding agent. Start with a feature list or a conversation. You decide what to build and when to release it.
 
-**[Open the step-by-step tutorial](docs/user-guides/README.md)** · [Find a prompt](docs/user-guides/reference.md) · [Resume work](docs/user-guides/12-resume-and-recovery.md) · [Troubleshoot](docs/user-guides/troubleshooting.md)
+**[Open the step-by-step tutorial](docs/user-guides/README.md)** · [Find a prompt](docs/user-guides/reference.md) · [Resume work](docs/user-guides/13-resume-and-recovery.md) · [Troubleshoot](docs/user-guides/troubleshooting.md)
 
 ## Start here
 
@@ -12,6 +12,7 @@ Plan, build and review a Laravel application with an AI coding agent. Start with
 | A feature list such as `features.md` | [Turn a list into a first release](docs/user-guides/02-start-with-features.md) |
 | A business idea, or no written requirements | [Start with three questions](docs/user-guides/03-start-from-scratch.md) |
 | Approved scope and a project that needs setup | [Initialize the project](docs/user-guides/04-project-initialization.md) |
+| A UI to design or review in Figma | [Approve the design before development](docs/user-guides/08-figma-before-development.md) |
 | A configured project and one feature | [Plan the feature](docs/user-guides/07-planning-a-feature.md) |
 
 Already installed? [Preview an upgrade](UPGRADING.md) before changing an existing scaffold. Older installations without a manifest need a manual comparison.
@@ -20,7 +21,7 @@ Already installed? [Preview an upgrade](UPGRADING.md) before changing an existin
 
 You need PHP CLI 8.1 or newer, Git and an agent that can read files and run commands.
 
-Choose a writable parent directory that already exists. The installer stops if the target already contains `.agents/`. Omit `--create` if the project directory already exists. For [GitLab templates and CI](docs/user-guides/10-gitlab-collaboration.md), include `--gitlab` on both commands.
+Choose a writable parent directory that already exists. The installer stops if the target already contains `.agents/`. Omit `--create` if the project directory already exists. For [GitLab templates and CI](docs/user-guides/11-gitlab-collaboration.md), include `--gitlab` on both commands.
 
 From **this scaffold's root**, preview the destination. Run the second command only after checking the path.
 
@@ -39,7 +40,7 @@ The [approval table](.agents/skills/request-approval/SKILL.md#actions-that-need-
 
 ## Work as a GitLab team
 
-Choose one [backlog and planning mode](docs/user-guides/06-backlog-and-sprints.md). GitLab can host your code, planning or both. [Connect an issue to a branch and merge request](docs/user-guides/10-gitlab-collaboration.md) and [transfer work safely](docs/user-guides/12-resume-and-recovery.md).
+Choose one [backlog and planning mode](docs/user-guides/06-backlog-and-sprints.md). GitLab can host your code, planning or both. [Connect an issue to a branch and merge request](docs/user-guides/11-gitlab-collaboration.md) and [transfer work safely](docs/user-guides/13-resume-and-recovery.md).
 
 ## Validation status
 

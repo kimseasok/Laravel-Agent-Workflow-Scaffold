@@ -95,7 +95,7 @@ Each file is drafted by the role below. Where its usual maintainer (`maintained_
 | `known-constraints.md` | Budgets, thresholds, time limits, compliance obligations | software-architect for technical limits, product-manager for obligations to customers |
 | `decision-index.md` | Accepted ADRs | software-architect |
 | `documentation-index.md` | Where each kind of document lives | technical-writer. It is filled in here, once; step 8 adds what it writes |
-| `design-system.md` | Brand, design tokens, layouts, shared components, UI patterns, voice and tone | software-architect, from the frontend code (ui-ux-designer isn't part of setup) |
+| `design-system.md` | UI design mode, brand, design tokens, layouts, shared components, UI patterns, voice and tone | software-architect, from the frontend code (ui-ux-designer isn't part of setup) |
 
 Roles that write the same file run one after the other. Every Project decisions entry in the rule files (`.agents/rules/README.md`, Project decisions) gets a value with its source, or a `Q-n`.
 
@@ -111,6 +111,7 @@ Confirm the installer policy, recovery and retention with the user. Record durab
 
 - **Round 1, the root decisions.** The orchestrator brings the user the questions most other answers depend on: what the product is and who it's for, the tenancy model, where the user model and the tenant model live, and the stack (Laravel and PHP versions, database, frontend, hosting). These are asked first, alone. Root decisions the user gave up front were written into the drafts in step 3, with the user as their source: round 1 shows them back for confirmation, and asks only the rest.
 - **Round 2, the rest,** grouped by the context file each `Q-n` settles. Leave out questions that round 1 has answered.
+- In round 2 confirm the [UI design mode](../context/design-system.md#sources). Recommend `figma-required` when the user plans to design with the plugin. Record their choice and source. Agree on the library or supplied file, approved destination for design references (for example `docs/design/`), reviewers and access limits. Defer unknowns explicitly. Hold UI work until resolved. No choice authorizes a Figma write.
 - **ADRs.** software-architect writes an ADR from `.agents/templates/architecture/adr.md`, in this work item's `architecture-design.md`, for each decision the rules mark "(ADR)" that applies to the product (a decision written `N/A: not used yet`, or left at its rule's `Default:` with nothing yet using it, needs none), and for any other decision the user asks to compare options for ([rules README](../rules/README.md#project-decisions)). They aren't a separate work item, and the user decides each one.
 - **Laravel Boost.** If the survey found a `<laravel-boost-guidelines>` block, or this is a new app (a new Laravel app ships one, which step 5 merges in), ask once, in round 2, whether to use Laravel Boost. If `laravel/boost` isn't installed and the user doesn't want it, record that in `technology-stack.md`: agents then skip the block's instructions that need Boost's tools, and follow the rest where `.agents/` says nothing (`AGENTS.md`, Which instruction wins). Installing it is a development-only tool, recorded in `technology-stack.md`.
 - Each decision is written into its context file, with the user as its source. A decision the user defers stays as an open `Q-n`.

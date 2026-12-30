@@ -43,7 +43,7 @@ Check the running application the way users will use it, and sign off only when 
   - empty data and large data
   - special characters and non-Latin text
   - users in different time zones
-- **UI against `design.md`.** Check:
+- **UI against `design.md`.** In Figma modes replay each multi-screen journey and any supplied prototype on the actual build. For a single screen without a prototype check every approved state and interaction directly. Record the revision, tested frames, widths, results and failures in `qa-report.md`. Reopen affected checks on drift (`frontend.18`). Check:
   - every state, and the copy
   - responsive widths
   - a keyboard-only pass

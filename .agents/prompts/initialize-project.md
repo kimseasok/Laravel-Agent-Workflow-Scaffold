@@ -70,6 +70,8 @@ If GitLab is selected, confirm host and tracker choices separately with .agents/
 
 ## Where you'll be asked
 
+- During the second round, choose Figma required, Figma reference or specification only. Confirm how designers share approved sources. You can defer this choice until the first UI plan.
+
 - **Step 1:** if nobody has said what the product is and there's no approved PRD. You're advised to run [discover-product](discover-product.md) first.
 - **Step 4, round 1, gate G1:** the root decisions: what the product is and who it's for, the tenancy model, and the stack (Laravel and PHP versions, database, frontend, hosting).
 - **Step 3:** once, which optional areas the product uses now (billing, AI, realtime, an API, integrations, an admin panel, uploads). Rows for areas you don't use yet become `N/A: not used yet`, with no questions.

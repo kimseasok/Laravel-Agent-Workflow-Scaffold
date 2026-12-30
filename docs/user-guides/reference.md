@@ -38,11 +38,11 @@ Constraints: Preserve the approved catalog decisions. Leave scheduling out.
 Scope: Wait for my approval at G1. Finish planning at G2. Write no app code.
 ```
 
-At handoff, ask for the work ID, evidence for each condition and any unresolved questions. Bring the same goal and any new decisions to [resume-task](12-resume-and-recovery.md) if interrupted.
+At handoff, ask for the work ID, evidence for each condition and any unresolved questions. Bring the same goal and any new decisions to [resume-task](13-resume-and-recovery.md) if interrupted.
 
 ## Where files live
 
-These paths are relative to your project. See [recovery](12-resume-and-recovery.md) before changing folders or machines.
+These paths are relative to your project. See [recovery](13-resume-and-recovery.md) before changing folders or machines.
 
 | Looking for | Open |
 | --- | --- |
@@ -52,7 +52,7 @@ These paths are relative to your project. See [recovery](12-resume-and-recovery.
 | Product and sprint backlogs | **Delivery planning** in `.agents/context/project-overview.md` identifies the [one source](06-backlog-and-sprints.md). On-demand work can have none. |
 | A work item, its current writer and open questions | `status.md` in the selected store. The local default is `.agents/runtime/<date>-<slug>/`. |
 | Acceptance criteria and tasks | `requirements.md` defines each `AC-n`. Follow its ID into `tasks.md`, `test-report.md` and `qa-report.md` in that work item. |
-| GitLab issue and merge request evidence | [Team guide](10-gitlab-collaboration.md) and the approved project host |
+| GitLab issue and merge request evidence | [Team guide](11-gitlab-collaboration.md) and the approved project host |
 
 ## Who decides at each gate?
 
@@ -61,7 +61,7 @@ A gate is a checkpoint where work pauses until the evidence supports the next st
 | Feature gate | Who checks or decides | What to look for |
 | --- | --- | --- |
 | G1 · Scope | You | Agreed boundaries, requirements and resolved questions |
-| G2 · Design | Orchestrator | Reviewed design, diagrams, a task for each criterion and owners for pending documentation |
+| G2 · Design | Orchestrator | Reviewed design, [user visual approval in Figma modes](08-figma-before-development.md), diagrams, a task for each criterion and owners for pending documentation |
 | G3 · Build | Orchestrator | Completed tasks, passing full suite and a test for each criterion |
 | G4 · Review | Orchestrator | Independent reviews of code and documentation impact, resolved findings and passing continuous integration (CI) on the reviewed revision |
 | G5 · Acceptance | Orchestrator | Independent quality assurance (QA) evidence for every criterion |

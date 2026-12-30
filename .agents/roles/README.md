@@ -15,7 +15,7 @@ For GitLab work the orchestrator coordinates ownership and approved updates. Dev
 | 3 | [Business Analyst](business-analyst.md) | User stories, acceptance criteria, business rules, permissions, data, edge cases | `requirements.md` |
 | 4 | [Software Architect](software-architect.md) | How the change fits the existing app; decisions recorded as ADRs | `architecture.md` |
 | 5 | [Engineering Planner](engineering-planner.md) | Small, ordered tasks with one owner each; checks every acceptance criterion is covered | `tasks.md` |
-| 6 | [UI/UX Designer](ui-ux-designer.md) | Flows, screens, every state, copy, accessibility | `design.md` |
+| 6 | [UI/UX Designer](ui-ux-designer.md) | Flows, screens, states, accessibility and Figma handoff | `design.md` or a separate read-only review report |
 | 7 | [Database Engineer](database-engineer.md) | Migrations, indexes, models, factories, seeders, backfills | Code, plus a section in `implementation.md` |
 | 8 | [Backend Engineer](backend-engineer.md) | Routes, validation, authorization, business logic, jobs, API responses | Code, plus a section in `implementation.md` |
 | 9 | [Frontend Engineer](frontend-engineer.md) | The UI from `design.md`, on the project's Blade, Livewire or Inertia stack | Code, plus a section in `implementation.md` |
@@ -93,6 +93,10 @@ These are defined once, in [orchestrator.md](orchestrator.md); every role uses t
 - **Gates.** G1 to G6, as in the diagram above. You approve G1 (scope) and G6 (release); the orchestrator checks the others against the files. Each track uses only some gates ([orchestrator.md › Gates on each track](orchestrator.md#gates-on-each-track)).
 - **Branches.** Each work item has its own branch, `<type>/<YYYYMMDD>-<slug>`, with the type set by its track ([orchestrator.md › Branches](orchestrator.md#branches)).
 
+### Visual design responsibilities
+
+The UI designer prepares the specification. The orchestrator coordinates authorized Figma work and records the user's visual approval. A second UI/UX Designer [checks the design](ui-ux-designer.md#independent-ux-review) in a separate agent or fresh session before the user decides. Frontend builds from the approved sources. An independent reviewer compares the rendered UI and QA exercises it. Follow [design-ui](../skills/design-ui/SKILL.md#visual-approval).
+
 ### Diagram responsibilities
 
 The [visual modeling table](../rules/visual-modeling.md#rules) assigns each view to its author. The planner maps paths to tasks, the test engineer maps them to assertions and the writer checks published references. The orchestrator assigns independent visual inspection and checks evidence at the applicable checkpoint. The independent code reviewer verifies implementation drift with [diagram-review](../checklists/diagram-review.md).
@@ -133,7 +137,7 @@ The complete list of irreversible and outward-facing actions is the [request-app
 
 The orchestrator stops and asks you before the actions below. A role run as a separate agent never asks you itself: it returns a `NEEDS APPROVAL:` line, and the orchestrator asks. Each approval covers one action, unless you grant a standing approval for named actions, or your Go at G6 lists them ([request-approval](../skills/request-approval/SKILL.md)).
 
-- approving scope (G1) or a release (G6);
+- approving scope (G1), the exact reviewed design in Figma modes, or a release (G6);
 - any irreversible or outward-facing action: deploying, running migrations on a shared database, deleting data, rewriting git history, pushing, publishing, sending messages or spending money;
 - leaving a Medium or worse finding unfixed (only you can accept a risk).
 

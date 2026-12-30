@@ -30,7 +30,7 @@ Checks that a UI change matches `design.md`, works in every state, and is safe a
 ### Matches the design
 
 - [ ] **5.** Every screen implements every state in `design.md`: loading, empty, populated, partial, validation error, server error, no permission, success (`frontend.4`).
-- [ ] **6.** Copy, components and responsive behaviour match `design.md`. Any deviation is recorded in `implementation.md`.
+- [ ] **6.** Copy, components and responsive behaviour match `design.md`. Record deviations in `implementation.md`. For Figma work check the [comparison](../skills/design-ui/SKILL.md#build-and-compare) for every approved frame and repeat `--review` on this head. Hold G4 on any gap (`frontend.18`).
 
 ### Forms and actions
 

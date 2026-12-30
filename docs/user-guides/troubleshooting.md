@@ -11,7 +11,7 @@ Start with the last message and the folder where you ran the command. Keep the e
 | PHP cannot open `.agents/scripts/install.php` | Return to the scaffold root. Look for `.agents/SCAFFOLD`. Check [prerequisites and paths](01-getting-started.md). |
 | Destination missing | Check spelling. Use `--create --dry-run` for a new folder. Choose an existing writable parent. Review the path before removing `--dry-run`. |
 | Preview succeeded but no folder appeared | Expected. The preview makes no changes. Run the reviewed installation with the same options and destination. |
-| Destination already has `.agents/` | Open the project and check for `.agents/scaffold-manifest.json`. Follow the [upgrade guide](../../UPGRADING.md). Preserve decisions and runtime records. See [adding GitLab later](10-gitlab-collaboration.md#install-the-templates). |
+| Destination already has `.agents/` | Open the project and check for `.agents/scaffold-manifest.json`. Follow the [upgrade guide](../../UPGRADING.md). Preserve decisions and runtime records. See [adding GitLab later](11-gitlab-collaboration.md#install-the-templates). |
 | Installer rejects `composer.json` | Check that this is the Laravel project root. Inspect the file and [installer requirements](../../.agents/scripts/README.md#installphp) before retrying. |
 | Instructions or an ignore file already exist | Inspect the resulting changes, including the existing project guidance. Keep unrelated work intact. Verify effective ignore rules in Git. |
 
@@ -34,10 +34,10 @@ Start with the last message and the folder where you ran the command. Keep the e
 | A hook or Git guard blocks a commit | Check the Git root, effective ignore rules, tracked `.gitignore` or its staged copy and the staged diff. Follow [Git protection](../../.agents/scripts/README.md#git-guardphp). Never force-add ignored records or bypass hooks. |
 | No backlog appears | Check the [planning mode and source](06-backlog-and-sprints.md). A proposal writes nothing. An inaccessible external tracker needs access restored. |
 | A diagram is blank or the arrows disagree with the text | Keep the design open. Check the [source and local rendering](05-architecture-and-design.md#which-pictures-help), correct the example and ask another reader to trace it again. |
-| A reviewer cannot confirm a test or commit | Keep the gate open. Match the report to the exact revision, confirm the test environment is separate and obtain [fresh independent evidence](09-testing-and-review.md). |
-| Another session is active, or a clone has no records | [Recover the existing work](12-resume-and-recovery.md) before starting a new session. Ignored files stay on the original machine. |
-| GitLab changed since the preview, or an update timed out | Pause writes. Recheck the target, history, ownership and current values. [Reconcile before retrying](10-gitlab-collaboration.md#coordinate-a-real-update). |
-| A release check failed | Before deployment, pause the release. For a live failure, [handle the incident](13-maintenance-and-bug-fixes.md) and confirm the rollback authorization. |
+| A reviewer cannot confirm a test or commit | Keep the gate open. Match the report to the exact revision, confirm the test environment is separate and obtain [fresh independent evidence](10-testing-and-review.md). |
+| Another session is active, or a clone has no records | [Recover the existing work](13-resume-and-recovery.md) before starting a new session. Ignored files stay on the original machine. |
+| GitLab changed since the preview, or an update timed out | Pause writes. Recheck the target, history, ownership and current values. [Reconcile before retrying](11-gitlab-collaboration.md#coordinate-a-real-update). |
+| A release check failed | Before deployment, pause the release. For a live failure, [handle the incident](14-maintenance-and-bug-fixes.md) and confirm the rollback authorization. |
 
 **Still unsure?** Paste this message in the project chat.
 

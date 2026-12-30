@@ -313,6 +313,75 @@ function storageProblems(string $root, bool $scaffold): array
     return $problems;
 }
 
+/** Only visible, top-level Markdown can supply UI decisions and evidence. */
+function uiRecordText(string $text): ?string
+{
+    $visible = [];
+    $fence = null;
+    $comment = false;
+    foreach (explode("\n", $text) as $line) {
+        if ($fence !== null) {
+            if (preg_match('/^ {0,3}'.$fence[0].'{'.strlen($fence).',}[ \t]*$/D', $line)) {
+                $fence = null;
+            }
+            continue;
+        }
+        if (!$comment && preg_match('/^ {0,3}(`{3,}|~{3,})/', $line, $match)) {
+            $fence = $match[1];
+            continue;
+        }
+        // Only standalone comments are safe to skip. A mixed line can contain
+        // a visible frame, a veto or part of an evidence field. Reject the record.
+        if ($comment || str_contains($line, '<!--')) {
+            $body = ltrim($line);
+            if (!$comment) {
+                if (!str_starts_with($body, '<!--')) {
+                    return null;
+                }
+                $body = substr($body, 4);
+            }
+            $end = strpos($body, '-->');
+            if (str_contains($body, '<!--') || ($end !== false && trim(substr($body, $end + 3)) !== '')) {
+                return null;
+            }
+            $comment = $end === false;
+            continue;
+        }
+        if (!preg_match('/^(?: {4}| *\t)/', $line)) {
+            $visible[] = ltrim($line, ' ');
+        }
+    }
+    return $comment || $fence !== null ? null : implode("\n", $visible);
+}
+
+function uiUnresolved(string $value): bool
+{
+    $text = trim($value, " \n\r\t`*_");
+    return $text === '' || preg_match('~<[^>]*>|^(?:-+$|\?+$|(?:none|n/a|not applicable|not recorded|not reviewed|not approved|not checked|not verified|awaiting|rejected|withdrawn|revoked|failed|tbd|todo|pending|unknown|unverified|missing|deferred|blocked|open)(?=$|[\s:,.]))~i', $text);
+}
+
+/** Read a user-selected UI mode. Unset, ambiguous and template choices never imply a fallback. */
+function uiDesignMode(string $context): ?string
+{
+    if (!in_array(frontmatter($context)['status'] ?? '', ['draft', 'approved'], true)) {
+        return null;
+    }
+    $context = uiRecordText($context);
+    if ($context === null) {
+        return null;
+    }
+    preg_match_all('/^\|[ \t]*UI[ \t]+design[ \t]+mode[ \t]*\|([^\n]*)$/mi', $context, $matches);
+    if (count($matches[1]) !== 1) {
+        return null;
+    }
+    $row = array_map('trim', explode('|', $matches[1][0]));
+    if (count($row) !== 4 || $row[3] !== '' || trim($row[2], '`') !== 'frontend' || uiUnresolved($row[1])) {
+        return null;
+    }
+
+    return in_array($row[0], ['figma-required', 'figma-reference', 'specification-only'], true) ? $row[0] : null;
+}
+
 /** Concrete file paths in the Location column, relative to the project root. */
 function indexedFiles(string $line): array
 {

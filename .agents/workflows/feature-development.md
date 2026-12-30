@@ -14,7 +14,7 @@ Takes a request for new or changed behaviour from idea to production. It is the 
 **Not for.**
 
 - Behaviour that differs from what was intended: [bug-fix](bug-fix.md), started with the fix-bug prompt.
-- A small, low-risk change: [small-change](small-change.md), started with the make-small-change prompt.
+- An eligible non-UI change: [small-change](small-change.md), started with the make-small-change prompt.
 - A change to scope already approved, or to behaviour already shipped: [change-request](change-request.md), started with the request-change prompt. It re-enters this workflow.
 - A new module: [module-development](module-development.md), which uses this workflow for each feature.
 
@@ -22,7 +22,7 @@ Takes a request for new or changed behaviour from idea to production. It is the 
 
 ```text
 intake → PRD → specification ............................... G1 Scope (the user approves)
-→ technical design ∥ UI design → plan ....................... G2 Design
+→ technical design ∥ UI design → visual approval if needed → plan ....................... G2 Design
 → test plan → build → automated tests ....................... G3 Build
 → docs ∥ deployment notes → code review ∥ security review ... G4 Review
 → QA acceptance ............................................. G5 Acceptance
@@ -82,6 +82,8 @@ Database changes follow the design steps of [database-change](database-change.md
 
 If the UI changes, ui-ux-designer fills in `design.md` from `.agents/templates/design/ui-design.md`, reusing what `.agents/context/design-system.md` records. The two designs agree on routes and screen data through the orchestrator: run them one after the other if they can't exchange drafts.
 
+For changed screens, follow [design-ui](../skills/design-ui/SKILL.md#visual-approval). Confirm the mode in `.agents/context/design-system.md`. In either Figma mode map the approved journey to editable responsive frames. Require a working prototype for multi-screen journeys. For a single screen without one, inspect states and interactions directly. Assign [independent UX review](../roles/orchestrator.md#independent-ux-review). The orchestrator shows the user the exact revision and waits for explicit visual approval before planning the build. Record `UX-n` and `DEC-n` in `status.md` for Figma work. On rejection revise and repeat. Preserve the decision and durable references without publishing private links. For a non-UI change record why this step does not apply.
+
 **Who decides an ADR.** The user decides an ADR that sets or changes a project decision recorded in `.agents/context/`, adds a runtime dependency (`architecture.11`), costs money, or can't be undone. These go to the user now. The orchestrator accepts the rest at G2.
 
 ### 5. Plan (engineering-planner)
@@ -95,7 +97,8 @@ Map modeled paths to tasks and test expectations. The orchestrator runs [diagram
 **Gate G2 Design. The orchestrator checks:**
 
 - `architecture.md`, `tasks.md`, and `design.md` if the UI changes, are complete;
-- every AC maps to at least one task;
+- every AC maps to at least one task. Map UI tasks to the approved screens, states and applicable frame IDs.
+- For UI changes [check-ui.php](../scripts/README.md#check-uiphp) passes with `--plan`. Confirm independent UX review and the user's approval for the current revision in Figma modes. Missing access or evidence blocks G2.
 - [check-docs.php](../scripts/README.md#check-docsphp) passes with `--plan` and the orchestrator has verified coverage and each pending task. No blocker or missing destination remains.
 - any required threat model is reviewed;
 - every ADR the user decides is decided, and the orchestrator has accepted the rest;
@@ -107,6 +110,7 @@ Fill in `test-plan.md` from `.agents/templates/qa/test-plan.md`, with `test-case
 
 ### 7. Build (task owners)
 
+- Before building UI repeat `--plan` against the current design. Use [the approved visual source](../skills/design-ui/SKILL.md#build-and-compare) and the recorded stack. Stop on drift and revisit step 4.
 - Each owner takes their tasks from `tasks.md` in dependency order. Owners may work in parallel on independent tasks with disjoint files. Follow the plan for exclusive access to the Git index and for checks that share mutable test resources. If isolation is uncertain, run those operations one at a time.
 - Owners write tests for their own code, commit on the work item branch, and fill in their section of `implementation.md` from `.agents/templates/engineering/implementation-report.md`. An owner running as a separate agent alongside others returns their section, and the orchestrator adds it.
 - Once the relevant behavior is built, complete each planned documentation task before G3. The writer and context maintainers update the actual files and return evidence to the orchestrator for `status.md` and the task summary. Step 9 verifies the final result after tests.
@@ -146,6 +150,7 @@ Compare the actual change with the approved plan and Documentation impact in `st
 
 **Gate G4 Review. The orchestrator checks:**
 
+- For UI changes the independent reviewer ran `--review` and compared the implementation with the approved specification. Both Figma modes require evidence for every mapped frame on this commit. Hold G4 until differences are resolved.
 - the independent reviewer repeated `--feature` for the reviewed range and verified every row, missing updates and exclusions against the code. Record proof in `code-review.md`. Missing or unresolved coverage blocks approval even when no documentation changed.
 - the `code-review.md` verdict is Approve, on the commit now at the head of the branch (record-only commits after it don't count, as `orchestrator.md`'s G4 says);
 - neither review has an open Critical or High finding;
@@ -153,6 +158,8 @@ Compare the actual change with the approved plan and Documentation impact in `st
 - CI is green on that commit.
 
 ### 11. Acceptance (qa-engineer)
+
+In Figma modes replay each multi-screen journey and any supplied prototype in the application. For a single screen without a prototype, test its states and interactions directly. Record frame, revision, viewport and observed outcomes in `qa-report.md`. Reopen affected checks on drift.
 
 - Check every AC and every role in the running app, run the manual cases and regression scope, and fill in `qa-report.md` (Part B of `test-execution-report.md`).
 - Each bug goes back through steps 7 to 10 for its fix. qa-engineer then verifies it.

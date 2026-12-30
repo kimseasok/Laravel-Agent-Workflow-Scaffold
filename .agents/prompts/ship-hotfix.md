@@ -54,6 +54,8 @@ If a work item folder is named above, continue in it: read its status.md, and do
 
 At step 1, show me why this needs a hotfix rather than a normal bug fix, and wait for me to confirm before creating the branches.
 
+For a pending pre-build UX review in either Figma mode, assign a second ui-ux-designer who did not author the design. If separate agents are unavailable, stop before review and give me the Independent UX review assignment from .agents/roles/ui-ux-designer.md for a fresh session. Return the read-only report to the owning orchestrator on the same item. Verify the review and obtain my explicit design approval before proceeding.
+
 Run each step with the role the workflow names. Start each role as a separate agent, giving it its file from .agents/roles/, the work item folder and the inputs and output the step names. If you can't start separate agents, take on one role at a time by reading its file, and record the current role in status.md.
 
 Reviews and verification must come from an agent that didn't write the fix (.agents/workflows/independent-verification.md). If you can't start separate agents for them, stop before step 7's review. Tell me to run .agents/prompts/review-changes.md in a new session, and then .agents/prompts/resume-task.md to continue.
@@ -86,6 +88,8 @@ When you stop, tell me: the work item folder, the step reached, the cause with i
 | `<error message, log lines, alert, ...>` | Redact personal data, secrets and tokens before pasting |
 
 ## Where you'll be asked
+
+- For a visible fix in either Figma mode, approve the independently reviewed design before implementation. If setup or access is missing, consider an immediate non-UI mitigation separately.
 
 - **Step 1:** to confirm that this is a hotfix.
 - **Step 2:** before the base branch `hotfix/<version>-base` is pushed. You can grant a standing approval for pushing the hotfix branch and opening or updating its pull request.

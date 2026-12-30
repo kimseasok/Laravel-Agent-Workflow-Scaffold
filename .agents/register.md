@@ -10,15 +10,15 @@ The tables between the "generated" markers are built from each file's own frontm
 | Folder | Files | Contents |
 | --- | --- | --- |
 | [roles/](roles/README.md) | 18 | One per role, from orchestrator to release-manager |
-| [rules/](rules/README.md) | 26 | 440 numbered rules, cited as `<file>.<n>` |
+| [rules/](rules/README.md) | 26 | 441 numbered rules, cited as `<file>.<n>` |
 | [templates/](templates/README.md) | 35 | In 8 folders: architecture, design, engineering, operations, orchestration, product, qa, release |
 | [workflows/](workflows/README.md) | 19 | Routes from request to production, and the stages inside them |
 | [checklists/](checklists/README.md) | 21 | 481 items |
 | [prompts/](prompts/README.md) | 27 | Text to paste into a new agent session |
-| [context/](context/README.md) | 12 | The project's facts and decisions, holding all 139 rule decisions |
+| [context/](context/README.md) | 12 | The project's facts and decisions, holding all 140 rule decisions |
 | [skills/](skills/README.md) | 19 | Procedures, one `SKILL.md` each |
 | [runtime/](runtime/README.md) | - | Work item folders, created as work starts. Not counted, so that the register doesn't change with every work item |
-| [scripts/](scripts/README.md) | 16 | Scripts that install, check and maintain `.agents/`, run with PHP: build-register.php, check-agents.php, check-docs.php, check-writing.php, git-guard.php, gitlab-api.php, gitlab.php, install.php, lib.php, project-plan.php, render-diagrams.php, sync-skills.php, test-scripts.php, test-workflows.php, upgrade.php, validate-diagrams.php |
+| [scripts/](scripts/README.md) | 17 | Scripts that install, check and maintain `.agents/`, run with PHP: build-register.php, check-agents.php, check-docs.php, check-ui.php, check-writing.php, git-guard.php, gitlab-api.php, gitlab.php, install.php, lib.php, project-plan.php, render-diagrams.php, sync-skills.php, test-scripts.php, test-workflows.php, upgrade.php, validate-diagrams.php |
 <!-- end generated: totals -->
 
 Each folder also has a `README.md`. At the top level, [README.md](README.md) is the entry point and this file is the register. Outside `.agents/`, [AGENTS.md](../AGENTS.md) at the repository root is what agents read first, and it points them here. [CLAUDE.md](../CLAUDE.md) only imports `AGENTS.md`, for Claude Code.
@@ -33,7 +33,7 @@ Each folder also has a `README.md`. At the top level, [README.md](README.md) is 
 | [business-analyst.md](roles/business-analyst.md) | User stories, acceptance criteria, business rules, permissions, data, edge cases | `requirements.md` |
 | [software-architect.md](roles/software-architect.md) | How the change fits the existing app; decisions recorded as ADRs | `architecture.md` |
 | [engineering-planner.md](roles/engineering-planner.md) | Small, ordered tasks with one owner each; checks every acceptance criterion is covered | `tasks.md` |
-| [ui-ux-designer.md](roles/ui-ux-designer.md) | Flows, screens, every state, copy, accessibility | `design.md` |
+| [ui-ux-designer.md](roles/ui-ux-designer.md) | Flows, screens, states, accessibility and Figma handoff | `design.md` or a separate read-only review report |
 | [database-engineer.md](roles/database-engineer.md) | Migrations, indexes, models, factories, seeders, backfills | Code, plus a section in `implementation.md` |
 | [backend-engineer.md](roles/backend-engineer.md) | Routes, validation, authorization, business logic, jobs, API responses | Code, plus a section in `implementation.md` |
 | [frontend-engineer.md](roles/frontend-engineer.md) | The UI from `design.md`, on the project's Blade, Livewire or Inertia stack | Code, plus a section in `implementation.md` |
@@ -65,7 +65,7 @@ Each folder also has a `README.md`. At the top level, [README.md](README.md) is 
 | [domain-boundaries.md](rules/domain-boundaries.md) | How domain modules are defined, what each module exposes, and how modules may depend on and communicate with each other | 15 | 8 |
 | [events.md](rules/events.md) | How domain events and listeners are named, shaped, dispatched and handled, including cross-module contracts, after-commit dispatch and idempotent listeners | 13 | 6 |
 | [filament.md](rules/filament.md) | How Filament panels, resources, pages, actions, tables, uploads, imports/exports and plugins are built | 17 | 8 |
-| [frontend.md](rules/frontend.md) | How the customer-facing UI is built | 17 | 7 |
+| [frontend.md](rules/frontend.md) | How UI design is approved and implemented | 18 | 9 |
 | [git.md](rules/git.md) | How changes move through git | 12 | 11 |
 | [integrations.md](rules/integrations.md) | How the application talks to external systems | 21 | 7 |
 | [observability.md](rules/observability.md) | How the running application is made visible | 15 | 8 |
@@ -128,7 +128,7 @@ Each folder also has a `README.md`. At the top level, [README.md](README.md) is 
 | [code-review.md](workflows/code-review.md) | Reviews a diff, branch or uncommitted changes for correctness and rule compliance | Every track that changes code, at gate G4; Spike when a review is requested on its own | 10 |
 | [database-change.md](workflows/database-change.md) | Changes the schema or the data safely | Feature, Bug or Refactor / chore (as part of them); Bug for a stand-alone data fix | 10 |
 | [feature-development.md](workflows/feature-development.md) | The full route for new or changed behaviour | Feature | 18 |
-| [hotfix.md](workflows/hotfix.md) | Ships an urgent fix to production ahead of the regular release | Bug (expedited) | 14 |
+| [hotfix.md](workflows/hotfix.md) | Ships an urgent fix to production ahead of the regular release | Bug (expedited) | 15 |
 | [incident-management.md](workflows/incident-management.md) | Responds to a production incident or suspected security breach | Incident. Operational work, not a delivery track; its fixes run as their own work items, through hotfix, bug-fix or database-change | 10 |
 | [independent-verification.md](workflows/independent-verification.md) | Checks that claims about work are true, using someone who did not do it | Every track, wherever a fix or claim is checked; Spike when a verification is requested on its own | 5 |
 | [infra-change.md](workflows/infra-change.md) | Changes CI, environments, servers, production configuration or secrets | Infra / CI | 6 |
@@ -207,7 +207,7 @@ Each folder also has a `README.md`. At the top level, [README.md](README.md) is 
 | [architecture-context.md](context/architecture-context.md) | The project's structural decisions and conventions | 32 | software-architect |
 | [current-release.md](context/current-release.md) | The version scheme, release branch and tag naming, the versions now in each environment, deploy windows and freeze periods, and the release history | 2 | release-manager |
 | [decision-index.md](context/decision-index.md) | Every accepted architecture decision record (ADR), with its status | 0 | software-architect |
-| [design-system.md](context/design-system.md) | What the UI is built from | 1 | ui-ux-designer, frontend-engineer |
+| [design-system.md](context/design-system.md) | What the UI is built from | 2 | ui-ux-designer, frontend-engineer |
 | [documentation-index.md](context/documentation-index.md) | Where each kind of document lives | 4 | technical-writer |
 | [domain-glossary.md](context/domain-glossary.md) | The domain's terms and what they mean in each module, the tenant model's name and key, and the role list | 2 | business-analyst, product-manager, software-architect |
 | [domain-map.md](context/domain-map.md) | The modules, what each owns, their public APIs, the allowed dependencies between them, the events that cross module boundaries, and whether each model is central or tenant-owned | 2 | software-architect |
@@ -223,7 +223,7 @@ Each folder also has a `README.md`. At the top level, [README.md](README.md) is 
 | --- | --- |
 | [apply-rules](skills/apply-rules/SKILL.md) | Finds the rule files that apply to a role or a change, reads MUST and SHOULD correctly, resolves the project decisions a rule defers to from .agents/context/, cites rules by ID, and handles deviations and conflicts |
 | [design-diagrams](skills/design-diagrams/SKILL.md) | Select, draw and validate UML and related diagrams for scope, architecture, data, UI and infrastructure changes |
-| [design-ui](skills/design-ui/SKILL.md) | Designs a UI change as ui-ux-designer |
+| [design-ui](skills/design-ui/SKILL.md) | Design and review UI in Figma required, Figma reference or specification-only mode |
 | [estimate-work](skills/estimate-work/SKILL.md) | Forecast effort and available capacity for backlog selection, sprint changes or an interrupted plan |
 | [fill-context](skills/fill-context/SKILL.md) | Fills in or updates the project files in .agents/context/ |
 | [fill-template](skills/fill-template/SKILL.md) | Produces a work item document from its template in .agents/templates/ |

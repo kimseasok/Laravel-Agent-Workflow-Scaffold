@@ -83,6 +83,8 @@ Use the optional GitLab issue and merge request assets alongside the work item s
 | --- | --- | --- | --- |
 | [incident-report](operations/incident-report.md) | `incident-report.md` | devops-engineer, with every role involved | The post-incident review, once an incident is over |
 
+For Figma work link Visual handoff in `design.md`, UI approval in `status.md` and Visual comparison in `code-review.md` by work item ID, dated review and decision IDs, and the [design digest](../scripts/README.md#check-uiphp). Keep approved design references in the durable documentation index.
+
 ## Diagram placement
 
 Use [design-diagrams](../skills/design-diagrams/SKILL.md) inside existing artifacts. Scope views belong with requirements or the module brief, component and domain views with architecture, ER with the data model, user flow with UI design and deployment with the infrastructure plan. The implementation plan, test plan, implementation report and review trace these views to the work. The orchestrator records [diagram-review](../checklists/diagram-review.md) with the applicable gate.

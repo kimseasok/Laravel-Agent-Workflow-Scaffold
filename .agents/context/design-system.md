@@ -32,7 +32,14 @@ This file records where each thing is defined and how it is used. The values the
 | Decision | Value | Source | Rules |
 | --- | --- | --- | --- |
 | Where the design system is defined: a design file, brand guidelines, a component catalogue (for example Storybook), or only the code | <value> | <source> | `frontend` |
+| UI design mode | <value> | <source> | `frontend` |
 | Who approves changes to the brand or the design system | <value> | <source> | `frontend` |
+
+## Visual design agreement
+
+Choose the mode with the user at setup. Use the exact value in Sources. For a project using Figma before development, recommend `figma-required`. Choose `figma-reference` for a supplied, read-only file or `specification-only` for written designs. Missing access never selects a different mode. For a later change record the user's decision through the project decision process and revisit affected plans.
+
+For either Figma mode, use the design system source above to identify the authorized library or project and its safe location. Record token mappings and who can approve reuse or changes. Keep feature-specific frames and approved revisions in the project's [design documentation](documentation-index.md) and point to them from the work item. Never store credentials or private share links.
 
 ## Brand
 

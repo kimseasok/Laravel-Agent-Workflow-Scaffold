@@ -37,6 +37,8 @@ If any file in .agents/context/ still has status: template in its frontmatter, i
 
 Use .agents/skills/design-diagrams/SKILL.md for applicable scope and design views. Record exclusions and local validation results for the G1 and G2 checks. Map modeled paths to tasks without implementing them.
 
+For UI changes use .agents/skills/design-ui/SKILL.md. Confirm the project mode. After G1, in either Figma mode arrange independent UX review, then show me the exact revision and wait for my visual approval. Ask separately before each Figma write. Never edit a reference file. Keep plan-only scope and run check-ui.php --plan before G2. Stop on missing approval or access.
+
 Track Documentation impact in status.md using .agents/skills/manage-documentation/SKILL.md. At G1 show affected sources. At G2 run check-docs.php --plan with the record and hand off pending tasks, owners and destinations.
 
 Run feature-development from step 1 to gate G2, for this request:
@@ -44,6 +46,8 @@ Run feature-development from step 1 to gate G2, for this request:
 
 Background:
 <who asked and why, links or file paths with more detail, or "none">
+
+For a pending pre-build UX review in either Figma mode, assign a second ui-ux-designer who did not author the design. If separate agents are unavailable, stop before review and give me the Independent UX review assignment from .agents/roles/ui-ux-designer.md for a fresh session. Return the read-only report to the owning orchestrator on the same item. Verify the review and obtain my explicit design approval before proceeding.
 
 Run each step with the role the workflow names. Start each role as a separate agent, giving it its file from .agents/roles/, the work item folder and the inputs and output the step names (where the step names none, those its role file lists). If you can't start separate agents, take on one role at a time by reading its file, and record the current role in status.md.
 
@@ -67,6 +71,8 @@ Stop when gate G2 passes, or when you're waiting for me. When you stop, tell me:
 
 ## Where you'll be asked
 
+- After independent UX review approve or revise the specific Figma design before G2. File edits need separate permission.
+
 - **During the PRD and specification:** open `Q-n`s about scope, users and edge cases.
 - **Gate G1, scope:** you approve `brief.md` and `requirements.md`, or ask for changes.
 - **Step 4, design:** any ADR that sets or changes a recorded project decision, adds a runtime dependency, costs money or can't be undone. The orchestrator accepts the others at G2.
@@ -75,7 +81,7 @@ Stop when gate G2 passes, or when you're waiting for me. When you stop, tell me:
 
 - `brief.md` and `requirements.md`, with stories, acceptance criteria and business rules, approved by you.
 - `architecture.md`, with ADRs, contracts, a threat model and a change impact analysis where the workflow requires them.
-- `design.md` if the UI changes.
+- `design.md` if the UI changes, with approved frame references and UX evidence in Figma modes.
 - Applicable editable views in the scope and design files, with validation evidence and reasons for exclusions.
 - `tasks.md`, with every acceptance criterion covered by a task, and tasks that change the same files named.
 - The work item branch `feat/<work-item-id>`, created at intake, with the work item folder kept under the selected policy.

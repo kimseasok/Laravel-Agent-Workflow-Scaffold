@@ -21,9 +21,9 @@ For GitLab, record code hosting and recovery in the repository map. Record the p
 | 9 | [known-constraints](known-constraints.md) | Budgets, limits and obligations, the personal data inventory, and the critical user journeys | 29 | software-architect, product-manager, devops-engineer |
 | 10 | [decision-index](decision-index.md) | Every accepted ADR with its status, and decisions made before the index | 0 | software-architect |
 | 11 | [documentation-index](documentation-index.md) | Document and planning locations, and the changelog format | 4 | technical-writer |
-| 12 | [design-system](design-system.md) | Where the brand and design tokens are defined; layouts, breakpoints, shared components, UI patterns, voice and tone, email and admin panel styling | 1 | ui-ux-designer, frontend-engineer |
+| 12 | [design-system](design-system.md) | UI design mode, brand and token sources, layouts, breakpoints, components, UI patterns, voice, email and admin panel styling | 2 | ui-ux-designer, frontend-engineer |
 
-"Rule decisions" counts the Project decisions entries in `.agents/rules/` that name the file: 139 in all. Each one has a row in that file, with the rule files that depend on it.
+"Rule decisions" counts the Project decisions entries in `.agents/rules/` that name the file: 140 in all. Each one has a row in that file, with the rule files that depend on it.
 
 ## Status: template, draft, approved
 
@@ -89,6 +89,7 @@ When a fact changes, the same change updates its file (`documentation.8`), and [
 | Personal data stored | `known-constraints.md`, Personal data inventory | `constraints` | database-change |
 | A constraint, budget or obligation | `known-constraints.md` | `constraints` | The work item that learns of it, with your decision |
 | A document's location | `documentation-index.md` | `index` | technical-writer, in the work item that moves it |
+| UI design mode | `design-system.md` | `ui` | Confirm with the user at setup or before planning UI. Revisit existing approvals when the user changes the mode |
 | A layout, shared component, UI pattern, token group or voice guideline | `design-system.md` | `ui` | The work item that adds it: ui-ux-designer lists it in `design.md`, and frontend-engineer records it once built |
 | A release | `current-release.md` | `release` | release-management, step 9 |
 

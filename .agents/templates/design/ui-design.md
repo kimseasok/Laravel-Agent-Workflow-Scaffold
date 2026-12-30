@@ -22,6 +22,7 @@ Says how users move through the change and what every screen shows in every stat
 - Keep every heading. If a section does not apply, write "None" and say why.
 - Don't guess. A fact you can't confirm from the request, the code, the work item or `.agents/context/` becomes a `Q-n` in `status.md`.
 - Use the IDs and severity scale in `.agents/roles/orchestrator.md`, and cite rules by ID, for example `frontend.7`.
+- Follow [visual approval](../../skills/design-ui/SKILL.md#visual-approval). In specification-only mode keep only Mode under Visual handoff. In Figma modes give a safe file alias, stable revision, designer alias and prototype entry frame. Use `single-screen` only for one screen without a prototype. Check its states directly. Mark the completed design `Ready for G2` or `Ready for fix` before fingerprinting. Use plain cells with one unique frame per visual target. Give additional ACs, prototype entries and shared states in the screen notes.
 - **Start from what exists.** Reuse the layouts, components and patterns recorded in `.agents/context/design-system.md`, or found in the code. A new component says why no existing one fits (`frontend.2`).
 - **Actions come from the permissions matrix** in `requirements.md`. Hiding an action only changes what is shown; the server still enforces the rule (`authorization.2`).
 - **Every screen lists all eight states** (`frontend.4`). A state that can't occur on a screen says "N/A" and why, for example "N/A: the page has no data to load".
@@ -37,7 +38,7 @@ Says how users move through the change and what every screen shows in every stat
 # Design: <title>
 
 - Work item: <YYYYMMDD-slug>
-- Status: Draft | Ready for G2 | Passed G2 on <date>
+- Status: Draft | Ready for G2 | Passed G2 on <YYYY-MM-DD> | Ready for fix
 - Scope: <the whole change | only the flows and screens the fix changes, listed>
 - Inputs: requirements.md (<US-n list>, permissions matrix), architecture.md, .agents/context/design-system.md
 - Design system: <approved | draft, with open entries raised as Q-n | template, with gaps raised as Q-n>
@@ -64,6 +65,18 @@ Says how users move through the change and what every screen shows in every stat
 | --- | --- | --- | --- | --- |
 | <screen> | <route name, path> | New / Changed | Tenant / Central | <Flow n> |
 
+## Visual handoff
+
+- Mode: <figma-required, figma-reference or specification-only>
+- File: <external:safe-file-alias>
+- Revision: <stable version or snapshot ID>
+- Designer: <safe alias>
+- Prototype start: <mapped frame ID or single-screen>
+
+| Screen | Criterion | Width | State | Frame |
+| --- | --- | --- | --- | --- |
+| <exact inventory name> | <AC-n or BUG-n> | <CSS pixels as an integer> | <state> | <node ID such as 12:34> |
+
 ## Screens
 ### <Screen name> (<route name>)
 - Purpose: <what the user does here>
@@ -73,6 +86,7 @@ Says how users move through the change and what every screen shows in every stat
   <text wireframe>
   ```
 
+- Visual references: <approved frame links or safe references, flows, interactions, state coverage, token and component mappings, or specification only>
 - Components: <existing component and its path> | New: <name, see New components>
 - Data shown: <field, its source (model attribute, or API or prop field in architecture.md), display format>
 - Actions and who sees them:
@@ -133,6 +147,7 @@ Every user-facing string, in the voice recorded in design-system.md, using the t
 
 - Check the applicable views, traceability and specific exclusions against [visual modeling](../../rules/visual-modeling.md). Report missing syntax evidence.
 
+- Confirm the project mode and return the source revision and frame coverage for independent review where applicable (`frontend.18`).
 - Every story with a UI (`US-n`) has a flow, and every flow names its stories.
 - Every screen in the inventory has a section, with all eight states filled in, or "N/A" and why.
 - Every action matches the permissions matrix in `requirements.md`.

@@ -6,7 +6,7 @@ Both [the feature list](02-start-with-features.md) and [the conversation](03-sta
 
 ## Finish discovery
 
-At [discovery step 6](../../.agents/workflows/product-discovery.md#6-the-users-approval), review the product brief and findings together. Decide whether to approve, request changes or stop. Answer outstanding questions by ID. If your session ended, [resume the same discovery item](12-resume-and-recovery.md) before starting setup.
+At [discovery step 6](../../.agents/workflows/product-discovery.md#6-the-users-approval), review the product brief and findings together. Decide whether to approve, request changes or stop. Answer outstanding questions by ID. If your session ended, [resume the same discovery item](13-resume-and-recovery.md) before starting setup.
 
 Once you approve, step 7 preserves the approved brief and capability map. If the documentation index is still a template, agree their location with the agent. This walkthrough uses two **example project paths**.
 
@@ -40,7 +40,7 @@ creating remotes, pushing or merging. Show the setup checks and any blockers.
 ## Expect two rounds of decisions
 
 1. **Product and platform.** Confirm who uses the product, how stores are isolated, model locations, Laravel and PHP versions, database, frontend and hosting. Ask for trade-offs if you don’t know. A preferred tool in a feature list still needs a decision.
-2. **Remaining questions.** Confirm tooling, documentation locations, approvals, recovery and planning. Choose [on-demand or team planning](06-backlog-and-sprints.md) here. The simplest option for one feature is on-demand with no backlog. If you need GitLab, check [the team guide](10-gitlab-collaboration.md) before deciding.
+2. **Remaining questions.** Confirm tooling, documentation locations, approvals, recovery and planning. Choose [on-demand or team planning](06-backlog-and-sprints.md) here. The simplest option for one feature is on-demand with no backlog. If you need GitLab, check [the team guide](11-gitlab-collaboration.md) before deciding.
 
 > **Agent** — The specification suggests Filament or React. Which is approved?
 >

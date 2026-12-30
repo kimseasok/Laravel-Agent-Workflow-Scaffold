@@ -34,6 +34,8 @@ The last column lists explicit **Gate** paragraphs and the steps where they appe
 | 18 | [infra-change](infra-change.md) | CI, environments, servers, production configuration and secret rotation | Infra / CI | G2 (2), G4 (4) |
 | 19 | [project-management](project-management.md) | Roadmap, backlog, sprint, flow and status | Docs, Spike or read-only | — |
 
+For visible application changes use the Feature or Bug route in every mode. The [independent UX review handoff](../roles/orchestrator.md#independent-ux-review) applies in both Figma modes, including visible hotfixes. Multi-screen journeys need a working prototype. A single screen can be checked directly.
+
 ## How the workflows connect
 
 ```text
@@ -54,6 +56,8 @@ security-audit, qa-audit → remediation through hotfix | bug-fix | refactoring
 
 [Documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact) follows discovery through setup and features through delivery. Each work item retains its own record. Pass durable references between items.
 
+UI features and visible fixes follow [design-ui](../skills/design-ui/SKILL.md#visual-approval). Visual approval happens within design, before G2 or the fix. Compare the running UI with the approved source before G4.
+
 ## Choosing a workflow
 
 | If the request is | Use |
@@ -62,7 +66,7 @@ security-audit, qa-audit → remediation through hotfix | bug-fix | refactoring
 | "Start using these agents on this repository" | [project-initialization](project-initialization.md) |
 | "Which tenancy package, billing provider or module structure should we use?" | [architecture-design](architecture-design.md) |
 | "Add or change this behaviour" | [feature-development](feature-development.md) |
-| "Fix this label", "change this message" or "update the docs", within the eligibility list | [small-change](small-change.md) |
+| "Correct an internal log message" or "update the docs", within the eligibility list | [small-change](small-change.md) |
 | "Add a new part of the domain, with its own data and rules" | [module-development](module-development.md) |
 | "This doesn't work as it should" | [bug-fix](bug-fix.md), or [hotfix](hotfix.md) if production can't wait |
 | "Change what we agreed" or "change how this shipped feature works" | [change-request](change-request.md) |
@@ -110,11 +114,11 @@ Use [design-diagrams](../skills/design-diagrams/SKILL.md) for applicable scope a
 | product-discovery | Approving the PRD; the context updates that follow |
 | project-initialization | Every open project decision; approving the context files and the setup; repository settings |
 | architecture-design | ADRs that make or change a project decision, cost money, or can't be reversed |
-| feature-development | G1 Scope; G6 Release; ADRs as above |
+| feature-development | G1 scope, Figma visual approval when applicable, G6 release and ADRs as above |
 | module-development | The module's scope; the ADR that adds the module |
 | change-request | Approving, rejecting or deferring the change; G1 again |
-| bug-fix | Reproducing against production; intended behaviour, when the answer changes what was built |
-| hotfix | Whether it is a hotfix; fixing without reproducing; G6 Release |
+| bug-fix | Reproduction against production, changed behavior and applicable Figma approval |
+| hotfix | Hotfix eligibility, fixing without reproduction, applicable Figma approval and G6 release |
 | database-change | Running migrations or data fixes on a shared database, after seeing the dry run |
 | security-audit, qa-audit | Scope and limits; the priority of remediation work |
 | release-management | Go or No-go; advance approval to roll back; merging, tagging and releasing; who deploys |

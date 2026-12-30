@@ -1,4 +1,4 @@
-[Tutorial home](README.md)  /  Chapter 09  /  [Troubleshooting](troubleshooting.md)
+[Tutorial home](README.md)  /  Chapter 10  /  [Troubleshooting](troubleshooting.md)
 
 # Check the review before you merge
 
@@ -50,4 +50,4 @@ If you ran a separate review session, have it finish the reports and release its
 
 Confirm G5 in `status.md` and check the merge still covers the accepted code. A new code push requires fresh evidence. The [G4 rule](../../.agents/roles/orchestrator.md#gates) defines a narrow exception for record-only changes. Approve the specific merge separately from any push, posted comment or release.
 
-**Next** · [Check GitLab evidence](10-gitlab-collaboration.md) if applicable, or [prepare the release](11-release-and-deployment.md).
+**Next** · [Check GitLab evidence](11-gitlab-collaboration.md) if applicable, or [prepare the release](12-release-and-deployment.md).

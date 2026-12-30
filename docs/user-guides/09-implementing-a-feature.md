@@ -1,4 +1,4 @@
-[Tutorial home](README.md)  /  Chapter 08  /  [Troubleshooting](troubleshooting.md)
+[Tutorial home](README.md)  /  Chapter 09  /  [Troubleshooting](troubleshooting.md)
 
 # Build the approved feature
 
@@ -20,7 +20,9 @@ Use independent review and QA. Ask me before each external action or merge.
 Stop at the workflow's merge boundary. Do not release.
 ```
 
-The prompt covers build, review, acceptance and merge. When the agent can run independent roles, these can happen in one coordinated workflow. You only need a separate review session if the agent stops for one. Read [the review guide](09-testing-and-review.md) before granting merge approval.
+The prompt covers build, review, acceptance and merge. When the agent can run independent roles, these can happen in one coordinated workflow. You only need a separate review session if the agent stops for one. Read [the review guide](10-testing-and-review.md) before granting merge approval.
+
+In either Figma mode, confirm the [approved design revision](08-figma-before-development.md#approve-or-request-a-change) still matches the current source. If it changed, return to visual review.
 
 ## Follow the work
 
@@ -43,6 +45,6 @@ Trace **AC-3 → T-3, T-1 and T-2 → automated test → manual check TC-3**. An
 >
 > **You** — Add the missing old-link case for AC-3. Rerun the full suite and update the evidence before G3.
 
-If a requested extra such as scheduled publishing appears during the build, pause that part. Use [request-change](../../.agents/prompts/request-change.md) to assess scope. If the session stops unexpectedly, [recover it](12-resume-and-recovery.md) instead of starting a second build.
+If a requested extra such as scheduled publishing appears during the build, pause that part. Use [request-change](../../.agents/prompts/request-change.md) to assess scope. If the session stops unexpectedly, [recover it](13-resume-and-recovery.md) instead of starting a second build.
 
-**Next** · [Inspect the review and acceptance evidence](09-testing-and-review.md)
+**Next** · [Inspect the review and acceptance evidence](10-testing-and-review.md)

@@ -129,7 +129,7 @@ Also work through each checklist whose area the change touches:
 
 ## Small change profile
 
-On the Small change track (`orchestrator.md`, Tracks), review against these items instead of the whole list. The eligibility list in `.agents/workflows/small-change.md` already rules out migrations, routes, permissions, jobs, events, models, dependencies beyond a patch release, contracts, env vars, configuration and sensitive areas.
+On the Small change track (`orchestrator.md`, Tracks), review against these items instead of the whole list. The eligibility list in `.agents/workflows/small-change.md` already rules out visible application UI changes, migrations, routes, permissions, jobs, events, models, dependencies beyond a patch release, contracts, env vars, configuration and sensitive areas.
 
 | Section | Items | Note |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ On the Small change track (`orchestrator.md`, Tracks), review against these item
 | Git, conventions, events and realtime | 31, 32, 33 | 34 to 36 are N/A: events, realtime and Filament updates are outside eligibility |
 
 - A whole section may be marked N/A with one reason, instead of a reason for each item.
-- Area checklists are not used. If the change needs one beyond its own tests, copy or documentation, it isn't a small change: tell the orchestrator.
+- Area checklists are not used. If the change needs one beyond its own tests or documentation, it isn't a small change: tell the orchestrator.
 - Record the result as usual, naming the profile: `code-review (small-change profile): <a> yes, <b> N/A (sections or items and reasons), <c> no (finding IDs)`.
 
 ## Related

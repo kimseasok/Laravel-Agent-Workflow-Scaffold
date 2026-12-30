@@ -32,7 +32,9 @@ GitLab projects check issue ownership and sprint membership during planning and 
 | 20 | [diagram-review](diagram-review.md) | Are the right diagrams present, validated and consistent with the implementation? | 12 | G1, G2 or equivalent design review and affected code review |
 | 21 | [project-planning](project-planning.md) | Can the team act on this plan and verify its results? | 7 | Planning, selection, review and reporting |
 
-Together they hold 481 numbered items, 5 of them retired, and cite every one of the 440 rules at least once.
+Together they hold 481 numbered items, 5 of them retired, and cite every one of the 441 rules at least once.
+
+Use the small-change profile only for non-UI edits. For feature UI and visible fixes, check [visual approval](../skills/design-ui/SKILL.md#visual-approval) before building. Include the independent rendered comparison in frontend review for both Figma modes.
 
 ## When each checklist runs
 
@@ -149,7 +151,7 @@ These are defaults the checklists set. They aren't written down in the rules or 
 
 ## Rule coverage
 
-Every one of the 440 rules is cited by at least one checklist item that isn't retired. A checklist item is the check made on every change; the rule file's "How to check" section says how to check the rule in more depth.
+Every one of the 441 rules is cited by at least one checklist item that isn't retired. A checklist item is the check made on every change; the rule file's "How to check" section says how to check the rule in more depth.
 
 When a rule is added, add an item for it to the checklist of its area in the same change, after the last item.
 

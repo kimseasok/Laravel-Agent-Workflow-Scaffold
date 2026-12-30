@@ -53,7 +53,7 @@ Example for plan-feature. The goal is to let a billing clerk export invoices. Su
 | 16 | [repair-data](repair-data.md) | database-change | Steps 1 and 3–7, with the staging run | Data in a shared environment is wrong and needs repairing |
 | 17 | [ship-hotfix](ship-hotfix.md) | hotfix | The whole workflow, including the release | A Critical or High bug in production can't wait for the next release |
 | 18 | [handle-incident](handle-incident.md) | incident-management | Steps 1–6 and 8–9; the fix runs in its own session | Production is down or degraded, data is corrupted, a deploy failed, or you suspect a breach |
-| 19 | [make-small-change](make-small-change.md) | small-change | Steps 1–4, the whole workflow, up to the merge | A copy or label change, a small fix whose cause you know, a small refactor in one class, or a documentation change, that meets the eligibility list |
+| 19 | [make-small-change](make-small-change.md) | small-change | Steps 1–4, the whole workflow, up to the merge | An eligible non-UI fix, small refactor or documentation change |
 | 20 | [change-infrastructure](change-infrastructure.md) | infra-change | Steps 1–8, the whole workflow, each apply with its own approval | CI, an environment, a server, the deploy pipeline or production configuration changes, or a secret needs rotating |
 | 21 | [plan-project](plan-project.md) | project-management | Step 1 | Plan product goals, epics, milestones and risks |
 | 22 | [refine-backlog](refine-backlog.md) | project-management | Step 2 | Prioritize and refine the product backlog |
@@ -99,6 +99,10 @@ Every prompt ends by naming the prompt to run next.
 
 Discovery, planning, implementation and resumption share [Documentation impact](../skills/manage-documentation/SKILL.md#track-documentation-impact). Inspect the durable destinations and pending tasks at each stop. Independent reviewers check for missing changes before approval.
 
+For UI changes [plan-feature](plan-feature.md) includes [visual approval](../skills/design-ui/SKILL.md#visual-approval) before G2 when Figma applies. Use [implement-feature](implement-feature.md) only after planning. Visible fixes follow the same approval within [fix-bug](fix-bug.md).
+
+For both Figma modes, a separate UI/UX Designer performs [read-only UX review](../roles/ui-ux-designer.md#independent-ux-review) before the user decides. When delegation is unavailable, use the assignment there in a fresh session and return the report to the orchestrator.
+
 ## Choosing a prompt
 
 | If you want to | Use |
@@ -107,7 +111,7 @@ Discovery, planning, implementation and resumption share [Documentation impact](
 | Work out what to build | [discover-product](discover-product.md) |
 | Decide the stack, tenancy model or module structure | [design-architecture](design-architecture.md) |
 | Add or change a feature | [plan-feature](plan-feature.md), then [implement-feature](implement-feature.md) |
-| Make a small change: copy, a label, a known small fix, or docs | [make-small-change](make-small-change.md) |
+| Make an eligible non-UI change or update documentation | [make-small-change](make-small-change.md) |
 | Add a new module | [implement-module](implement-module.md) |
 | Fix a bug | [fix-bug](fix-bug.md) |
 | Fix production now | [ship-hotfix](ship-hotfix.md) |
@@ -150,7 +154,7 @@ Read-only planning previews and status queries skip role launches and writes. Re
 - **Keep reviews independent.** Reviews and verification come from an agent that didn't write the work. A session that can't start one stops, and names the prompt to run in a new session.
 - **Don't guess.** Check versions, packages and behaviour in the code and context. Missing or conflicting information becomes a `Q-n`.
 - **Ask before acting outward.** Use the complete action table in [request-approval](../skills/request-approval/SKILL.md#actions-that-need-approval). One-off approvals expire when their session ends. Follow the recorded exceptions in that procedure for standing approvals, a G6 Go, and advance rollback approval.
-- **Stop at your decisions.** These are gates G1 and G6, ADRs that need you, accepted risks, and Critical findings, which come to you at once.
+- **Stop at your decisions.** Decide scope at G1, visual approval in Figma modes, release at G6, applicable ADRs and accepted risks. Critical findings come to you at once.
 - **Record and report.** Keep `status.md` current. On stopping, report the work item folder, the last gate passed, the questions for you and the prompt to run next.
 
 Prompts that continue existing work check the recorded state against the files and the repository, rather than trusting `status.md`. These are implement-feature, prepare-release, verify-implementation and resume-task.

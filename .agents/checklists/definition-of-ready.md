@@ -35,7 +35,7 @@ Work starts only when the builders will not have to guess. The orchestrator runs
 - [ ] **8.** Every significant choice has an ADR, and every ADR that needs the user is decided (`architecture.11`, `architecture.12`).
 - [ ] **9.** A new or changed API has an API contract (`api.13`). Every event another module consumes has an event contract (`events.11`).
 - [ ] **10.** A threat model exists and security-reviewer has reviewed it, where `security.23` applies.
-- [ ] **11.** If the UI changes, `design.md` covers every screen, every state (`frontend.4`), all copy and accessibility notes.
+- [ ] **11.** If the UI changes, `design.md` covers every screen, every state (`frontend.4`), all copy and accessibility notes. Verify [UI mode and approval](../skills/design-ui/SKILL.md#visual-approval) with `--plan`. In Figma modes require the reviewed revision, independent UX evidence and the user’s explicit approval (`frontend.18`).
 - [ ] **12.** A change to shipped behaviour, data or contracts has a change impact analysis.
 - [ ] **13.** Database changes have a compatibility plan: compatible with running code, or expand and contract across releases (`database.4`).
 - [ ] **14.** Every project decision the work depends on is recorded in `.agents/context/`, not left as an assumption.

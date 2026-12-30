@@ -1,4 +1,4 @@
-[Tutorial home](README.md)  /  Chapter 12  /  [Troubleshooting](troubleshooting.md)
+[Tutorial home](README.md)  /  Chapter 13  /  [Troubleshooting](troubleshooting.md)
 
 # Resume after a restart or transfer work
 

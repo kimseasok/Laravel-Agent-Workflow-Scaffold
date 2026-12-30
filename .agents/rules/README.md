@@ -19,7 +19,7 @@ Each file covers one concern, such as tenancy, billing or deployment. Every rule
 | 9 | [events](events.md) | Naming, payloads, dispatching after commit, idempotent listeners, contracts between modules | 13 |
 | 10 | [queues](queues.md) | Idempotent jobs, retries, timeouts, uniqueness, tenant context, scheduled tasks, workers | 20 |
 | 11 | [realtime](realtime.md) | Broadcasting, tenant-scoped channel names and authorization, small payloads, clients that cope with missed messages | 12 |
-| 12 | [frontend](frontend.md) | The customer-facing UI: one stack, shared components, every state, accessibility, frontend security, localisation | 17 |
+| 12 | [frontend](frontend.md) | UI design approval, Figma handoff, stack, shared components, states, accessibility, security and localisation | 18 |
 | 13 | [filament](filament.md) | Panel access, policy-based authorization, tenant scoping, thin UI code, uploads, imports, exports, plugins | 17 |
 | 14 | [integrations](integrations.md) | Provider clients, timeouts and retries, credentials, inbound and outbound webhooks, SSRF, testing without the network | 21 |
 | 15 | [ai-safety](ai-safety.md) | What data may reach a model provider, prompt injection, untrusted output, tool permissions, human review, cost, evals | 21 |
@@ -35,7 +35,7 @@ Each file covers one concern, such as tenancy, billing or deployment. Every rule
 | 25 | [diagram-quality](diagram-quality.md) | Layout, human-viewable previews, automated checks and visual sign-off | 5 |
 | 26 | [project-planning](project-planning.md) | Backlog, delivery modes, capacity, sprints, reporting and evidence | 7 |
 
-That is 440 rules in all. Tenancy, billing, realtime, Filament and AI each have their own file, so projects can apply them where relevant. How each one is implemented (package, provider, driver, version) is left to the project; see [Project decisions](#project-decisions).
+That is 441 rules in all. Tenancy, billing, realtime, Filament and AI each have their own file, so projects can apply them where relevant. How each one is implemented (package, provider, driver, version) is left to the project; see [Project decisions](#project-decisions).
 
 ## Which rules each role follows
 
@@ -48,11 +48,11 @@ Each file's `applies_to` frontmatter lists the roles that must follow it. A role
 
 | Role | Core: every task | Area: when the task touches it |
 | --- | --- | --- |
-| [Orchestrator](../roles/orchestrator.md) | git | visual-modeling, diagram-quality, project-planning |
+| [Orchestrator](../roles/orchestrator.md) | git | frontend, visual-modeling, diagram-quality, project-planning |
 | [Product Manager](../roles/product-manager.md) | None | ai-safety, billing, project-planning |
 | [Business Analyst](../roles/business-analyst.md) | authorization | ai-safety, billing, performance, visual-modeling, diagram-quality, project-planning |
 | [Software Architect](../roles/software-architect.md) | architecture, domain-boundaries, tenancy, security, documentation | ai-safety, api, authentication, authorization, billing, database, events, filament, integrations, observability, performance, queues, realtime, visual-modeling, diagram-quality |
-| [Engineering Planner](../roles/engineering-planner.md) | architecture, domain-boundaries, tenancy | visual-modeling, diagram-quality, project-planning |
+| [Engineering Planner](../roles/engineering-planner.md) | architecture, domain-boundaries, tenancy | frontend, visual-modeling, diagram-quality, project-planning |
 | [UI/UX Designer](../roles/ui-ux-designer.md) | frontend | visual-modeling, diagram-quality |
 | [Database Engineer](../roles/database-engineer.md) | database, tenancy, security, coding-standards, testing, git | architecture, deployment, documentation, domain-boundaries, performance, visual-modeling, diagram-quality |
 | [Backend Engineer](../roles/backend-engineer.md) | architecture, coding-standards, tenancy, security, testing, git | Every other file, by area |

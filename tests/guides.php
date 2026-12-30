@@ -7,6 +7,26 @@ require __DIR__.'/fixtures.php';
 // Match examples against fixed commands. Never pass shell text from Markdown to a shell.
 $root = dirname(__DIR__);
 $guides = "$root/docs/user-guides";
+$index = file_get_contents("$guides/README.md");
+$chapters = array_diff(array_map('basename', glob("$guides/*.md")), ['README.md', 'reference.md', 'troubleshooting.md']);
+preg_match_all('~\[(\d{2}) · [^\]\n]+\]\(([^)]+)\)~', $index, $links, PREG_SET_ORDER);
+foreach ($links as [, $label, $target]) {
+    if (!in_array($target, $chapters, true) || !str_starts_with($target, "$label-")) {
+        throw new RuntimeException("Check the tutorial index link for chapter $label: $target");
+    }
+}
+foreach (array_values($chapters) as $i => $file) {
+    $number = sprintf('%02d', $i + 1);
+    $page = file_get_contents("$guides/$file");
+    if (!str_starts_with($file, "$number-") || !preg_match('/^[^\n]*\bChapter '.$number.'\b/', $page)) {
+        throw new RuntimeException("Check chapter $number in the filename and first line of $file");
+    }
+    if (!in_array($file, array_column($links, 2), true)) {
+        throw new RuntimeException("Missing numbered tutorial link for $file");
+    }
+}
+echo 'PASS '.count($chapters)." consecutive guide numbers, chapter headers and index links\n";
+
 $examples = [];
 foreach (["$root/README.md", ...glob("$guides/*.md")] as $file) {
     $page = file_get_contents($file);

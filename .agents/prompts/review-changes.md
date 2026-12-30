@@ -49,6 +49,8 @@ Also run security-reviewer, with .agents/roles/security-reviewer.md and .agents/
 
 For Docs reviews, including approved discovery, use an independent subject owner as specified in .agents/workflows/small-change.md step 3. This reviewer takes the place of code-reviewer.
 
+For UI features and visible fixes use .agents/skills/design-ui/SKILL.md. Verify the approved design revision, compare the running UI and record the evidence. Run check-ui.php --review on the reviewed revision. Block G4 on missing evidence or visual differences.
+
 Check for omitted documentation even if no documents changed. For features and approved discovery, independently run the applicable check in .agents/scripts/README.md under check-docs.php. Verify the record, approved sources and every exclusion against the reviewed range before approving.
 
 On a delivery track, once gate G4 passes, the work item's QA acceptance step can run in this session too, as qa-engineer with .agents/roles/qa-engineer.md, for gate G5. Take on one role at a time, each writing its own report, and record each switch of role in status.md.

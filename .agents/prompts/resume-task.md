@@ -48,6 +48,7 @@ Before you continue:
 4. Check the recorded state against the evidence, rather than trusting status.md:
    - compare Outcomes with the original request, amendments and current evidence. For older records, reconstruct missing rows from the request and decisions. Recheck any older Met state against the completion audit before converting it to Completed. Flag any uncertainty;
    - the branch and commits it names exist;
+   - for UI work follow .agents/skills/design-ui/SKILL.md. Recheck the mode and last applicable UI check. Reopen the source in Figma modes. Confirm prior writes before retrying, and recheck access, approval and version. Hold on drift. A planning stop still applies.
    - for discovery and features reconcile Documentation impact with the approved sources, tasks and current diff. Recover missing rows from evidence. Recheck the last applicable phase using .agents/skills/manage-documentation/SKILL.md. Keep pending tasks and stop on unresolved gaps.
    - the files it says were written exist, and meet the "Done when" list of the role that wrote them;
    - the conditions of the last gate it says passed still hold, including the full test suite if G3 or a later gate passed;
@@ -55,6 +56,8 @@ Before you continue:
 5. Tell me in a few lines where the work stands, and anything that didn't match the record.
 
 If anything didn't match the record, or a question for me is still open, stop there and wait for me. Otherwise resume the first unfinished action within the recorded scope, including partial steps. If the stopping point has been reached, report it and the next prompt without advancing. If the original limit is unclear, ask before extending the work.
+
+For a pending pre-build UX review in either Figma mode, assign a second ui-ux-designer who did not author the design. If separate agents are unavailable, stop before review and give me the Independent UX review assignment from .agents/roles/ui-ux-designer.md for a fresh session. Return the read-only report to the owning orchestrator on the same item. Verify the review and obtain my explicit design approval before proceeding.
 
 Run each step with the role the workflow names. Start each role as a separate agent, giving it its file from .agents/roles/, the work item folder and the inputs and output the step names (where the step names none, those its role file lists). If you can't start separate agents, take on one role at a time by reading its file, and record the current role in status.md.
 

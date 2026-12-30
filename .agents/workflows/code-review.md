@@ -80,9 +80,11 @@ Read every changed line, and the code around it. Check the change:
 | Subscriptions, payments, entitlements or billing webhooks | `.agents/checklists/billing-review.md` |
 | Logging, error handling, jobs, scheduled tasks or queues | `.agents/checklists/observability-review.md` |
 
-On the Small change track, use the [Small change profile](../checklists/code-review.md#small-change-profile) of `.agents/checklists/code-review.md` instead of the whole list, with no area checklists. The change's own tests, its copy and UI text, and its docs don't need the Tests, UI or Docs checklists. If the change needs any other area checklist, or touches a sensitive area, it isn't a small change: tell the orchestrator.
+On the Small change track, use the [Small change profile](../checklists/code-review.md#small-change-profile) of `.agents/checklists/code-review.md` instead of the whole list, with no area checklists. The change's own tests and documentation need no area checklists. If the diff changes visible UI, stop and reroute it under [small-change eligibility](small-change.md#eligibility). If the change needs any other area checklist, or touches a sensitive area, it isn't a small change: tell the orchestrator.
 
 If the change touches a sensitive area and security-reviewer isn't involved yet, tell the orchestrator.
+
+For feature UI and visible fixes compare the built UI with `design.md`. Apply [frontend review](../checklists/frontend-review.md) and [visual comparison](../skills/design-ui/SKILL.md#build-and-compare). In Figma modes reopen the current source, verify the user's decision and exercise the approved states in a running build. Record paired evidence per frame. Run [check-ui.php](../scripts/README.md#check-uiphp) with `--review`. An uncommitted preview cannot establish G4 evidence.
 
 ### 4. Findings (code-reviewer)
 
@@ -96,7 +98,7 @@ If the change touches a sensitive area and security-reviewer isn't involved yet,
 
 ### 5. Verdict (code-reviewer)
 
-Require complete documentation coverage and reader evidence for changed documentation before approval. A failed impact check, unresolved row or missing update prevents approval. Once required checks are complete, request changes while any Critical or High finding is open, or any Medium finding is open and not accepted by the user. Otherwise Approve. Low findings may stay open. The verdict names the commit it applies to; a new commit needs the re-review in step 7, unless it is a record-only commit (`orchestrator.md`, G4).
+Require current UI evidence when applicable (`frontend.18`). Block approval on a failed check or visual mismatch. Require complete documentation coverage and reader evidence for changed documentation before approval. A failed impact check, unresolved row or missing update prevents approval. Once required checks are complete, request changes while any Critical or High finding is open, or any Medium finding is open and not accepted by the user. Otherwise Approve. Low findings may stay open. The verdict names the commit it applies to; a new commit needs the re-review in step 7, unless it is a record-only commit (`orchestrator.md`, G4).
 
 ### 6. Fixes (owning engineers)
 
@@ -107,6 +109,7 @@ The orchestrator sends each finding to the role that owns the code. The owner fi
 - The orchestrator starts code-reviewer again for this: the same agent if the tool can continue it, otherwise a new one. It gives the reviewer `code-review.md`, the findings to check and the new head commit.
 - Check each fix, and the code around it, with [independent-verification](independent-verification.md)'s methods. New code a fix adds, such as a class, route or middleware, is reviewed in full, as in step 3.
 - Record the results in `code-review.md`, not in `verification.md`: set each finding to "verified", or reopen it, and add a row to its Re-review table.
+- For UI changes keep prior evidence in Re-review, refresh the Reviewed range and Visual comparison, then repeat `--review` for the new head.
 - Update the verdict, naming the new head commit. security-reviewer re-reviews its own findings the same way, in `security-review.md`. G4 waits for both re-reviews.
 - If the re-review finds a new problem of the same kind as a fixed finding, such as another call that drops the tenant scope, the fix covered a case, not the kind. Raise it, and say so in the finding: the owner fixes the kind, for example from a sweep of the framework's methods (`tenancy.5`), and says in its report how it knows the list is complete.
 
